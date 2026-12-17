@@ -54,11 +54,9 @@
     }
 
     .hero-bg video {
-      position: relative;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
       display: block;
       pointer-events: none;
     }
@@ -69,22 +67,6 @@
       inset: 0;
       background: linear-gradient(to bottom, rgba(14, 13, 10, 0.12), rgba(14, 13, 10, 0.45));
       pointer-events: none;
-    }
-
-    /* على الهاتف: إطار 9:9 (مربع) يعرض النصف الأيمن من الفيديو بحجم أكبر وواضح */
-    @media (max-width: 768px) {
-      .hero-bg {
-        aspect-ratio: 9 / 9;
-      }
-
-      .hero-bg video {
-        width: 200%;
-        max-width: none;
-        height: 100%;
-        margin-left: -100%;
-        object-fit: cover;
-        object-position: center;
-      }
     }
 
     main {
