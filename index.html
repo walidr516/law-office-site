@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,6 +44,7 @@
       font-weight: 700;
     }
 
+    /* خلفية فيديو صامتة وتلقائية بدون أزرار تحكم */
     .hero-bg {
       position: relative;
       width: 100%;
@@ -64,7 +65,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to bottom, rgba(14, 13, 10, 0.15), rgba(14, 13, 10, 0.55));
+      background: linear-gradient(to bottom, rgba(14, 13, 10, 0.12), rgba(14, 13, 10, 0.45));
       pointer-events: none;
     }
 
@@ -157,79 +158,50 @@
 <body>
 
   <header>
-    <h1 id="site-title"></h1>
+    <h1>Law Office</h1>
   </header>
 
   <section class="hero-bg">
-    <video id="bg-video" autoplay muted loop playsinline preload="metadata"></video>
+    <video id="bg-video" autoplay muted loop playsinline preload="auto">
+      <source src="https://files.catbox.moe/e8c942.mp4" type="video/mp4" />
+    </video>
   </section>
 
   <main>
     <section class="about">
-      <h2 id="about-title"></h2>
-      <p id="about-text"></p>
+      <h2>About Us</h2>
+      <p>We provide clear and reliable legal consultations in plain, straightforward language without unnecessary complexity.</p>
     </section>
 
-    <section class="services" id="services-container"></section>
+    <section class="services">
+      <div class="card">
+        <h3>Civil Cases</h3>
+        <p>Representation and follow-up for civil and commercial disputes.</p>
+      </div>
+      <div class="card">
+        <h3>Family Law</h3>
+        <p>Family and inheritance matters handled with confidentiality and professionalism.</p>
+      </div>
+      <div class="card">
+        <h3>Contracts &amp; Corporate</h3>
+        <p>Contract drafting and business formation services.</p>
+      </div>
+    </section>
 
     <section class="contact">
-      <h2 id="contact-title"></h2>
-      <p id="contact-info"></p>
+      <h2>Contact Us</h2>
+      <p>Phone: <a href="tel:000000000">000 000 000</a> | Email: <a href="mailto:info@example.com">info@example.com</a></p>
     </section>
   </main>
 
-  <footer id="footer-text"></footer>
+  <footer>© Law Office</footer>
 
   <script>
-    const CONTENT = {
-      siteTitle: "Law Office",
-      videoUrl: "https://files.catbox.moe/e8c942.mp4",
-      aboutTitle: "About Us",
-      aboutText: "We provide clear and reliable legal consultations in plain, straightforward language without unnecessary complexity.",
-      services: [
-        {
-          title: "Civil Cases",
-          description: "Representation and follow-up for civil and commercial disputes."
-        },
-        {
-          title: "Family Law",
-          description: "Family and inheritance matters handled with confidentiality and professionalism."
-        },
-        {
-          title: "Contracts & Corporate",
-          description: "Contract drafting and business formation services."
-        }
-      ],
-      contactTitle: "Contact Us",
-      phone: "000 000 000",
-      email: "info@example.com",
-      footerText: "© Law Office"
-    };
-
-    document.title = CONTENT.siteTitle;
-    document.getElementById("site-title").textContent = CONTENT.siteTitle;
-
     const bgVideo = document.getElementById("bg-video");
-    if (CONTENT.videoUrl) {
-      bgVideo.src = CONTENT.videoUrl;
+    if (bgVideo) {
+      bgVideo.muted = true;
+      bgVideo.play().catch(() => {});
     }
-
-    document.getElementById("about-title").textContent = CONTENT.aboutTitle;
-    document.getElementById("about-text").textContent = CONTENT.aboutText;
-
-    const servicesContainer = document.getElementById("services-container");
-    CONTENT.services.forEach(service => {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `<h3>${service.title}</h3><p>${service.description}</p>`;
-      servicesContainer.appendChild(card);
-    });
-
-    document.getElementById("contact-title").textContent = CONTENT.contactTitle;
-    document.getElementById("contact-info").innerHTML =
-      `Phone: <a href="tel:${CONTENT.phone.replace(/\s+/g, '')}">${CONTENT.phone}</a> | Email: <a href="mailto:${CONTENT.email}">${CONTENT.email}</a>`;
-
-    document.getElementById("footer-text").textContent = CONTENT.footerText;
   </script>
 
 </body>
