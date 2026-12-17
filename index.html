@@ -54,14 +54,13 @@
     }
 
     .hero-bg video {
+      position: relative;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center center;
+      object-position: center;
       display: block;
       pointer-events: none;
-      transform-origin: center center;
-      transform: scale(1);
     }
 
     .hero-bg::after {
@@ -72,16 +71,19 @@
       pointer-events: none;
     }
 
-    /* ضبط عرض الفيديو على الهاتف ليُبرز التمثال والميزان والسيف بوضوح */
+    /* على الهاتف: إطار 9:9 (مربع) يعرض النصف الأيمن من الفيديو بحجم أكبر وواضح */
     @media (max-width: 768px) {
       .hero-bg {
-        aspect-ratio: 4 / 3;
+        aspect-ratio: 9 / 9;
       }
 
       .hero-bg video {
-        object-position: 74% 48%;
-        transform-origin: 74% 48%;
-        transform: scale(1.24);
+        width: 200%;
+        max-width: none;
+        height: 100%;
+        margin-left: -100%;
+        object-fit: cover;
+        object-position: center;
       }
     }
 
