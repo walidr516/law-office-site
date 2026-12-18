@@ -306,11 +306,11 @@
       pointer-events: none;
     }
 
-    /* تدرج سفلي يظهر فقط في البطاقة النشطة لحماية العنوان */
+    /* تدرج سفلي يظهر فقط في البطاقة النشطة لحماية العنوان والخانات */
     .accordion-item.active::after {
       background:
         linear-gradient(to bottom, rgba(24, 23, 21, 0.55) 0%, rgba(24, 23, 21, 0) 36%),
-        linear-gradient(to top, rgba(16, 15, 13, 0.86) 0%, rgba(16, 15, 13, 0.35) 36%, rgba(16, 15, 13, 0) 62%);
+        linear-gradient(to top, rgba(16, 15, 13, 0.9) 0%, rgba(16, 15, 13, 0.45) 42%, rgba(16, 15, 13, 0) 68%);
     }
 
     .card-num {
@@ -343,31 +343,56 @@
       border-color: rgba(212, 175, 55, 0.85);
     }
 
-    /* العنوان: مخفي في البطاقات المغلقة وظاهر فقط في البطاقة النشطة */
-    .card-title {
+    /* حاوية العنوان والخانات: مخفية في المغلق وظاهرة فقط في النشط */
+    .card-meta {
       position: absolute;
       left: 20px;
       right: 20px;
       bottom: 18px;
       z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 260ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item.active .card-meta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-title {
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.25rem, 2.5vw, 1.85rem);
       font-weight: 500;
       line-height: 1.15;
       letter-spacing: 0.01em;
       color: #f7f4ed;
-      opacity: 0;
-      transform: translateY(8px);
-      pointer-events: none;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: opacity 260ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .accordion-item.active .card-title {
-      opacity: 1;
-      transform: translateY(0);
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .card-tags span {
+      font-size: 0.74rem;
+      font-weight: 500;
+      line-height: 1;
+      color: #ede6d6;
+      background-color: rgba(24, 23, 21, 0.62);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 999px;
+      padding: 6px 11px;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
     }
 
     .accordion-item:nth-child(1) img {
@@ -423,11 +448,24 @@
         font-size: 0.74rem;
       }
 
+      .card-meta {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        gap: 6px;
+      }
+
       .card-title {
-        left: 14px;
-        right: 14px;
-        bottom: 14px;
-        font-size: 1.15rem;
+        font-size: 1.08rem;
+      }
+
+      .card-tags {
+        gap: 5px;
+      }
+
+      .card-tags span {
+        font-size: 0.62rem;
+        padding: 4px 8px;
       }
     }
 
@@ -514,7 +552,7 @@
       .card,
       .accordion-item,
       .card-num,
-      .card-title {
+      .card-meta {
         transition: none;
       }
     }
@@ -566,27 +604,66 @@
     <div class="accordion-item active">
       <span class="card-num">01</span>
       <img src="./images/1797585588249.jpg" alt="Immigration" />
-      <h3 class="card-title">Immigration</h3>
+      <div class="card-meta">
+        <h3 class="card-title">Immigration</h3>
+        <div class="card-tags">
+          <span>Family</span>
+          <span>Green Cards</span>
+          <span>Citizenship</span>
+        </div>
+      </div>
     </div>
+
     <div class="accordion-item">
       <span class="card-num">02</span>
-      <img src="./images/1797585715823.jpg" alt="Estate Planning &amp; Probate" />
-      <h3 class="card-title">Estate Planning &amp; Probate</h3>
+      <img src="./images/1797585715823.jpg" alt="Estate &amp; Probate" />
+      <div class="card-meta">
+        <h3 class="card-title">Estate &amp; Probate</h3>
+        <div class="card-tags">
+          <span>Wills</span>
+          <span>Trusts</span>
+          <span>Probate</span>
+        </div>
+      </div>
     </div>
+
     <div class="accordion-item">
       <span class="card-num">03</span>
       <img src="./images/1797585765797.jpg" alt="Real Estate" />
-      <h3 class="card-title">Real Estate</h3>
+      <div class="card-meta">
+        <h3 class="card-title">Real Estate</h3>
+        <div class="card-tags">
+          <span>Purchases</span>
+          <span>Sales</span>
+          <span>Disputes</span>
+        </div>
+      </div>
     </div>
+
     <div class="accordion-item">
       <span class="card-num">04</span>
       <img src="./images/1797585817680.jpg" alt="Business Law" />
-      <h3 class="card-title">Business Law</h3>
+      <div class="card-meta">
+        <h3 class="card-title">Business Law</h3>
+        <div class="card-tags">
+          <span>Formation</span>
+          <span>Contracts</span>
+          <span>Disputes</span>
+        </div>
+      </div>
     </div>
+
     <div class="accordion-item">
       <span class="card-num">05</span>
       <img src="./images/1797586347424.jpg" alt="Personal Injury" />
-      <h3 class="card-title">Personal Injury</h3>
+      <div class="card-meta">
+        <h3 class="card-title">Personal Injury</h3>
+        <div class="card-tags">
+          <span>Car crashes</span>
+          <span>Falls</span>
+          <span>Injuries</span>
+        </div>
+      </div>
     </div>
   </div>
 
