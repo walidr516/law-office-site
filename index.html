@@ -36,6 +36,7 @@
       line-height: 1.6;
     }
 
+    /* الهيدر والتنقل */
     header {
       position: relative;
       background-color: #1c1a17;
@@ -233,6 +234,7 @@
       }
     }
 
+    /* فيديو الخلفية */
     .hero-bg {
       position: relative;
       width: 100%;
@@ -362,6 +364,11 @@
       transition: flex 450ms cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 280ms ease,
                   box-shadow 280ms ease;
+    }
+
+    .accordion-item:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
     }
 
     .accordion-item.active {
@@ -616,6 +623,7 @@
       }
     }
 
+    /* المحتوى الرئيسي */
     main {
       max-width: 720px;
       margin: 0 auto;
@@ -753,7 +761,7 @@
     <p class="practice-hint">Hover to explore</p>
 
     <div class="accordion-row" id="accordion-row">
-      <div class="accordion-item active">
+      <div class="accordion-item active" role="button" tabindex="0" aria-expanded="true">
         <span class="card-num">01</span>
         <img src="./images/1797585588249.jpg" alt="Immigration" />
         <div class="card-meta">
@@ -766,7 +774,7 @@
         </div>
       </div>
 
-      <div class="accordion-item">
+      <div class="accordion-item" role="button" tabindex="0" aria-expanded="false">
         <span class="card-num">02</span>
         <img src="./images/1797585715823.jpg" alt="Estate &amp; Probate" />
         <div class="card-meta">
@@ -779,7 +787,7 @@
         </div>
       </div>
 
-      <div class="accordion-item">
+      <div class="accordion-item" role="button" tabindex="0" aria-expanded="false">
         <span class="card-num">03</span>
         <img src="./images/1797585765797.jpg" alt="Real Estate" />
         <div class="card-meta">
@@ -792,7 +800,7 @@
         </div>
       </div>
 
-      <div class="accordion-item">
+      <div class="accordion-item" role="button" tabindex="0" aria-expanded="false">
         <span class="card-num">04</span>
         <img src="./images/1797585817680.jpg" alt="Business Law" />
         <div class="card-meta">
@@ -805,7 +813,7 @@
         </div>
       </div>
 
-      <div class="accordion-item">
+      <div class="accordion-item" role="button" tabindex="0" aria-expanded="false">
         <span class="card-num">05</span>
         <img src="./images/1797586347424.jpg" alt="Personal Injury" />
         <div class="card-meta">
@@ -862,7 +870,7 @@
     if (menuToggle && navLinks) {
       menuToggle.addEventListener("click", () => {
         const isOpen = navLinks.classList.toggle("open");
-        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
         menuToggle.textContent = isOpen ? "✕" : "☰";
       });
 
@@ -875,13 +883,36 @@
       });
     }
 
-    const accordionItems = document.querySelectorAll("#accordion-row .accordion-item");
-    accordionItems.forEach((item) => {
-      item.addEventListener("click", () => {
-        accordionItems.forEach((other) => other.classList.remove("active"));
-        item.classList.add("active");
+    const accordionRow = document.getElementById("accordion-row");
+    if (accordionRow) {
+      const accordionItems = Array.from(accordionRow.querySelectorAll(".accordion-item"));
+
+      const activateItem = (targetItem) => {
+        if (!targetItem) return;
+        accordionItems.forEach((item) => {
+          const isActive = item === targetItem;
+          item.classList.toggle("active", isActive);
+          item.setAttribute("aria-expanded", String(isActive));
+        });
+      };
+
+      accordionRow.addEventListener("click", (event) => {
+        const clickedItem = event.target.closest(".accordion-item");
+        if (clickedItem && accordionRow.contains(clickedItem)) {
+          activateItem(clickedItem);
+        }
       });
-    });
+
+      accordionRow.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          const focusedItem = event.target.closest(".accordion-item");
+          if (focusedItem && accordionRow.contains(focusedItem)) {
+            event.preventDefault();
+            activateItem(focusedItem);
+          }
+        }
+      });
+    }
   </script>
 
 </body>
