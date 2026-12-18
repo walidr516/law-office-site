@@ -418,8 +418,8 @@
     @media (max-width: 768px) {
       .accordion-row {
         height: 240px;
-        padding: 0 14px;
-        gap: 6px;
+        padding: 0 12px;
+        gap: 5px;
         margin: var(--space-md) auto;
       }
 
@@ -428,44 +428,47 @@
       }
 
       .accordion-item.active {
-        flex: 4.5;
+        flex: 5.2;
       }
 
       .card-num {
         top: 8px;
         left: 50%;
         transform: translateX(-50%);
-        width: 26px;
-        height: 26px;
-        font-size: 0.68rem;
+        width: 24px;
+        height: 24px;
+        font-size: 0.64rem;
       }
 
       .accordion-item.active .card-num {
-        left: 12px;
+        left: 10px;
         transform: none;
-        width: 30px;
-        height: 30px;
-        font-size: 0.74rem;
+        width: 28px;
+        height: 28px;
+        font-size: 0.7rem;
       }
 
       .card-meta {
-        left: 12px;
-        right: 12px;
-        bottom: 12px;
-        gap: 6px;
-      }
-
-      .card-title {
-        font-size: 1.08rem;
-      }
-
-      .card-tags {
+        left: 9px;
+        right: 9px;
+        bottom: 10px;
         gap: 5px;
       }
 
+      .card-title {
+        font-size: 1rem;
+      }
+
+      .card-tags {
+        flex-wrap: nowrap;
+        gap: 3px;
+        overflow: hidden;
+      }
+
       .card-tags span {
-        font-size: 0.62rem;
-        padding: 4px 8px;
+        font-size: 0.54rem;
+        padding: 3px 5px;
+        letter-spacing: -0.01em;
       }
     }
 
