@@ -257,23 +257,29 @@
       pointer-events: none;
     }
 
-    /* الخطوة 2: صف واحد أفقي للصور فقط */
-    .raw-images {
+    /* الخطوة 3: Accordion أفقي للصور فقط (بدون نصوص أو حواف) */
+    .accordion-row {
       display: flex;
       flex-direction: row;
       gap: 8px;
+      height: 300px;
       padding: var(--space-md) var(--space-sm);
-      overflow-x: auto;
       max-width: 1100px;
       margin: 0 auto;
     }
 
-    .raw-images img {
-      height: 260px;
-      width: 200px;
-      flex-shrink: 0;
+    .accordion-row img {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
       object-fit: cover;
       display: block;
+      cursor: pointer;
+      transition: flex 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-row img.active {
+      flex: 4.5;
     }
 
     main {
@@ -354,6 +360,13 @@
       color: var(--text-muted);
       font-size: 0.9rem;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card,
+      .accordion-row img {
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -398,8 +411,8 @@
     </video>
   </section>
 
-  <div class="raw-images">
-    <img src="./images/1797585588249.jpg" alt="" />
+  <div class="accordion-row" id="accordion-row">
+    <img src="./images/1797585588249.jpg" alt="" class="active" />
     <img src="./images/1797585715823.jpg" alt="" />
     <img src="./images/1797585765797.jpg" alt="" />
     <img src="./images/1797585817680.jpg" alt="" />
@@ -460,6 +473,14 @@
         });
       });
     }
+
+    const accordionImages = document.querySelectorAll("#accordion-row img");
+    accordionImages.forEach((img) => {
+      img.addEventListener("click", () => {
+        accordionImages.forEach((other) => other.classList.remove("active"));
+        img.classList.add("active");
+      });
+    });
   </script>
 
 </body>
