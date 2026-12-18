@@ -315,13 +315,13 @@
       top: 14px;
       left: 14px;
       z-index: 2;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       font-weight: 700;
       letter-spacing: 0.4px;
       color: var(--text-main);
@@ -342,13 +342,13 @@
 
     .card-meta {
       position: absolute;
-      left: 20px;
-      right: 20px;
-      bottom: 18px;
+      left: 24px;
+      right: 24px;
+      bottom: 22px;
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       opacity: 0;
       transform: translateY(8px);
       pointer-events: none;
@@ -362,9 +362,9 @@
 
     .card-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+      font-size: clamp(1.55rem, 2.9vw, 2.25rem);
       font-weight: 500;
-      line-height: 1.15;
+      line-height: 1.12;
       letter-spacing: 0.01em;
       color: #f7f4ed;
       white-space: nowrap;
@@ -374,19 +374,19 @@
 
     .card-tags {
       display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+      flex-wrap: nowrap;
+      gap: 9px;
     }
 
     .card-tags span {
-      font-size: 0.74rem;
+      font-size: 0.9rem;
       font-weight: 500;
       line-height: 1;
       color: #ede6d6;
-      background-color: rgba(24, 23, 21, 0.62);
-      border: 1px solid rgba(212, 175, 55, 0.42);
+      background-color: rgba(24, 23, 21, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: 999px;
-      padding: 6px 11px;
+      padding: 8px 15px;
       white-space: nowrap;
       backdrop-filter: blur(4px);
     }
@@ -450,25 +450,26 @@
       }
 
       .card-tags span {
-        flex: 1 1 auto;
+        flex: 0 0 auto;
         text-align: center;
         letter-spacing: -0.01em;
       }
 
-      /* 01 Immigration: Family, Green Cards, Citizenship — أوسع قليلاً لموازنة الحواف */
+      /* 01 Immigration: إصلاح القص في Citizenship مع الحفاظ على سطر واحد */
       .accordion-item:nth-child(1) .card-tags {
-        gap: 5px;
+        gap: 3px;
       }
       .accordion-item:nth-child(1) .card-tags span {
-        font-size: 0.62rem;
-        padding: 4px 7px;
+        font-size: 0.56rem;
+        padding: 3px 5px;
       }
 
-      /* 02 Estate & Probate: Wills, Trusts, Probate — الأقصر في الكلمات */
+      /* 02 Estate & Probate: Wills, Trusts, Probate */
       .accordion-item:nth-child(2) .card-tags {
         gap: 6px;
       }
       .accordion-item:nth-child(2) .card-tags span {
+        flex: 1 1 auto;
         font-size: 0.66rem;
         padding: 4px 9px;
       }
@@ -478,6 +479,7 @@
         gap: 4px;
       }
       .accordion-item:nth-child(3) .card-tags span {
+        flex: 1 1 auto;
         font-size: 0.6rem;
         padding: 4px 6px;
       }
@@ -487,15 +489,17 @@
         gap: 4px;
       }
       .accordion-item:nth-child(4) .card-tags span {
+        flex: 1 1 auto;
         font-size: 0.6rem;
         padding: 4px 6px;
       }
 
-      /* 05 Personal Injury: Car crashes, Falls, Injuries — الأضيق لحماية الحافة اليمنى */
+      /* 05 Personal Injury: Car crashes, Falls, Injuries */
       .accordion-item:nth-child(5) .card-tags {
         gap: 3px;
       }
       .accordion-item:nth-child(5) .card-tags span {
+        flex: 1 1 auto;
         font-size: 0.56rem;
         padding: 3px 5px;
       }
@@ -765,3 +769,4 @@
 
 </body>
 </html>
+  
