@@ -11,7 +11,7 @@
       --bg-card: #23201a;
       --border-gold: rgba(212, 175, 55, 0.28);
       --gold: #d4af37;
-      --text-main: #f5f2eb;
+      --text-main: #ffffff;
       --text-muted: #c9c2b2;
       --radius: 12px;
       --space-sm: 16px;
@@ -257,7 +257,7 @@
       pointer-events: none;
     }
 
-    /* قسم عرض الخدمات القانونية (الترويسة + الصف الأفقي + التلميح السفلي) */
+    /* قسم عرض الخدمات القانونية */
     .practice-section {
       max-width: 1040px;
       margin: var(--space-lg) auto var(--space-md);
@@ -268,36 +268,60 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #a8997a;
+      color: var(--gold);
       margin-bottom: 10px;
     }
 
     .practice-eyebrow::before {
       content: "";
-      width: 28px;
-      height: 1px;
-      background-color: rgba(212, 175, 55, 0.55);
+      width: 30px;
+      height: 2px;
+      background-color: var(--gold);
       display: inline-block;
       flex-shrink: 0;
     }
 
     .practice-heading {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-size: clamp(2.25rem, 4.6vw, 3.35rem);
       font-weight: 500;
       line-height: 1.1;
       letter-spacing: -0.01em;
-      color: var(--text-main);
-      margin-bottom: 24px;
+      color: #ffffff;
+      margin-bottom: 10px;
     }
 
-    .practice-heading em {
+    .help-word {
+      position: relative;
+      display: inline-block;
       font-style: italic;
-      color: #c9b57f;
+      color: var(--gold);
+    }
+
+    .help-word::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0.03em;
+      width: 58%;
+      height: 2.5px;
+      background-color: #ffffff;
+      pointer-events: none;
+    }
+
+    .practice-hint {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding-bottom: 3px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #ffffff;
+      border-bottom: 1.5px solid #ffffff;
+      letter-spacing: 0.02em;
     }
 
     .accordion-row {
@@ -306,13 +330,6 @@
       gap: 10px;
       height: 460px;
       width: 100%;
-    }
-
-    .practice-hint {
-      margin-top: 12px;
-      font-size: 0.78rem;
-      color: rgba(201, 194, 178, 0.65);
-      letter-spacing: 0.02em;
     }
 
     .accordion-item {
@@ -363,18 +380,18 @@
       top: 14px;
       left: 14px;
       z-index: 2;
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.84rem;
+      font-size: 0.92rem;
       font-weight: 700;
       letter-spacing: 0.4px;
-      color: var(--text-main);
-      background-color: rgba(24, 23, 21, 0.68);
-      border: 1px solid rgba(212, 175, 55, 0.42);
+      color: #ffffff;
+      background-color: rgba(24, 23, 21, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.5);
       backdrop-filter: blur(4px);
       transition: background-color 260ms ease,
                   color 260ms ease,
@@ -383,20 +400,20 @@
     }
 
     .accordion-item.active .card-num {
-      background-color: rgba(212, 175, 55, 0.18);
+      background-color: rgba(212, 175, 55, 0.22);
       color: var(--gold);
-      border-color: rgba(212, 175, 55, 0.85);
+      border-color: var(--gold);
     }
 
     .card-meta {
       position: absolute;
-      left: 24px;
-      right: 24px;
-      bottom: 22px;
+      left: 26px;
+      right: 26px;
+      bottom: 24px;
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       opacity: 0;
       transform: translateY(8px);
       pointer-events: none;
@@ -410,11 +427,11 @@
 
     .card-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.55rem, 2.9vw, 2.25rem);
+      font-size: clamp(1.9rem, 3.5vw, 2.7rem);
       font-weight: 500;
       line-height: 1.12;
       letter-spacing: 0.01em;
-      color: #f7f4ed;
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -423,18 +440,18 @@
     .card-tags {
       display: flex;
       flex-wrap: nowrap;
-      gap: 9px;
+      gap: 10px;
     }
 
     .card-tags span {
-      font-size: 0.9rem;
+      font-size: 1.02rem;
       font-weight: 500;
       line-height: 1;
-      color: #ede6d6;
-      background-color: rgba(24, 23, 21, 0.65);
-      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #ffffff;
+      background-color: rgba(24, 23, 21, 0.68);
+      border: 1px solid rgba(212, 175, 55, 0.55);
       border-radius: 999px;
-      padding: 8px 15px;
+      padding: 9px 17px;
       white-space: nowrap;
       backdrop-filter: blur(4px);
     }
@@ -459,21 +476,28 @@
 
       .practice-eyebrow::before {
         width: 20px;
+        height: 1.5px;
       }
 
       .practice-heading {
         font-size: 1.75rem;
-        margin-bottom: 16px;
+        margin-bottom: 6px;
+      }
+
+      .help-word::after {
+        height: 1.8px;
+      }
+
+      .practice-hint {
+        margin-bottom: 14px;
+        padding-bottom: 2px;
+        font-size: 0.78rem;
+        border-bottom-width: 1.2px;
       }
 
       .accordion-row {
         height: 240px;
         gap: 5px;
-      }
-
-      .practice-hint {
-        margin-top: 10px;
-        font-size: 0.72rem;
       }
 
       .accordion-item {
@@ -704,7 +728,8 @@
 
   <section class="practice-section" aria-labelledby="practice-heading">
     <p class="practice-eyebrow">Practice Areas</p>
-    <h2 class="practice-heading" id="practice-heading">How we can <em>help.</em></h2>
+    <h2 class="practice-heading" id="practice-heading">How we can <span class="help-word">help.</span></h2>
+    <p class="practice-hint">Hover to explore</p>
 
     <div class="accordion-row" id="accordion-row">
       <div class="accordion-item active">
@@ -772,8 +797,6 @@
         </div>
       </div>
     </div>
-
-    <p class="practice-hint">Hover to explore</p>
   </section>
 
   <main>
@@ -809,17 +832,4 @@
     const bgVideo = document.getElementById("bg-video");
     if (bgVideo) {
       bgVideo.muted = true;
-      bgVideo.play().catch(() => {});
-    }
-
-    const menuToggle = document.getElementById("menu-toggle");
-    const navLinks = document.getElementById("nav-links");
-
-    if (menuToggle && navLinks) {
-      menuToggle.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("open");
-        menuToggle.setAttribute("aria-expanded", isOpen);
-        menuToggle.textContent = isOpen ? "✕" : "☰";
-      });
-
-      navLinks.querySelectorA
+ 
