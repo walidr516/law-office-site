@@ -257,46 +257,74 @@
       pointer-events: none;
     }
 
-    /* خلفية فحمية دافئة لتوضيح الحواف الذهبية دون أي نصوص بعد */
+    /* المرحلة أ: حاويات flex + ارتفاع أوسع + تخفيف التوسع + ضبط object-position */
     .accordion-row {
       display: flex;
       flex-direction: row;
       gap: 10px;
-      height: 300px;
+      height: 460px;
       padding: 0 24px;
       max-width: 1040px;
       margin: var(--space-lg) auto var(--space-md);
     }
 
-    .accordion-row img {
+    .accordion-item {
+      position: relative;
       flex: 1;
       min-width: 0;
       height: 100%;
-      object-fit: cover;
+      overflow: hidden;
       border-radius: 12px;
       border: 1px solid rgba(212, 175, 55, 0.28);
-      display: block;
+      background-color: var(--bg-card);
       cursor: pointer;
       transition: flex 450ms cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 280ms ease,
                   box-shadow 280ms ease;
     }
 
-    .accordion-row img.active {
-      flex: 4.5;
+    .accordion-item.active {
+      flex: 3.1;
       border-color: rgba(212, 175, 55, 0.8);
       box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.22);
     }
 
+    .accordion-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .accordion-item:nth-child(1) img {
+      object-position: center 45%;
+    }
+
+    .accordion-item:nth-child(2) img {
+      object-position: center 50%;
+    }
+
+    .accordion-item:nth-child(3) img {
+      object-position: center 42%;
+    }
+
+    .accordion-item:nth-child(4) img {
+      object-position: center 50%;
+    }
+
+    .accordion-item:nth-child(5) img {
+      object-position: center 35%;
+    }
+
     @media (max-width: 768px) {
       .accordion-row {
-        height: 240px;
+        height: 260px;
         padding: 0 14px;
         gap: 6px;
         margin: var(--space-md) auto;
       }
 
-      .accordion-row img {
+      .accordion-item {
         border-radius: 10px;
       }
     }
@@ -382,7 +410,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .card,
-      .accordion-row img {
+      .accordion-item {
         transition: none;
       }
     }
@@ -431,11 +459,21 @@
   </section>
 
   <div class="accordion-row" id="accordion-row">
-    <img src="./images/1797585588249.jpg" alt="" class="active" />
-    <img src="./images/1797585715823.jpg" alt="" />
-    <img src="./images/1797585765797.jpg" alt="" />
-    <img src="./images/1797585817680.jpg" alt="" />
-    <img src="./images/1797586347424.jpg" alt="" />
+    <div class="accordion-item active">
+      <img src="./images/1797585588249.jpg" alt="" />
+    </div>
+    <div class="accordion-item">
+      <img src="./images/1797585715823.jpg" alt="" />
+    </div>
+    <div class="accordion-item">
+      <img src="./images/1797585765797.jpg" alt="" />
+    </div>
+    <div class="accordion-item">
+      <img src="./images/1797585817680.jpg" alt="" />
+    </div>
+    <div class="accordion-item">
+      <img src="./images/1797586347424.jpg" alt="" />
+    </div>
   </div>
 
   <main>
@@ -493,11 +531,11 @@
       });
     }
 
-    const accordionImages = document.querySelectorAll("#accordion-row img");
-    accordionImages.forEach((img) => {
-      img.addEventListener("click", () => {
-        accordionImages.forEach((other) => other.classList.remove("active"));
-        img.classList.add("active");
+    const accordionItems = document.querySelectorAll("#accordion-row .accordion-item");
+    accordionItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        accordionItems.forEach((other) => other.classList.remove("active"));
+        item.classList.add("active");
       });
     });
   </script>
