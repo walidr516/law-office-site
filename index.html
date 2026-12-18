@@ -257,17 +257,29 @@
       pointer-events: none;
     }
 
+    /* الخطوة 2: صف واحد أفقي للصور فقط */
+    .raw-images {
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+      padding: var(--space-md) var(--space-sm);
+      overflow-x: auto;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .raw-images img {
+      height: 260px;
+      width: 200px;
+      flex-shrink: 0;
+      object-fit: cover;
+      display: block;
+    }
+
     main {
       max-width: 720px;
       margin: 0 auto;
       padding: var(--space-lg) var(--space-sm);
-    }
-
-    /* الخطوة 1: صور خام فقط بدون أي نصوص أو حواف أو إطارات */
-    .raw-images img {
-      display: block;
-      max-width: 100%;
-      height: auto;
     }
 
     h2 {
@@ -277,7 +289,6 @@
     }
 
     .about {
-      margin-top: var(--space-lg);
       margin-bottom: var(--space-lg);
     }
 
@@ -387,15 +398,15 @@
     </video>
   </section>
 
-  <main>
-    <div class="raw-images">
-      <img src="./images/1797585588249.jpg" alt="" />
-      <img src="./images/1797585715823.jpg" alt="" />
-      <img src="./images/1797585765797.jpg" alt="" />
-      <img src="./images/1797585817680.jpg" alt="" />
-      <img src="./images/1797586347424.jpg" alt="" />
-    </div>
+  <div class="raw-images">
+    <img src="./images/1797585588249.jpg" alt="" />
+    <img src="./images/1797585715823.jpg" alt="" />
+    <img src="./images/1797585765797.jpg" alt="" />
+    <img src="./images/1797585817680.jpg" alt="" />
+    <img src="./images/1797586347424.jpg" alt="" />
+  </div>
 
+  <main>
     <section class="about" id="about">
       <h2>About Us</h2>
       <p>We provide clear and reliable legal consultations in plain, straightforward language without unnecessary complexity.</p>
@@ -452,5 +463,4 @@
   </script>
 
 </body>
-  </html>
-  
+</html>
