@@ -257,14 +257,62 @@
       pointer-events: none;
     }
 
+    /* قسم عرض الخدمات القانونية (الترويسة + الصف الأفقي + التلميح السفلي) */
+    .practice-section {
+      max-width: 1040px;
+      margin: var(--space-lg) auto var(--space-md);
+      padding: 0 24px;
+    }
+
+    .practice-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a8997a;
+      margin-bottom: 10px;
+    }
+
+    .practice-eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background-color: rgba(212, 175, 55, 0.55);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .practice-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      margin-bottom: 24px;
+    }
+
+    .practice-heading em {
+      font-style: italic;
+      color: #c9b57f;
+    }
+
     .accordion-row {
       display: flex;
       flex-direction: row;
       gap: 10px;
       height: 460px;
-      padding: 0 24px;
-      max-width: 1040px;
-      margin: var(--space-lg) auto var(--space-md);
+      width: 100%;
+    }
+
+    .practice-hint {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: rgba(201, 194, 178, 0.65);
+      letter-spacing: 0.02em;
     }
 
     .accordion-item {
@@ -398,11 +446,34 @@
     .accordion-item:nth-child(5) img { object-position: center 35%; }
 
     @media (max-width: 768px) {
+      .practice-section {
+        margin: var(--space-md) auto;
+        padding: 0 12px;
+      }
+
+      .practice-eyebrow {
+        font-size: 0.64rem;
+        gap: 9px;
+        margin-bottom: 6px;
+      }
+
+      .practice-eyebrow::before {
+        width: 20px;
+      }
+
+      .practice-heading {
+        font-size: 1.75rem;
+        margin-bottom: 16px;
+      }
+
       .accordion-row {
         height: 240px;
-        padding: 0 12px;
         gap: 5px;
-        margin: var(--space-md) auto;
+      }
+
+      .practice-hint {
+        margin-top: 10px;
+        font-size: 0.72rem;
       }
 
       .accordion-item {
@@ -455,7 +526,6 @@
         letter-spacing: -0.01em;
       }
 
-      /* 01 Immigration: إصلاح القص في Citizenship مع الحفاظ على سطر واحد */
       .accordion-item:nth-child(1) .card-tags {
         gap: 3px;
       }
@@ -464,7 +534,6 @@
         padding: 3px 5px;
       }
 
-      /* 02 Estate & Probate: Wills, Trusts, Probate */
       .accordion-item:nth-child(2) .card-tags {
         gap: 6px;
       }
@@ -474,7 +543,6 @@
         padding: 4px 9px;
       }
 
-      /* 03 Real Estate: Purchases, Sales, Disputes */
       .accordion-item:nth-child(3) .card-tags {
         gap: 4px;
       }
@@ -484,7 +552,6 @@
         padding: 4px 6px;
       }
 
-      /* 04 Business Law: Formation, Contracts, Disputes */
       .accordion-item:nth-child(4) .card-tags {
         gap: 4px;
       }
@@ -494,7 +561,6 @@
         padding: 4px 6px;
       }
 
-      /* 05 Personal Injury: Car crashes, Falls, Injuries */
       .accordion-item:nth-child(5) .card-tags {
         gap: 3px;
       }
@@ -636,72 +702,79 @@
     </video>
   </section>
 
-  <div class="accordion-row" id="accordion-row">
-    <div class="accordion-item active">
-      <span class="card-num">01</span>
-      <img src="./images/1797585588249.jpg" alt="Immigration" />
-      <div class="card-meta">
-        <h3 class="card-title">Immigration</h3>
-        <div class="card-tags">
-          <span>Family</span>
-          <span>Green Cards</span>
-          <span>Citizenship</span>
+  <section class="practice-section" aria-labelledby="practice-heading">
+    <p class="practice-eyebrow">Practice Areas</p>
+    <h2 class="practice-heading" id="practice-heading">How we can <em>help.</em></h2>
+
+    <div class="accordion-row" id="accordion-row">
+      <div class="accordion-item active">
+        <span class="card-num">01</span>
+        <img src="./images/1797585588249.jpg" alt="Immigration" />
+        <div class="card-meta">
+          <h3 class="card-title">Immigration</h3>
+          <div class="card-tags">
+            <span>Family</span>
+            <span>Green Cards</span>
+            <span>Citizenship</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <span class="card-num">02</span>
+        <img src="./images/1797585715823.jpg" alt="Estate &amp; Probate" />
+        <div class="card-meta">
+          <h3 class="card-title">Estate &amp; Probate</h3>
+          <div class="card-tags">
+            <span>Wills</span>
+            <span>Trusts</span>
+            <span>Probate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <span class="card-num">03</span>
+        <img src="./images/1797585765797.jpg" alt="Real Estate" />
+        <div class="card-meta">
+          <h3 class="card-title">Real Estate</h3>
+          <div class="card-tags">
+            <span>Purchases</span>
+            <span>Sales</span>
+            <span>Disputes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <span class="card-num">04</span>
+        <img src="./images/1797585817680.jpg" alt="Business Law" />
+        <div class="card-meta">
+          <h3 class="card-title">Business Law</h3>
+          <div class="card-tags">
+            <span>Formation</span>
+            <span>Contracts</span>
+            <span>Disputes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <span class="card-num">05</span>
+        <img src="./images/1797586347424.jpg" alt="Personal Injury" />
+        <div class="card-meta">
+          <h3 class="card-title">Personal Injury</h3>
+          <div class="card-tags">
+            <span>Car crashes</span>
+            <span>Falls</span>
+            <span>Injuries</span>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="accordion-item">
-      <span class="card-num">02</span>
-      <img src="./images/1797585715823.jpg" alt="Estate &amp; Probate" />
-      <div class="card-meta">
-        <h3 class="card-title">Estate &amp; Probate</h3>
-        <div class="card-tags">
-          <span>Wills</span>
-          <span>Trusts</span>
-          <span>Probate</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="accordion-item">
-      <span class="card-num">03</span>
-      <img src="./images/1797585765797.jpg" alt="Real Estate" />
-      <div class="card-meta">
-        <h3 class="card-title">Real Estate</h3>
-        <div class="card-tags">
-          <span>Purchases</span>
-          <span>Sales</span>
-          <span>Disputes</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="accordion-item">
-      <span class="card-num">04</span>
-      <img src="./images/1797585817680.jpg" alt="Business Law" />
-      <div class="card-meta">
-        <h3 class="card-title">Business Law</h3>
-        <div class="card-tags">
-          <span>Formation</span>
-          <span>Contracts</span>
-          <span>Disputes</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="accordion-item">
-      <span class="card-num">05</span>
-      <img src="./images/1797586347424.jpg" alt="Personal Injury" />
-      <div class="card-meta">
-        <h3 class="card-title">Personal Injury</h3>
-        <div class="card-tags">
-          <span>Car crashes</span>
-          <span>Falls</span>
-          <span>Injuries</span>
-        </div>
-      </div>
-    </div>
-  </div>
+    <p class="practice-hint">Hover to explore</p>
+  </section>
 
   <main>
     <section class="about" id="about">
@@ -749,24 +822,4 @@
         menuToggle.textContent = isOpen ? "✕" : "☰";
       });
 
-      navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("open");
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.textContent = "☰";
-        });
-      });
-    }
-
-    const accordionItems = document.querySelectorAll("#accordion-row .accordion-item");
-    accordionItems.forEach((item) => {
-      item.addEventListener("click", () => {
-        accordionItems.forEach((other) => other.classList.remove("active"));
-        item.classList.add("active");
-      });
-    });
-  </script>
-
-</body>
-</html>
-  
+      navLinks.querySelectorA
