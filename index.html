@@ -266,7 +266,7 @@
       padding: 0 24px;
     }
 
-    .practice-eyebrow {
+    .section-eyebrow {
       display: flex;
       align-items: center;
       gap: 18px;
@@ -278,7 +278,7 @@
       margin-bottom: 14px;
     }
 
-    .practice-eyebrow::before {
+    .section-eyebrow::before {
       content: "";
       width: 62px;
       height: 3.5px;
@@ -287,7 +287,7 @@
       flex-shrink: 0;
     }
 
-    .practice-heading {
+    .section-heading {
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(2.85rem, 6.2vw, 4.95rem);
       font-weight: 500;
@@ -297,14 +297,14 @@
       margin-bottom: 14px;
     }
 
-    .help-word {
+    .accent-word {
       position: relative;
       display: inline-block;
       font-style: italic;
       color: var(--gold);
     }
 
-    .help-word::after {
+    .accent-word::after {
       content: "";
       position: absolute;
       left: 0;
@@ -494,23 +494,23 @@
         padding: 0 12px;
       }
 
-      .practice-eyebrow {
+      .section-eyebrow {
         font-size: 0.76rem;
         gap: 10px;
         margin-bottom: 6px;
       }
 
-      .practice-eyebrow::before {
+      .section-eyebrow::before {
         width: 26px;
         height: 2px;
       }
 
-      .practice-heading {
+      .section-heading {
         font-size: 1.75rem;
         margin-bottom: 6px;
       }
 
-      .help-word::after {
+      .accent-word::after {
         height: 1.8px;
       }
 
@@ -606,40 +606,8 @@
       padding: 0 24px;
     }
 
-    .team-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 1.24rem;
-      font-weight: 700;
-      letter-spacing: 0.19em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
-
-    .team-eyebrow::before {
-      content: "";
-      width: 62px;
-      height: 3.5px;
-      background-color: var(--gold);
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .team-heading {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.6rem, 5.6vw, 4.5rem);
-      font-weight: 500;
-      line-height: 1.08;
-      letter-spacing: -0.01em;
-      color: #ffffff;
+    .team-section .section-heading {
       margin-bottom: 28px;
-    }
-
-    .team-heading em {
-      font-style: italic;
-      color: var(--gold);
     }
 
     .team-grid {
@@ -758,19 +726,7 @@
         padding: 0 12px;
       }
 
-      .team-eyebrow {
-        font-size: 0.76rem;
-        gap: 10px;
-        margin-bottom: 6px;
-      }
-
-      .team-eyebrow::before {
-        width: 26px;
-        height: 2px;
-      }
-
-      .team-heading {
-        font-size: 1.75rem;
+      .team-section .section-heading {
         margin-bottom: 16px;
       }
 
@@ -939,8 +895,8 @@
   </section>
 
   <section class="practice-section" aria-labelledby="practice-heading">
-    <p class="practice-eyebrow">Practice Areas</p>
-    <h2 class="practice-heading" id="practice-heading">How we can <span class="help-word">help</span><span class="heading-dot">.</span></h2>
+    <p class="section-eyebrow">Practice Areas</p>
+    <h2 class="section-heading" id="practice-heading">How we can <span class="accent-word">help</span><span class="heading-dot">.</span></h2>
     <p class="practice-hint">Hover to explore</p>
 
     <div class="accordion-row" id="accordion-row">
@@ -1012,8 +968,8 @@
   </section>
 
   <section class="team-section" id="team" aria-labelledby="team-heading">
-    <p class="team-eyebrow">Our Attorneys</p>
-    <h2 class="team-heading" id="team-heading">Meet the <em>team.</em></h2>
+    <p class="section-eyebrow">Our Attorneys</p>
+    <h2 class="section-heading" id="team-heading">Meet the <span class="accent-word">team</span><span class="heading-dot">.</span></h2>
 
     <div class="team-grid">
       <article class="team-card">
@@ -1024,7 +980,7 @@
           <h3 class="team-name">Jordan Rowe</h3>
           <p class="team-role">Managing Attorney</p>
           <div class="team-footer">
-            <span class="team-specialty">Family Law</span>
+            <span class="team-specialty">Immigration</span>
             <a href="#contact" class="team-arrow" aria-label="Contact Jordan Rowe">→</a>
           </div>
         </div>
@@ -1038,7 +994,7 @@
           <h3 class="team-name">Daniel Park</h3>
           <p class="team-role">Senior Partner</p>
           <div class="team-footer">
-            <span class="team-specialty">Corporate Litigation</span>
+            <span class="team-specialty">Business Law</span>
             <a href="#contact" class="team-arrow" aria-label="Contact Daniel Park">→</a>
           </div>
         </div>
@@ -1052,7 +1008,7 @@
           <h3 class="team-name">Elena Morales</h3>
           <p class="team-role">Senior Attorney</p>
           <div class="team-footer">
-            <span class="team-specialty">Estate Planning</span>
+            <span class="team-specialty">Real Estate</span>
             <a href="#contact" class="team-arrow" aria-label="Contact Elena Morales">→</a>
           </div>
         </div>
@@ -1066,7 +1022,7 @@
           <h3 class="team-name">Marcus Vance</h3>
           <p class="team-role">Commercial Counsel</p>
           <div class="team-footer">
-            <span class="team-specialty">Contracts &amp; Disputes</span>
+            <span class="team-specialty">Personal Injury</span>
             <a href="#contact" class="team-arrow" aria-label="Contact Marcus Vance">→</a>
           </div>
         </div>
