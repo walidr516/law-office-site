@@ -599,6 +599,215 @@
       }
     }
 
+    /* قسم فريق العمل - Meet the team */
+    .team-section {
+      max-width: 1120px;
+      margin: var(--space-lg) auto var(--space-md);
+      padding: 0 24px;
+    }
+
+    .team-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .team-eyebrow::before {
+      content: "";
+      width: 62px;
+      height: 3.5px;
+      background-color: var(--gold);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .team-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 5.6vw, 4.5rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      margin-bottom: 28px;
+    }
+
+    .team-heading em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .team-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 280ms ease, transform 280ms ease, box-shadow 280ms ease;
+    }
+
+    .team-card:hover {
+      border-color: rgba(212, 175, 55, 0.8);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .team-media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background-color: #12110f;
+    }
+
+    .team-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 420ms ease;
+    }
+
+    .team-card:hover .team-media img {
+      transform: scale(1.03);
+    }
+
+    .team-media::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 30%;
+      background: linear-gradient(to top, var(--bg-card) 0%, rgba(35, 32, 26, 0) 100%);
+      pointer-events: none;
+    }
+
+    .team-body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .team-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .team-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .team-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .team-specialty {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .team-arrow {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 8px;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    .team-card:hover .team-arrow {
+      background-color: var(--gold);
+      color: #181715;
+    }
+
+    @media (max-width: 1024px) {
+      .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .team-section {
+        margin: var(--space-md) auto;
+        padding: 0 12px;
+      }
+
+      .team-eyebrow {
+        font-size: 0.76rem;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+
+      .team-eyebrow::before {
+        width: 26px;
+        height: 2px;
+      }
+
+      .team-heading {
+        font-size: 1.75rem;
+        margin-bottom: 16px;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .team-body {
+        padding: 12px 12px 14px;
+      }
+
+      .team-name {
+        font-size: 1.05rem;
+      }
+
+      .team-role {
+        font-size: 0.62rem;
+      }
+
+      .team-specialty {
+        font-size: 0.8rem;
+      }
+
+      .team-arrow {
+        width: 28px;
+        height: 28px;
+        font-size: 0.9rem;
+      }
+    }
+
     /* المحتوى الرئيسي */
     main {
       max-width: 720px;
@@ -683,7 +892,10 @@
       .card,
       .accordion-item,
       .card-num,
-      .card-meta {
+      .card-meta,
+      .team-card,
+      .team-media img,
+      .team-arrow {
         transition: none;
       }
     }
@@ -702,6 +914,7 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#services">Services</a></li>
+        <li><a href="#team">Team</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
@@ -801,6 +1014,69 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="team-section" id="team" aria-labelledby="team-heading">
+    <p class="team-eyebrow">Our Attorneys</p>
+    <h2 class="team-heading" id="team-heading">Meet the <em>team.</em></h2>
+
+    <div class="team-grid">
+      <article class="team-card">
+        <div class="team-media">
+          <img src="./images/team-1.jpg" alt="Jordan Rowe" loading="lazy" />
+        </div>
+        <div class="team-body">
+          <h3 class="team-name">Jordan Rowe</h3>
+          <p class="team-role">Managing Attorney</p>
+          <div class="team-footer">
+            <span class="team-specialty">Family Law</span>
+            <a href="#contact" class="team-arrow" aria-label="Contact Jordan Rowe">→</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="team-card">
+        <div class="team-media">
+          <img src="./images/team-2.jpg" alt="Daniel Park" loading="lazy" />
+        </div>
+        <div class="team-body">
+          <h3 class="team-name">Daniel Park</h3>
+          <p class="team-role">Senior Partner</p>
+          <div class="team-footer">
+            <span class="team-specialty">Corporate Litigation</span>
+            <a href="#contact" class="team-arrow" aria-label="Contact Daniel Park">→</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="team-card">
+        <div class="team-media">
+          <img src="./images/team-3.jpg" alt="Elena Morales" loading="lazy" />
+        </div>
+        <div class="team-body">
+          <h3 class="team-name">Elena Morales</h3>
+          <p class="team-role">Senior Attorney</p>
+          <div class="team-footer">
+            <span class="team-specialty">Estate Planning</span>
+            <a href="#contact" class="team-arrow" aria-label="Contact Elena Morales">→</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="team-card">
+        <div class="team-media">
+          <img src="./images/team-4.jpg" alt="Marcus Vance" loading="lazy" />
+        </div>
+        <div class="team-body">
+          <h3 class="team-name">Marcus Vance</h3>
+          <p class="team-role">Commercial Counsel</p>
+          <div class="team-footer">
+            <span class="team-specialty">Contracts &amp; Disputes</span>
+            <a href="#contact" class="team-arrow" aria-label="Contact Marcus Vance">→</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
