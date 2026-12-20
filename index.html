@@ -315,6 +315,10 @@
       pointer-events: none;
     }
 
+    .accent-word--full::after {
+      width: 100%;
+    }
+
     .heading-dot {
       color: #ffffff;
       font-style: normal;
@@ -758,6 +762,301 @@
       }
     }
 
+    /* قسم المكاتب / الفروع - Locations (Flip Cards في صف واحد) */
+    .locations-section {
+      max-width: 1120px;
+      margin: var(--space-lg) auto var(--space-md);
+      padding: 0 24px;
+    }
+
+    .locations-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .locations-header .section-heading {
+      margin-bottom: 0;
+    }
+
+    .locations-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .loc-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background-color: var(--bg-card);
+      color: var(--gold);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    .loc-nav-btn:hover {
+      background-color: var(--gold);
+      color: #181715;
+      border-color: var(--gold);
+    }
+
+    .locations-track {
+      display: flex;
+      flex-direction: row;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 6px 2px 18px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 55, 0.45) transparent;
+    }
+
+    .locations-track::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .locations-track::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .locations-track::-webkit-scrollbar-thumb {
+      background-color: rgba(212, 175, 55, 0.4);
+      border-radius: 999px;
+    }
+
+    .loc-card {
+      flex: 0 0 310px;
+      height: 290px;
+      perspective: 1200px;
+      scroll-snap-align: start;
+      cursor: pointer;
+    }
+
+    .loc-card:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+      border-radius: var(--radius);
+    }
+
+    .loc-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .loc-card.flipped .loc-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .loc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius);
+      background-color: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .loc-front {
+      background:
+        radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 58%),
+        var(--bg-card);
+    }
+
+    .loc-back {
+      transform: rotateY(180deg);
+      border-color: rgba(212, 175, 55, 0.72);
+      background:
+        linear-gradient(160deg, #27231c 0%, #1d1a15 100%);
+    }
+
+    .loc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .loc-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold);
+      background-color: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+    }
+
+    .loc-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .loc-city-wrap {
+      margin: auto 0;
+      padding: 12px 0;
+    }
+
+    .loc-city {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .loc-state {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .loc-flip-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding-top: 12px;
+    }
+
+    .loc-flip-hint span {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .loc-back-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .loc-details {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .loc-details p {
+      line-height: 1.45;
+    }
+
+    .loc-details strong {
+      color: var(--gold);
+      font-weight: 600;
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .loc-details a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .loc-details a:hover {
+      color: var(--gold);
+    }
+
+    .loc-back-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding-top: 10px;
+      font-size: 0.82rem;
+    }
+
+    .loc-dir-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .loc-dir-link:hover {
+      text-decoration: underline;
+    }
+
+    .loc-return {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 768px) {
+      .locations-section {
+        margin: var(--space-md) auto;
+        padding: 0 12px;
+      }
+
+      .locations-header {
+        margin-bottom: 14px;
+      }
+
+      .loc-nav-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+      }
+
+      .locations-track {
+        gap: 12px;
+      }
+
+      .loc-card {
+        flex: 0 0 82%;
+        height: 270px;
+      }
+
+      .loc-face {
+        padding: 18px;
+      }
+
+      .loc-city {
+        font-size: 1.65rem;
+      }
+    }
+
     /* المحتوى الرئيسي */
     main {
       max-width: 720px;
@@ -845,7 +1144,9 @@
       .card-meta,
       .team-card,
       .team-media img,
-      .team-arrow {
+      .team-arrow,
+      .loc-card-inner,
+      .loc-nav-btn {
         transition: none;
       }
     }
@@ -865,6 +1166,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#team">Team</a></li>
+        <li><a href="#locations">Locations</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
@@ -969,64 +1271,234 @@
 
   <section class="team-section" id="team" aria-labelledby="team-heading">
     <p class="section-eyebrow">Our Attorneys</p>
-    <h2 class="section-heading" id="team-heading">Meet the <span class="accent-word">team</span><span class="heading-dot">.</span></h2>
+    <h2 class="section-heading" id="team-heading">Meet the <span class="accent-word accent-word--full">team</span><span class="heading-dot">.</span></h2>
 
     <div class="team-grid">
       <article class="team-card">
         <div class="team-media">
-          <img src="./images/team-1.jpg" alt="Jordan Rowe" loading="lazy" />
+          <img src="./images/team-1.jpg" alt="Arthur Bennett" loading="lazy" />
         </div>
         <div class="team-body">
-          <h3 class="team-name">Jordan Rowe</h3>
+          <h3 class="team-name">Arthur Bennett</h3>
           <p class="team-role">Managing Attorney</p>
           <div class="team-footer">
             <span class="team-specialty">Immigration</span>
-            <a href="#contact" class="team-arrow" aria-label="Contact Jordan Rowe">→</a>
+            <a href="#contact" class="team-arrow" aria-label="Contact Arthur Bennett">→</a>
           </div>
         </div>
       </article>
 
       <article class="team-card">
         <div class="team-media">
-          <img src="./images/team-2.jpg" alt="Daniel Park" loading="lazy" />
+          <img src="./images/team-2.jpg" alt="Kenneth Sato" loading="lazy" />
         </div>
         <div class="team-body">
-          <h3 class="team-name">Daniel Park</h3>
+          <h3 class="team-name">Kenneth Sato</h3>
           <p class="team-role">Senior Partner</p>
           <div class="team-footer">
             <span class="team-specialty">Business Law</span>
-            <a href="#contact" class="team-arrow" aria-label="Contact Daniel Park">→</a>
+            <a href="#contact" class="team-arrow" aria-label="Contact Kenneth Sato">→</a>
           </div>
         </div>
       </article>
 
       <article class="team-card">
         <div class="team-media">
-          <img src="./images/team-3.jpg" alt="Elena Morales" loading="lazy" />
+          <img src="./images/team-3.jpg" alt="Camila Reyes" loading="lazy" />
         </div>
         <div class="team-body">
-          <h3 class="team-name">Elena Morales</h3>
+          <h3 class="team-name">Camila Reyes</h3>
           <p class="team-role">Senior Attorney</p>
           <div class="team-footer">
             <span class="team-specialty">Real Estate</span>
-            <a href="#contact" class="team-arrow" aria-label="Contact Elena Morales">→</a>
+            <a href="#contact" class="team-arrow" aria-label="Contact Camila Reyes">→</a>
           </div>
         </div>
       </article>
 
       <article class="team-card">
         <div class="team-media">
-          <img src="./images/team-4.jpg" alt="Marcus Vance" loading="lazy" />
+          <img src="./images/team-4.jpg" alt="Devon Brooks" loading="lazy" />
         </div>
         <div class="team-body">
-          <h3 class="team-name">Marcus Vance</h3>
+          <h3 class="team-name">Devon Brooks</h3>
           <p class="team-role">Commercial Counsel</p>
           <div class="team-footer">
             <span class="team-specialty">Personal Injury</span>
-            <a href="#contact" class="team-arrow" aria-label="Contact Marcus Vance">→</a>
+            <a href="#contact" class="team-arrow" aria-label="Contact Devon Brooks">→</a>
           </div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="locations-section" id="locations" aria-labelledby="locations-heading">
+    <div class="locations-header">
+      <div>
+        <p class="section-eyebrow">Locations</p>
+        <h2 class="section-heading" id="locations-heading">Our <span class="accent-word accent-word--full">offices</span><span class="heading-dot">.</span></h2>
+      </div>
+      <div class="locations-controls">
+        <button class="loc-nav-btn" id="loc-prev" type="button" aria-label="Previous office">←</button>
+        <button class="loc-nav-btn" id="loc-next" type="button" aria-label="Next office">→</button>
+      </div>
+    </div>
+
+    <div class="locations-track" id="locations-track">
+      <!-- Office 01 -->
+      <div class="loc-card" role="button" tabindex="0" aria-label="Flip Dallas office card">
+        <div class="loc-card-inner">
+          <div class="loc-face loc-front">
+            <div class="loc-top">
+              <span class="loc-num">01</span>
+              <span class="loc-badge">Main Office</span>
+            </div>
+            <div class="loc-city-wrap">
+              <h3 class="loc-city">Dallas</h3>
+              <span class="loc-state">Texas</span>
+            </div>
+            <div class="loc-flip-hint">
+              Tap for details <span>↻</span>
+            </div>
+          </div>
+          <div class="loc-face loc-back">
+            <h3 class="loc-back-title">Dallas Office</h3>
+            <div class="loc-details">
+              <p><strong>Address</strong>12801 N Central Expy, Suite 1100<br />Dallas, TX 75243</p>
+              <p><strong>Phone</strong><a href="tel:+14695550142">(469) 555-0142</a></p>
+              <p><strong>Hours</strong>Mon–Fri: 8:30 AM – 5:30 PM</p>
+            </div>
+            <div class="loc-back-actions">
+              <a href="https://maps.google.com/?q=Dallas,TX+75243" target="_blank" rel="noopener" class="loc-dir-link">Directions →</a>
+              <span class="loc-return">Tap to flip back ↺</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Office 02 -->
+      <div class="loc-card" role="button" tabindex="0" aria-label="Flip Austin office card">
+        <div class="loc-card-inner">
+          <div class="loc-face loc-front">
+            <div class="loc-top">
+              <span class="loc-num">02</span>
+              <span class="loc-badge">Branch</span>
+            </div>
+            <div class="loc-city-wrap">
+              <h3 class="loc-city">Austin</h3>
+              <span class="loc-state">Texas</span>
+            </div>
+            <div class="loc-flip-hint">
+              Tap for details <span>↻</span>
+            </div>
+          </div>
+          <div class="loc-face loc-back">
+            <h3 class="loc-back-title">Austin Office</h3>
+            <div class="loc-details">
+              <p><strong>Address</strong>401 Congress Ave, Suite 1540<br />Austin, TX 78701</p>
+              <p><strong>Phone</strong><a href="tel:+15125550198">(512) 555-0198</a></p>
+              <p><strong>Hours</strong>Mon–Fri: 9:00 AM – 5:00 PM</p>
+            </div>
+            <div class="loc-back-actions">
+              <a href="https://maps.google.com/?q=Austin,TX+78701" target="_blank" rel="noopener" class="loc-dir-link">Directions →</a>
+              <span class="loc-return">Tap to flip back ↺</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Office 03 -->
+      <div class="loc-card" role="button" tabindex="0" aria-label="Flip Houston office card">
+        <div class="loc-card-inner">
+          <div class="loc-face loc-front">
+            <div class="loc-top">
+              <span class="loc-num">03</span>
+              <span class="loc-badge">Branch</span>
+            </div>
+            <div class="loc-city-wrap">
+              <h3 class="loc-city">Houston</h3>
+              <span class="loc-state">Texas</span>
+            </div>
+            <div class="loc-flip-hint">
+              Tap for details <span>↻</span>
+            </div>
+          </div>
+          <div class="loc-face loc-back">
+            <h3 class="loc-back-title">Houston Office</h3>
+            <div class="loc-details">
+              <p><strong>Address</strong>700 Milam St, Suite 1300<br />Houston, TX 77002</p>
+              <p><strong>Phone</strong><a href="tel:+17135550164">(713) 555-0164</a></p>
+              <p><strong>Hours</strong>Mon–Fri: 9:00 AM – 5:00 PM</p>
+            </div>
+            <div class="loc-back-actions">
+              <a href="https://maps.google.com/?q=Houston,TX+77002" target="_blank" rel="noopener" class="loc-dir-link">Directions →</a>
+              <span class="loc-return">Tap to flip back ↺</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Office 04 -->
+      <div class="loc-card" role="button" tabindex="0" aria-label="Flip Fort Worth office card">
+        <div class="loc-card-inner">
+          <div class="loc-face loc-front">
+            <div class="loc-top">
+              <span class="loc-num">04</span>
+              <span class="loc-badge">By Appt</span>
+            </div>
+            <div class="loc-city-wrap">
+              <h3 class="loc-city">Fort Worth</h3>
+              <span class="loc-state">Texas</span>
+            </div>
+            <div class="loc-flip-hint">
+              Tap for details <span>↻</span>
+            </div>
+          </div>
+          <div class="loc-face loc-back">
+            <h3 class="loc-back-title">Fort Worth Office</h3>
+            <div class="loc-details">
+              <p><strong>Address</strong>2100 N Main St, Suite 222<br />Fort Worth, TX 76164</p>
+              <p><strong>Phone</strong><a href="tel:+18175550129">(817) 555-0129</a></p>
+              <p><strong>Hours</strong>By Appointment Only</p>
+            </div>
+            <div class="loc-back-actions">
+              <a href="https://maps.google.com/?q=Fort+Worth,TX+76164" target="_blank" rel="noopener" class="loc-dir-link">Directions →</a>
+              <span class="loc-return">Tap to flip back ↺</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Office 05 -->
+      <div class="loc-card" role="button" tabindex="0" aria-label="Flip San Antonio office card">
+        <div class="loc-card-inner">
+          <div class="loc-face loc-front">
+            <div class="loc-top">
+              <span class="loc-num">05</span>
+              <span class="loc-badge">By Appt</span>
+            </div>
+            <div class="loc-city-wrap">
+              <h3 class="loc-city">San Antonio</h3>
+              <span class="loc-state">Texas</span>
+            </div>
+            <div class="loc-flip-hint">
+              Tap for details <span>↻</span>
+            </div>
+          </div>
+          <div class="loc-face loc-back">
+            <h3 class="loc-back-title">San Antonio Office</h3>
+            <div class="loc-details">
+              <p><strong>Address</strong>8023 Vantage Dr, Suite 690<br />San Antonio, TX 78230</p>
+              <p><strong>Phone</strong><a href="tel:+12105550175">(210) 555-0175</a></p>
+              <p><strong>Hours</strong>By Appointment Only</p>
+            </div>
+            <div class="loc-back-actions">
+              <a href="https://maps.google.com/?q=San+Antonio,TX+78230" target="_blank" rel="noopener" class="loc-dir-link">Directions →</a>
+              <span class="loc-return">Tap to flip back ↺</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1114,6 +1586,65 @@
           }
         }
       });
+    }
+
+    // Flip cards & Horizontal scroll for Locations
+    const locTrack = document.getElementById("locations-track");
+    const locPrev = document.getElementById("loc-prev");
+    const locNext = document.getElementById("loc-next");
+
+    if (locTrack) {
+      let startX = 0;
+      let startY = 0;
+      let isScrolling = false;
+
+      locTrack.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        isScrolling = false;
+      }, { passive: true });
+
+      locTrack.addEventListener("touchmove", (e) => {
+        if (Math.abs(e.touches[0].clientX - startX) > 10 || Math.abs(e.touches[0].clientY - startY) > 10) {
+          isScrolling = true;
+        }
+      }, { passive: true });
+
+      locTrack.addEventListener("click", (e) => {
+        if (isScrolling) return;
+        if (e.target.closest("a")) return;
+        const card = e.target.closest(".loc-card");
+        if (card) {
+          card.classList.toggle("flipped");
+        }
+      });
+
+      locTrack.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          const card = e.target.closest(".loc-card");
+          if (card) {
+            e.preventDefault();
+            card.classList.toggle("flipped");
+          }
+        }
+      });
+
+      const scrollStep = () => {
+        const firstCard = locTrack.querySelector(".loc-card");
+        return firstCard ? firstCard.offsetWidth + 18 : 328;
+      };
+
+      if (locPrev) {
+        locPrev.addEventListener("click", () => {
+          locTrack.scrollBy({ left: -scrollStep(), behavior: "smooth" });
+        });
+      }
+
+      if (locNext) {
+        locNext.addEventListener("click", () => {
+          locTrack.scrollBy({ left: scrollStep(), behavior: "smooth" });
+        });
+      }
     }
   </script>
 
