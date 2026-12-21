@@ -1218,13 +1218,14 @@
       color: var(--text-muted);
       font-size: 1.02rem;
       line-height: 1.55;
-      max-width: 560px;
+      white-space: nowrap;
     }
 
     /* زر وقائمة خيارات الاتصال السريعة */
     .quick-contact-wrap {
       position: relative;
       flex-shrink: 0;
+      margin-left: auto;
     }
 
     .quick-contact-btn {
@@ -1244,12 +1245,20 @@
       transition: background-color 200ms ease, transform 180ms ease;
     }
 
+    .quick-contact-btn .qc-label {
+      display: inline-flex;
+      flex-direction: row;
+      gap: 4px;
+      text-align: center;
+      line-height: 1.15;
+    }
+
     .quick-contact-btn:hover {
       background-color: #f0f0f0;
     }
 
     .quick-contact-btn .qc-caret {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       transition: transform 220ms ease;
     }
 
@@ -1379,16 +1388,45 @@
       resize: vertical;
     }
 
+    /* حقل مفتاح الدولة بعلامة + ثابتة غير قابلة للحذف */
     .phone-row {
       display: flex;
       gap: 8px;
     }
 
-    .phone-code {
-      flex: 0 0 82px;
-      padding-left: 8px;
-      padding-right: 8px;
-      text-align: center;
+    .country-code-wrap {
+      display: flex;
+      align-items: center;
+      flex: 0 0 84px;
+      background-color: #161512;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      padding: 0 10px;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .country-code-wrap:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.18);
+    }
+
+    .country-plus {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.98rem;
+      user-select: none;
+      margin-right: 2px;
+    }
+
+    .country-digits {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      padding: 13px 0;
     }
 
     .legal-box {
@@ -1487,7 +1525,7 @@
       }
 
       .consultation-header {
-        gap: 10px;
+        gap: 8px;
         margin-bottom: 18px;
         align-items: flex-start;
       }
@@ -1509,15 +1547,27 @@
       }
 
       .consultation-sub {
-        font-size: 0.82rem;
-        line-height: 1.45;
+        font-size: 0.74rem;
+        line-height: 1.48;
       }
 
+      /* الكلمات الثلاث واحدة تحت الأخرى وبحجم أصغر في أقصى اليمين على الهاتف */
       .quick-contact-btn {
-        padding: 9px 11px;
-        font-size: 0.74rem;
-        gap: 6px;
+        padding: 7px 9px;
+        font-size: 0.66rem;
+        gap: 5px;
         border-radius: 8px;
+      }
+
+      .quick-contact-btn .qc-label {
+        flex-direction: column;
+        align-items: center;
+        gap: 1px;
+        line-height: 1.15;
+      }
+
+      .quick-contact-btn .qc-caret {
+        font-size: 0.6rem;
       }
 
       .quick-contact-menu {
@@ -1980,7 +2030,11 @@
 
       <div class="quick-contact-wrap" id="quick-contact-wrap">
         <button class="quick-contact-btn" id="quick-contact-btn" type="button" aria-expanded="false" aria-controls="quick-contact-menu">
-          <span>Quick Contact Options</span>
+          <span class="qc-label">
+            <span>Quick</span>
+            <span>Contact</span>
+            <span>Options</span>
+          </span>
           <span class="qc-caret" aria-hidden="true">▼</span>
         </button>
         <div class="quick-contact-menu" id="quick-contact-menu" role="menu">
@@ -2033,7 +2087,10 @@
           <div class="form-group">
             <label for="phone">Phone Number *</label>
             <div class="phone-row">
-              <input class="form-control phone-code" type="text" id="country-code" name="countryCode" value="+1" aria-label="Country code" required />
+              <div class="country-code-wrap">
+                <span class="country-plus" aria-hidden="true">+</span>
+                <input class="country-digits" type="text" id="country-code" name="countryCode" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" value="1" aria-label="Country code digits" required />
+              </div>
               <input class="form-control" type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required />
             </div>
           </div>
@@ -2254,6 +2311,14 @@
           qcWrap.classList.remove("open");
           qcBtn.setAttribute("aria-expanded", "false");
         }
+      });
+    }
+
+    // السماح بكتابة أرقام فقط في مفتاح الدولة (وعلامة + ثابتة خارج الخانة)
+    const countryInput = document.getElementById("country-code");
+    if (countryInput) {
+      countryInput.addEventListener("input", () => {
+        countryInput.value = countryInput.value.replace(/\D/g, "");
       });
     }
 
