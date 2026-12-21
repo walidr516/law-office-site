@@ -756,7 +756,7 @@
       }
     }
 
-    /* قسم المكاتب / الفروع - Locations (Flip Cards في صف واحد) */
+    /* قسم المكاتب / الفروع - Locations */
     .locations-section {
       max-width: 1120px;
       margin: var(--space-lg) auto var(--space-md);
@@ -1180,7 +1180,7 @@
     /* قسم التواصل وحجز الاستشارة - Let's talk. */
     .consultation-section {
       max-width: 1120px;
-      margin: var(--space-lg) auto;
+      margin: var(--space-lg) auto var(--space-lg);
       padding: 0 24px;
     }
 
@@ -1188,14 +1188,36 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
       margin-bottom: 28px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+    }
+
+    .consultation-header-left {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .consultation-header .section-eyebrow {
+      font-size: 1.24rem;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .consultation-header .section-eyebrow::before {
+      width: 62px;
+      height: 3.5px;
+    }
+
+    .consultation-header .section-heading {
+      font-size: clamp(2.85rem, 6.2vw, 4.95rem);
+      margin-bottom: 12px;
     }
 
     .consultation-sub {
       color: var(--text-muted);
       font-size: 1.02rem;
+      line-height: 1.55;
       max-width: 560px;
     }
 
@@ -1209,21 +1231,21 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background-color: var(--bg-card);
-      color: var(--gold);
-      border: 1.5px solid var(--gold);
+      background-color: #ffffff;
+      color: #181715;
+      border: 1.5px solid #ffffff;
       border-radius: 10px;
       padding: 12px 18px;
       font-size: 0.9rem;
       font-weight: 700;
       letter-spacing: 0.03em;
+      white-space: nowrap;
       cursor: pointer;
-      transition: background-color 200ms ease, color 200ms ease;
+      transition: background-color 200ms ease, transform 180ms ease;
     }
 
     .quick-contact-btn:hover {
-      background-color: var(--gold);
-      color: #181715;
+      background-color: #f0f0f0;
     }
 
     .quick-contact-btn .qc-caret {
@@ -1363,7 +1385,7 @@
     }
 
     .phone-code {
-      flex: 0 0 88px;
+      flex: 0 0 82px;
       padding-left: 8px;
       padding-right: 8px;
       text-align: center;
@@ -1387,17 +1409,14 @@
 
     .consent-list {
       margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
 
     .consent-item {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
+      font-size: 0.88rem;
+      color: #ffffff;
       cursor: pointer;
     }
 
@@ -1463,27 +1482,46 @@
 
     @media (max-width: 768px) {
       .consultation-section {
-        margin: var(--space-md) auto;
+        margin: var(--space-md) auto var(--space-lg);
         padding: 0 12px;
       }
 
       .consultation-header {
+        gap: 10px;
         margin-bottom: 18px;
+        align-items: flex-start;
       }
 
-      .quick-contact-wrap {
-        width: 100%;
+      .consultation-header .section-eyebrow {
+        font-size: 0.76rem;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+
+      .consultation-header .section-eyebrow::before {
+        width: 26px;
+        height: 2px;
+      }
+
+      .consultation-header .section-heading {
+        font-size: 1.75rem;
+        margin-bottom: 6px;
+      }
+
+      .consultation-sub {
+        font-size: 0.82rem;
+        line-height: 1.45;
       }
 
       .quick-contact-btn {
-        width: 100%;
-        justify-content: space-between;
+        padding: 9px 11px;
+        font-size: 0.74rem;
+        gap: 6px;
+        border-radius: 8px;
       }
 
       .quick-contact-menu {
-        left: 0;
-        right: 0;
-        width: 100%;
+        width: 220px;
       }
 
       .consultation-card {
@@ -1500,78 +1538,6 @@
       }
     }
 
-    /* المحتوى الرئيسي القديم (مُبقى مؤقتاً كما اتفقنا) */
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: var(--space-lg) var(--space-sm);
-    }
-
-    h2 {
-      color: var(--gold);
-      font-size: clamp(1.25rem, 3.5vw, 1.5rem);
-      margin-bottom: var(--space-sm);
-    }
-
-    .about {
-      margin-bottom: var(--space-lg);
-    }
-
-    .about p {
-      border-left: 2px solid var(--gold);
-      padding-left: var(--space-sm);
-      color: var(--text-main);
-    }
-
-    .services {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-lg);
-    }
-
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius);
-      padding: var(--space-md);
-      transition: border-color 250ms ease, transform 250ms ease;
-    }
-
-    .card:hover {
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
-
-    .card h3 {
-      color: var(--text-main);
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .contact {
-      margin-bottom: var(--space-lg);
-    }
-
-    .contact p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .contact a {
-      color: var(--text-main);
-      text-decoration: none;
-    }
-
-    .contact a:hover {
-      color: var(--gold);
-    }
-
     footer {
       text-align: center;
       padding: var(--space-md) var(--space-sm);
@@ -1581,7 +1547,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .card,
       .accordion-item,
       .card-num,
       .card-meta,
@@ -1610,8 +1575,8 @@
 
       <ul class="nav-links" id="nav-links">
         <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
+        <li><a href="javascript:void(0)">About</a></li>
+        <li><a href="javascript:void(0)">Services</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#locations">Locations</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -2004,16 +1969,15 @@
     <p class="faq-disclaimer">General information only; does not constitute legal advice or establish an attorney-client relationship.</p>
   </section>
 
-  <!-- قسم التواصل وحجز الاستشارة الجديد -->
+  <!-- قسم التواصل وحجز الاستشارة -->
   <section class="consultation-section" id="contact-consultation" aria-labelledby="consultation-heading">
     <div class="consultation-header">
-      <div>
+      <div class="consultation-header-left">
         <p class="section-eyebrow">Contact</p>
         <h2 class="section-heading" id="consultation-heading">Let’s <span class="accent-word accent-word--full">talk</span><span class="heading-dot">.</span></h2>
-        <p class="consultation-sub">Confidential, no obligation. We typically respond within one business day.</p>
+        <p class="consultation-sub">Confidential, no obligation.<br />We typically respond within one business day.</p>
       </div>
 
-      <!-- خيارات اتصال سريعة (سهل التعديل أو حذف أي بند غير مطلوب) -->
       <div class="quick-contact-wrap" id="quick-contact-wrap">
         <button class="quick-contact-btn" id="quick-contact-btn" type="button" aria-expanded="false" aria-controls="quick-contact-menu">
           <span>Quick Contact Options</span>
@@ -2036,11 +2000,11 @@
             <span class="qc-emoji" aria-hidden="true">📍</span>
             <span>Directions<small>Open in Maps</small></span>
           </a>
-          <a href="#contact-consultation" class="qc-item" role="menuitem">
+          <a href="javascript:void(0)" class="qc-item" role="menuitem">
             <span class="qc-emoji" aria-hidden="true">🎥</span>
             <span>Video Call (Zoom)<small>Schedule online meeting</small></span>
           </a>
-          <a href="#contact-consultation" class="qc-item" role="menuitem">
+          <a href="javascript:void(0)" class="qc-item" role="menuitem">
             <span class="qc-emoji" aria-hidden="true">●</span>
             <span>Live Chat<small>Connect with our team</small></span>
           </a>
@@ -2069,12 +2033,7 @@
           <div class="form-group">
             <label for="phone">Phone Number *</label>
             <div class="phone-row">
-              <select class="form-control phone-code" id="country-code" name="countryCode" aria-label="Country code">
-                <option value="+1" selected>+1</option>
-                <option value="+44">+44</option>
-                <option value="+33">+33</option>
-                <option value="+213">+213</option>
-              </select>
+              <input class="form-control phone-code" type="text" id="country-code" name="countryCode" value="+1" aria-label="Country code" required />
               <input class="form-control" type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required />
             </div>
           </div>
@@ -2109,17 +2068,13 @@
         </div>
 
         <div class="legal-box">
-          Submitting this form does not create an attorney-client relationship. Please do not send confidential or time-sensitive information until we have agreed to represent you. All information submitted is kept private in accordance with our <a href="#contact-consultation">Privacy Policy</a>.
+          Submitting this form does not create an attorney-client relationship. Please do not send confidential or time-sensitive information until we have agreed to represent you. All information submitted is kept private in accordance with our <a href="javascript:void(0)">Privacy Policy</a>.
         </div>
 
         <div class="consent-list">
           <label class="consent-item">
             <input type="checkbox" id="consent-terms" required />
             <span>I understand and agree to the disclaimer above. *</span>
-          </label>
-          <label class="consent-item">
-            <input type="checkbox" id="consent-sms" />
-            <span>I agree to receive SMS text messages regarding my consultation request. Message &amp; data rates may apply. Reply STOP to opt out. <span class="opt-tag">(Optional)</span></span>
           </label>
         </div>
 
@@ -2134,34 +2089,6 @@
       </form>
     </div>
   </section>
-
-  <!-- المحتوى السفلي القديم (مُبقى مؤقتاً لحين قرارك بحذفه) -->
-  <main>
-    <section class="about" id="about">
-      <h2>About Us</h2>
-      <p>We provide clear and reliable legal consultations in plain, straightforward language without unnecessary complexity.</p>
-    </section>
-
-    <section class="services" id="services">
-      <div class="card">
-        <h3>Civil Cases</h3>
-        <p>Representation and follow-up for civil and commercial disputes.</p>
-      </div>
-      <div class="card">
-        <h3>Family Law</h3>
-        <p>Family and inheritance matters handled with confidentiality and professionalism.</p>
-      </div>
-      <div class="card">
-        <h3>Contracts &amp; Corporate</h3>
-        <p>Contract drafting and business formation services.</p>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <h2>Contact Us</h2>
-      <p>Phone: <a href="tel:000000000">000 000 000</a> | Email: <a href="mailto:info@example.com">info@example.com</a></p>
-    </section>
-  </main>
 
   <footer>© Law Office</footer>
 
