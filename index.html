@@ -259,7 +259,7 @@
       pointer-events: none;
     }
 
-    /* قسم من نحن - About */
+    /* قسم من نحن - About (الميزان كمشهد خلفي أهدأ ومتلاشٍ) */
     .about-section {
       position: relative;
       max-width: 1120px;
@@ -267,30 +267,94 @@
       padding: 0 24px;
     }
 
-    .about-section::before {
-      content: "";
-      position: absolute;
-      inset: 8% 4%;
-      background: radial-gradient(
-        ellipse 70% 60% at 72% 50%,
-        rgba(212, 175, 55, 0.12),
-        rgba(212, 175, 55, 0.03) 52%,
-        transparent 78%
-      );
-      pointer-events: none;
-      z-index: 0;
+    .about-scene {
+      position: relative;
+      overflow: hidden;
+      padding: 52px 44px;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+      background:
+        radial-gradient(ellipse 68% 72% at 84% 52%, rgba(212, 175, 55, 0.12), transparent 72%),
+        linear-gradient(90deg, var(--bg-dark) 0%, rgba(24, 23, 21, 0.94) 56%, rgba(24, 23, 21, 0.72) 100%);
+      isolation: isolate;
     }
 
-    .about-grid {
+    .about-backdrop {
+      position: absolute;
+      inset: -12% -4% -12% 24%;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      -webkit-mask-image:
+        linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 26%, rgba(0, 0, 0, 0.72) 56%, #000 84%),
+        linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 26%, rgba(0, 0, 0, 0.72) 56%, #000 84%),
+        linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    .about-backdrop-glow {
+      position: absolute;
+      right: 6%;
+      top: 10%;
+      width: 68%;
+      height: 80%;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 55% 48%,
+        rgba(212, 175, 55, 0.24) 0%,
+        rgba(212, 175, 55, 0.08) 46%,
+        transparent 74%
+      );
+      filter: blur(34px);
+      animation: aboutAmbientPulse 7s ease-in-out infinite;
+    }
+
+    @keyframes aboutAmbientPulse {
+      0%, 100% {
+        opacity: 0.65;
+        transform: scale(0.97);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.04);
+      }
+    }
+
+    .about-backdrop img {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-      gap: 40px;
-      align-items: center;
-      padding: 28px 0;
-      border-top: 1px solid rgba(212, 175, 55, 0.16);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+      height: 122%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      opacity: 0.34;
+      filter: saturate(0.88) contrast(1.08) brightness(0.92);
+    }
+
+    .about-scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        var(--bg-dark) 0%,
+        rgba(24, 23, 21, 0.88) 48%,
+        rgba(24, 23, 21, 0.34) 82%,
+        rgba(24, 23, 21, 0.14) 100%
+      );
+    }
+
+    .about-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 62ch;
     }
 
     .about-section .section-heading {
@@ -326,78 +390,32 @@
       flex-wrap: wrap;
     }
 
-    .about-media {
-      position: relative;
-      width: 100%;
-      max-width: 370px;
-      aspect-ratio: 3 / 4;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      isolation: isolate;
-    }
-
-    .about-spotlight {
-      position: absolute;
-      width: 92%;
-      height: 78%;
-      top: 8%;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(255, 224, 130, 0.34) 0%, rgba(212, 175, 55, 0.16) 42%, transparent 72%);
-      filter: blur(26px);
-      z-index: 0;
-      pointer-events: none;
-      animation: scaleGlowPulse 6s ease-in-out infinite;
-    }
-
-    @keyframes scaleGlowPulse {
-      0%, 100% {
-        opacity: 0.78;
-        transform: scale(0.96);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.05);
-      }
-    }
-
-    .about-ground-shadow {
-      position: absolute;
-      bottom: 7%;
-      width: 72%;
-      height: 28px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, rgba(212, 175, 55, 0.14) 55%, transparent 78%);
-      filter: blur(10px);
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .about-media img {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      pointer-events: none;
-      filter:
-        contrast(1.06)
-        drop-shadow(0 0 18px rgba(212, 175, 55, 0.22))
-        drop-shadow(0 18px 26px rgba(0, 0, 0, 0.7));
-    }
-
     @media (max-width: 900px) {
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        padding: 24px 0;
+      .about-scene {
+        padding: 36px 24px;
       }
 
-      .about-media {
-        max-width: 280px;
+      .about-backdrop {
+        inset: 14% -10% -12% -10%;
+        justify-content: center;
+        -webkit-mask-image:
+          radial-gradient(ellipse 74% 72% at 50% 56%, rgba(0, 0, 0, 0.85) 28%, transparent 78%);
+        mask-image:
+          radial-gradient(ellipse 74% 72% at 50% 56%, rgba(0, 0, 0, 0.85) 28%, transparent 78%);
+      }
+
+      .about-backdrop img {
+        height: 100%;
+        opacity: 0.25;
+      }
+
+      .about-scene::after {
+        background: linear-gradient(
+          180deg,
+          rgba(24, 23, 21, 0.92) 0%,
+          rgba(24, 23, 21, 0.78) 62%,
+          rgba(24, 23, 21, 0.45) 100%
+        );
       }
     }
 
@@ -405,6 +423,10 @@
       .about-section {
         margin: var(--space-md) auto;
         padding: 0 12px;
+      }
+
+      .about-scene {
+        padding: 28px 18px;
       }
 
       .about-section .section-heading {
@@ -2081,7 +2103,7 @@
         transition: none;
       }
 
-      .about-spotlight,
+      .about-backdrop-glow,
       .consultation-card::before {
         animation: none;
         opacity: 0.45;
@@ -2136,7 +2158,12 @@
 
   <!-- قسم من نحن - About -->
   <section class="about-section" id="about" aria-labelledby="about-heading">
-    <div class="about-grid">
+    <div class="about-scene">
+      <div class="about-backdrop" aria-hidden="true">
+        <div class="about-backdrop-glow"></div>
+        <img src="./Picsart_26-12-22_22-04-48-222.png" alt="" loading="lazy" />
+      </div>
+
       <div class="about-copy">
         <p class="section-eyebrow">About</p>
         <h2 class="section-heading" id="about-heading">
@@ -2158,12 +2185,6 @@
           <a href="#contact-consultation" class="cta-btn">Request a Consultation →</a>
           <a href="#practice-heading" class="footer-ghost-btn">Learn About Our Firm</a>
         </div>
-      </div>
-
-      <div class="about-media" aria-hidden="true">
-        <div class="about-spotlight"></div>
-        <div class="about-ground-shadow"></div>
-        <img src="./Picsart_26-12-22_22-04-48-222.png" alt="" loading="lazy" />
       </div>
     </div>
   </section>
