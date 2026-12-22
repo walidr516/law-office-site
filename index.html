@@ -1322,35 +1322,50 @@
       flex-shrink: 0;
     }
 
-    /* بطاقة النموذج: تدرجات رمادية باردة إلى داكنة مع موجة أسرع وواضحة */
+    /* بطاقة النموذج: خلفية ثابتة مع لمعة ذهبية خفيفة على الحافة */
     .consultation-card {
       position: relative;
-      overflow: hidden;
-      background: linear-gradient(120deg, #131518 0%, #31363d 32%, #4a515c 52%, #1e2126 78%, #101214 100%);
-      background-size: 320% 320%;
-      border: 1px solid rgba(212, 175, 55, 0.45);
+      background-color: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.38);
       border-radius: var(--radius);
       padding: 32px;
-      animation: coolSlateWave 6.5s ease-in-out infinite alternate;
+      isolation: isolate;
     }
 
-    @keyframes coolSlateWave {
+    .consultation-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(
+        115deg,
+        transparent 28%,
+        rgba(212, 175, 55, 0.15) 42%,
+        rgba(255, 226, 130, 0.92) 50%,
+        rgba(212, 175, 55, 0.15) 58%,
+        transparent 72%
+      );
+      background-size: 280% 280%;
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      animation: borderSheenSweep 6.5s ease-in-out infinite;
+    }
+
+    @keyframes borderSheenSweep {
       0% {
-        background-position: 0% 0%;
+        background-position: 100% 0%;
       }
       50% {
-        background-position: 100% 60%;
+        background-position: 0% 100%;
       }
       100% {
-        background-position: 18% 100%;
+        background-position: 100% 0%;
       }
-    }
-
-    .consultation-card .form-control,
-    .consultation-card .country-code-wrap,
-    .consultation-card .legal-box {
-      background-color: rgba(16, 17, 20, 0.88);
-      backdrop-filter: blur(4px);
     }
 
     .form-grid {
@@ -1634,8 +1649,9 @@
         transition: none;
       }
 
-      .consultation-card {
+      .consultation-card::before {
         animation: none;
+        opacity: 0.45;
       }
     }
   </style>
