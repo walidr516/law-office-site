@@ -1322,34 +1322,34 @@
       flex-shrink: 0;
     }
 
-    /* بطاقة النموذج بموجة تدرج بطيئة */
+    /* بطاقة النموذج: تدرجات رمادية باردة إلى داكنة مع موجة أسرع وواضحة */
     .consultation-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(125deg, #23201a 0%, #191713 38%, #2d2517 70%, #1d1a15 100%);
-      background-size: 260% 260%;
-      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: linear-gradient(120deg, #131518 0%, #31363d 32%, #4a515c 52%, #1e2126 78%, #101214 100%);
+      background-size: 320% 320%;
+      border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: var(--radius);
       padding: 32px;
-      animation: slowGradientWave 18s ease-in-out infinite alternate;
+      animation: coolSlateWave 6.5s ease-in-out infinite alternate;
     }
 
-    @keyframes slowGradientWave {
+    @keyframes coolSlateWave {
       0% {
-        background-position: 0% 50%;
+        background-position: 0% 0%;
       }
       50% {
-        background-position: 100% 25%;
+        background-position: 100% 60%;
       }
       100% {
-        background-position: 15% 90%;
+        background-position: 18% 100%;
       }
     }
 
     .consultation-card .form-control,
     .consultation-card .country-code-wrap,
     .consultation-card .legal-box {
-      background-color: rgba(22, 21, 18, 0.88);
+      background-color: rgba(16, 17, 20, 0.88);
       backdrop-filter: blur(4px);
     }
 
@@ -2232,7 +2232,6 @@
       });
     }
 
-    // Flip cards & Horizontal scroll for Locations
     const locTrack = document.getElementById("locations-track");
     const locPrev = document.getElementById("loc-prev");
     const locNext = document.getElementById("loc-next");
@@ -2291,7 +2290,6 @@
       }
     }
 
-    // FAQ Accordion
     const faqList = document.getElementById("faq-list");
     if (faqList) {
       const faqItems = Array.from(faqList.querySelectorAll(".faq-item"));
@@ -2321,7 +2319,6 @@
       });
     }
 
-    // Quick Contact Dropdown
     const qcWrap = document.getElementById("quick-contact-wrap");
     const qcBtn = document.getElementById("quick-contact-btn");
 
@@ -2340,7 +2337,6 @@
       });
     }
 
-    // السماح بكتابة أرقام فقط في مفتاح الدولة (وعلامة + ثابتة خارج الخانة)
     const countryInput = document.getElementById("country-code");
     if (countryInput) {
       countryInput.addEventListener("input", () => {
@@ -2348,7 +2344,6 @@
       });
     }
 
-    // Consultation Form Demo Submit
     const consultForm = document.getElementById("consultation-form");
     const formSuccess = document.getElementById("form-success");
 
