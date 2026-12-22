@@ -1322,12 +1322,35 @@
       flex-shrink: 0;
     }
 
-    /* بطاقة النموذج */
+    /* بطاقة النموذج بموجة تدرج بطيئة */
     .consultation-card {
-      background-color: var(--bg-card);
-      border: 1px solid rgba(212, 175, 55, 0.38);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #23201a 0%, #191713 38%, #2d2517 70%, #1d1a15 100%);
+      background-size: 260% 260%;
+      border: 1px solid rgba(212, 175, 55, 0.42);
       border-radius: var(--radius);
       padding: 32px;
+      animation: slowGradientWave 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowGradientWave {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 25%;
+      }
+      100% {
+        background-position: 15% 90%;
+      }
+    }
+
+    .consultation-card .form-control,
+    .consultation-card .country-code-wrap,
+    .consultation-card .legal-box {
+      background-color: rgba(22, 21, 18, 0.88);
+      backdrop-filter: blur(4px);
     }
 
     .form-grid {
@@ -1527,7 +1550,7 @@
       .consultation-header {
         gap: 8px;
         margin-bottom: 18px;
-        align-items: flex-start;
+        align-items: flex-end;
       }
 
       .consultation-header .section-eyebrow {
@@ -1551,7 +1574,6 @@
         line-height: 1.48;
       }
 
-      /* الكلمات الثلاث واحدة تحت الأخرى وبحجم أصغر في أقصى اليمين على الهاتف */
       .quick-contact-btn {
         padding: 7px 9px;
         font-size: 0.66rem;
@@ -1610,6 +1632,10 @@
       .quick-contact-btn,
       .submit-btn {
         transition: none;
+      }
+
+      .consultation-card {
+        animation: none;
       }
     }
   </style>
