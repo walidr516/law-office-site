@@ -259,6 +259,114 @@
       pointer-events: none;
     }
 
+    /* قسم من نحن - About */
+    .about-section {
+      max-width: 1120px;
+      margin: var(--space-lg) auto var(--space-md);
+      padding: 0 24px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 32px;
+      align-items: center;
+      background-color: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+    }
+
+    .about-section .section-heading {
+      font-size: clamp(2.1rem, 4.2vw, 3.45rem);
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    .about-lead {
+      color: var(--text-muted);
+      font-size: 1.04rem;
+      line-height: 1.7;
+      max-width: 56ch;
+    }
+
+    .about-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .about-media {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 9 / 16;
+      max-height: 430px;
+      margin: 0 auto;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background-color: #0e0d0b;
+      isolation: isolate;
+    }
+
+    .about-glow {
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.28), transparent 70%);
+      filter: blur(18px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .about-media video {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: screen;
+      -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 68%, transparent 100%);
+      mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 68%, transparent 100%);
+      pointer-events: none;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 24px 18px;
+      }
+
+      .about-media {
+        max-width: 240px;
+        max-height: 300px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .about-section {
+        margin: var(--space-md) auto;
+        padding: 0 12px;
+      }
+
+      .about-section .section-heading {
+        font-size: 1.75rem;
+      }
+
+      .about-lead {
+        font-size: 0.92rem;
+      }
+
+      .about-actions .cta-btn,
+      .about-actions .footer-ghost-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
     /* قسم عرض الخدمات القانونية */
     .practice-section {
       max-width: 1120px;
@@ -1931,8 +2039,8 @@
 
       <ul class="nav-links" id="nav-links">
         <li><a href="#home">Home</a></li>
-        <li><a href="javascript:void(0)">About</a></li>
-        <li><a href="javascript:void(0)">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#practice-heading">Services</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#locations">Locations</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -1963,6 +2071,33 @@
     <video id="bg-video" autoplay muted loop playsinline preload="auto">
       <source src="./video_web_720p.mp4" type="video/mp4" />
     </video>
+  </section>
+
+  <!-- قسم من نحن - About -->
+  <section class="about-section" id="about" aria-labelledby="about-heading">
+    <div class="about-grid">
+      <div class="about-copy">
+        <p class="section-eyebrow">About</p>
+        <h2 class="section-heading" id="about-heading">
+          Trusted legal counsel for <span class="accent-word">individuals</span>, businesses &amp; families<span class="heading-dot">.</span>
+        </h2>
+        <p class="about-lead">
+          We provide clear, strategic representation across immigration, estate &amp; probate, real estate, business law, and personal injury—serving clients in person and remotely across our regional offices.
+        </p>
+
+        <div class="about-actions">
+          <a href="#contact-consultation" class="cta-btn">Request a Consultation →</a>
+          <a href="#practice-heading" class="footer-ghost-btn">Learn About Our Firm</a>
+        </div>
+      </div>
+
+      <div class="about-media" data-about-media>
+        <div class="about-glow" aria-hidden="true"></div>
+        <video id="about-scale-video" autoplay muted loop playsinline preload="metadata">
+          <source src="./scale_loop.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
   </section>
 
   <section class="practice-section" aria-labelledby="practice-heading">
@@ -2487,6 +2622,7 @@
           <h3 class="footer-col-title">Quick Links</h3>
           <ul class="footer-links">
             <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
             <li><a href="#practice-heading">Practice Areas</a></li>
             <li><a href="#team">Our Attorneys</a></li>
             <li><a href="#locations">Offices</a></li>
@@ -2547,6 +2683,12 @@
     if (bgVideo) {
       bgVideo.muted = true;
       bgVideo.play().catch(() => {});
+    }
+
+    const aboutScaleVideo = document.getElementById("about-scale-video");
+    if (aboutScaleVideo) {
+      aboutScaleVideo.muted = true;
+      aboutScaleVideo.play().catch(() => {});
     }
 
     const menuToggle = document.getElementById("menu-toggle");
