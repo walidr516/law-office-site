@@ -259,7 +259,7 @@
       pointer-events: none;
     }
 
-    /* قسم من نحن - About */
+    /* قسم من نحن - About (بدون كادر + خلفية الموقع + توهج CSS للميزان المفرغ) */
     .about-section {
       max-width: 1120px;
       margin: var(--space-lg) auto var(--space-md);
@@ -268,13 +268,13 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 36px;
       align-items: center;
-      background-color: var(--bg-card);
-      border: 1px solid rgba(212, 175, 55, 0.34);
-      border-radius: var(--radius);
-      padding: 36px 32px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 12px 0;
     }
 
     .about-section .section-heading {
@@ -301,48 +301,62 @@
     .about-media {
       position: relative;
       width: 100%;
-      max-width: 340px;
-      aspect-ratio: 9 / 16;
-      max-height: 430px;
+      max-width: 350px;
+      aspect-ratio: 3 / 4;
       margin: 0 auto;
-      border-radius: var(--radius);
-      overflow: hidden;
-      background-color: #0e0d0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       isolation: isolate;
     }
 
     .about-glow {
       position: absolute;
-      inset: 12%;
+      inset: 12% 6%;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.28), transparent 70%);
-      filter: blur(18px);
+      background: radial-gradient(
+        circle,
+        rgba(212, 175, 55, 0.36) 0%,
+        rgba(212, 175, 55, 0.14) 46%,
+        transparent 74%
+      );
+      filter: blur(26px);
       z-index: 0;
       pointer-events: none;
+      animation: scaleGlowPulse 5.5s ease-in-out infinite;
     }
 
-    .about-media video {
+    @keyframes scaleGlowPulse {
+      0%, 100% {
+        opacity: 0.78;
+        transform: scale(0.96);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+    }
+
+    .about-media img {
       position: relative;
       z-index: 1;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      mix-blend-mode: screen;
-      -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 68%, transparent 100%);
-      mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 68%, transparent 100%);
+      object-fit: contain;
+      display: block;
       pointer-events: none;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
     }
 
     @media (max-width: 900px) {
       .about-grid {
         grid-template-columns: 1fr;
         gap: 24px;
-        padding: 24px 18px;
+        padding: 8px 0;
       }
 
       .about-media {
-        max-width: 240px;
-        max-height: 300px;
+        max-width: 265px;
       }
     }
 
@@ -2021,6 +2035,7 @@
         transition: none;
       }
 
+      .about-glow,
       .consultation-card::before {
         animation: none;
         opacity: 0.45;
@@ -2091,11 +2106,9 @@
         </div>
       </div>
 
-      <div class="about-media" data-about-media>
-        <div class="about-glow" aria-hidden="true"></div>
-        <video id="about-scale-video" autoplay muted loop playsinline preload="metadata">
-          <source src="./scale_loop.mp4" type="video/mp4" />
-        </video>
+      <div class="about-media" aria-hidden="true">
+        <div class="about-glow"></div>
+        <img src="./Picsart_26-12-22_22-04-48-222.png" alt="" loading="lazy" />
       </div>
     </div>
   </section>
@@ -2683,12 +2696,6 @@
     if (bgVideo) {
       bgVideo.muted = true;
       bgVideo.play().catch(() => {});
-    }
-
-    const aboutScaleVideo = document.getElementById("about-scale-video");
-    if (aboutScaleVideo) {
-      aboutScaleVideo.muted = true;
-      aboutScaleVideo.play().catch(() => {});
     }
 
     const menuToggle = document.getElementById("menu-toggle");
