@@ -234,12 +234,12 @@
       }
     }
 
-    /* فيديو الخلفية */
+    /* فيديو الخلفية بدون أي تظليل */
     .hero-bg {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background-color: #12110f;
+      background-color: #050505;
       overflow: hidden;
       z-index: 1;
     }
@@ -252,41 +252,16 @@
       pointer-events: none;
     }
 
-    .hero-bg::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(24, 23, 21, 0.05) 0%,
-        rgba(24, 23, 21, 0.18) 65%,
-        rgba(5, 5, 5, 0.96) 100%
-      );
-      pointer-events: none;
-    }
-
-    /* قسم About السوداء: من الغبار الذهبي تولد العدالة */
+    /* قسم About ملتصق مباشرة بالفيديو بدون فراغ أو تظليل */
     .justice-section {
       position: relative;
       width: 100%;
       background-color: #050505;
       color: #ffffff;
       margin-top: 0;
-      padding-top: 24px;
+      padding-top: 0;
       z-index: 2;
       overflow-x: clip;
-    }
-
-    .justice-section::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 24px;
-      background: linear-gradient(to bottom, #050505 0%, rgba(5, 5, 5, 0) 100%);
-      pointer-events: none;
-      z-index: 3;
     }
 
     .justice-scroll-track {
@@ -491,7 +466,7 @@
 
       .justice-section {
         margin-top: 0;
-        padding-top: 16px;
+        padding-top: 0;
       }
 
       .justice-scroll-track {
