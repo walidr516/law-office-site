@@ -259,49 +259,35 @@
       pointer-events: none;
     }
 
-    /* 4. الأبواب (The Doors) */
-    .doors-section {
-      max-width: 1120px;
+    /* 5. الميثاق المختوم (The Sealed Charter) */
+    .charter-section {
+      max-width: 960px;
       margin: 56px auto;
       padding: 0 24px;
     }
 
-    .doors-frame {
+    .charter-sheet {
       position: relative;
-      min-height: 400px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      overflow: hidden;
-      perspective: 1600px;
       background:
-        radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.22), rgba(35, 32, 26, 0.94) 64%, #151412 100%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
+        radial-gradient(circle at top center, rgba(212, 175, 55, 0.09), transparent 58%),
+        linear-gradient(180deg, #24211b 0%, #1c1914 100%);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      border-radius: var(--radius);
+      padding: 56px 48px 46px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
-    .doors-interior {
-      position: relative;
-      z-index: 1;
-      min-height: 400px;
-      padding: 64px 36px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      opacity: 0.15;
-      transform: scale(0.97);
-      transition: opacity 850ms cubic-bezier(0.22, 1, 0.36, 1) 220ms,
-                  transform 850ms cubic-bezier(0.22, 1, 0.36, 1) 220ms;
+    .charter-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      border-radius: 8px;
+      pointer-events: none;
     }
 
-    .doors-frame.is-open .doors-interior {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .doors-eyebrow {
-      font-size: 0.78rem;
+    .charter-eyebrow {
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.24em;
       text-transform: uppercase;
@@ -309,127 +295,115 @@
       margin-bottom: 14px;
     }
 
-    .doors-heading {
+    .charter-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.9rem, 4vw, 3.1rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.95rem);
       font-weight: 400;
       color: #ffffff;
-      line-height: 1.2;
-      max-width: 24ch;
-      margin-bottom: 16px;
+      line-height: 1.18;
+      margin-bottom: 20px;
     }
 
-    .doors-copy {
-      max-width: 56ch;
+    .charter-paragraph {
+      font-size: 1.04rem;
       color: var(--text-muted);
-      font-size: 1rem;
-      line-height: 1.75;
-      margin-bottom: 24px;
+      line-height: 1.85;
+      opacity: 0.2;
+      transform: translateY(10px);
+      transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) 140ms,
+                  transform 720ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
     }
 
-    .doors-replay {
+    .charter-sheet.is-sealed .charter-paragraph {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .charter-footer {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .charter-line-wrap {
+      flex: 1 1 280px;
+      min-width: 180px;
+    }
+
+    .charter-line-svg {
+      width: 100%;
+      height: 20px;
+      display: block;
+      overflow: visible;
+    }
+
+    .charter-line-path {
+      stroke-dasharray: 520;
+      stroke-dashoffset: 520;
+      transition: stroke-dashoffset 1200ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;
+    }
+
+    .charter-sheet.is-sealed .charter-line-path {
+      stroke-dashoffset: 0;
+    }
+
+    .charter-caption {
       font-size: 0.78rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--gold);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.5);
-      padding-bottom: 3px;
+      color: var(--text-muted);
+      margin-top: 6px;
     }
 
-    .doors-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      display: flex;
-      pointer-events: none;
-    }
-
-    .door-leaf {
-      position: relative;
-      width: 50%;
-      height: 100%;
+    .charter-seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
       background:
-        linear-gradient(180deg, #211d17 0%, #161411 50%, #1c1813 100%);
-      transition: transform 1150ms cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 1150ms ease;
-      display: flex;
+        radial-gradient(circle at 35% 30%, rgba(244, 218, 128, 0.25), rgba(35, 32, 26, 0.96) 72%);
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.12), 0 8px 20px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: scale(1.22) rotate(-14deg);
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1) 760ms,
+                  transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 760ms;
+      flex-shrink: 0;
     }
 
-    .door-leaf--left {
-      transform-origin: left center;
-      border-right: 1.5px solid rgba(212, 175, 55, 0.65);
-      box-shadow: inset -12px 0 28px rgba(0, 0, 0, 0.65);
-    }
-
-    .door-leaf--right {
-      transform-origin: right center;
-      border-left: 1.5px solid rgba(212, 175, 55, 0.65);
-      box-shadow: inset 12px 0 28px rgba(0, 0, 0, 0.65);
-    }
-
-    .door-leaf svg {
-      width: 82%;
-      height: 82%;
-      max-width: 360px;
-      max-height: 300px;
-      opacity: 0.9;
-    }
-
-    .door-handle {
-      position: absolute;
-      top: 50%;
-      width: 8px;
-      height: 54px;
-      transform: translateY(-50%);
-      border-radius: 999px;
-      background: linear-gradient(180deg, #f3dc8a, #b88e24);
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
-    }
-
-    .door-leaf--left .door-handle {
-      right: 14px;
-    }
-
-    .door-leaf--right .door-handle {
-      left: 14px;
-    }
-
-    .doors-frame.is-open .door-leaf--left {
-      transform: rotateY(-102deg);
-    }
-
-    .doors-frame.is-open .door-leaf--right {
-      transform: rotateY(102deg);
+    .charter-sheet.is-sealed .charter-seal {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
     }
 
     @media (max-width: 768px) {
-      .doors-section {
+      .charter-section {
         margin: 28px auto;
         padding: 0 12px;
       }
 
-      .doors-frame,
-      .doors-interior {
-        min-height: 330px;
+      .charter-sheet {
+        padding: 34px 22px 28px;
       }
 
-      .doors-interior {
-        padding: 40px 18px;
+      .charter-paragraph {
+        font-size: 0.95rem;
       }
 
-      .doors-heading {
-        font-size: 1.55rem;
-      }
-
-      .doors-copy {
-        font-size: 0.9rem;
-      }
-
-      .door-handle {
-        height: 38px;
-        width: 6px;
+      .charter-seal {
+        width: 56px;
+        height: 56px;
+        font-size: 1rem;
       }
     }
 
@@ -2069,8 +2043,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .doors-interior,
-      .door-leaf,
+      .charter-paragraph,
+      .charter-line-path,
+      .charter-seal,
       .accordion-item,
       .card-num,
       .card-meta,
@@ -2089,14 +2064,14 @@
         transition: none;
       }
 
-      .doors-frame .door-leaf--left,
-      .doors-frame .door-leaf--right {
-        transform: rotateY(-102deg);
-      }
-
-      .doors-frame .doors-interior {
+      .charter-sheet .charter-paragraph,
+      .charter-sheet .charter-seal {
         opacity: 1;
         transform: none;
+      }
+
+      .charter-sheet .charter-line-path {
+        stroke-dashoffset: 0;
       }
 
       .consultation-card::before {
@@ -2151,40 +2126,24 @@
     </video>
   </section>
 
-  <!-- 4. الأبواب (The Doors) -->
-  <section class="doors-section" id="about" aria-labelledby="doors-heading">
-    <div class="doors-frame" id="doors-frame" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle chamber doors">
-      <div class="doors-interior">
-        <p class="doors-eyebrow">Inside The Chambers</p>
-        <h2 class="doors-heading" id="doors-heading">Quiet authority behind every argument.</h2>
-        <p class="doors-copy">
-          We prepare every filing as if it will be tested at trial—combining measured counsel, disciplined research, and direct partner accountability.
-        </p>
-        <span class="doors-replay">Tap to close / reopen</span>
-      </div>
+  <!-- 5. الميثاق المختوم (The Sealed Charter) -->
+  <section class="charter-section" id="about" aria-labelledby="charter-heading">
+    <div class="charter-sheet" id="charter-sheet">
+      <p class="charter-eyebrow">The Sealed Charter</p>
+      <h2 class="charter-title" id="charter-heading">Our standard is simple.</h2>
+      <p class="charter-paragraph">
+        Every client receives direct partner judgment, candid risk assessment before a single filing is made, and disciplined execution from intake to resolution. We do not measure representation by volume—we measure it by how firmly your position holds when pressure peaks.
+      </p>
 
-      <div class="doors-overlay" aria-hidden="true">
-        <div class="door-leaf door-leaf--left">
-          <svg viewBox="0 0 240 320" fill="none">
-            <rect x="18" y="18" width="204" height="284" rx="4" stroke="#d4af37" stroke-opacity="0.55" stroke-width="1.5" />
-            <rect x="34" y="34" width="172" height="112" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" />
-            <rect x="34" y="174" width="172" height="112" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" />
-            <circle cx="120" cy="90" r="24" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2" />
-            <path d="M120 58 L120 122 M96 90 L144 90" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" />
+      <div class="charter-footer">
+        <div class="charter-line-wrap">
+          <svg class="charter-line-svg" viewBox="0 0 520 20" fill="none" aria-hidden="true">
+            <path class="charter-line-path" d="M2 12 C120 12, 175 7, 290 11 C385 14, 455 12, 518 12" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" />
           </svg>
-          <span class="door-handle"></span>
+          <p class="charter-caption">Managing Partners’ Pledge</p>
         </div>
 
-        <div class="door-leaf door-leaf--right">
-          <svg viewBox="0 0 240 320" fill="none">
-            <rect x="18" y="18" width="204" height="284" rx="4" stroke="#d4af37" stroke-opacity="0.55" stroke-width="1.5" />
-            <rect x="34" y="34" width="172" height="112" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" />
-            <rect x="34" y="174" width="172" height="112" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" />
-            <circle cx="120" cy="230" r="24" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2" />
-            <path d="M120 198 L120 262 M96 230 L144 230" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" />
-          </svg>
-          <span class="door-handle"></span>
-        </div>
+        <div class="charter-seal" aria-label="Law Office Seal">LO</div>
       </div>
     </div>
   </section>
@@ -2793,43 +2752,27 @@
       });
     }
 
-    /* فتح الأبواب مع التمرير وإمكانية تبديلها بالنقر */
-    const doorsFrame = document.getElementById("doors-frame");
-    if (doorsFrame) {
-      const setDoorsState = (open) => {
-        doorsFrame.classList.toggle("is-open", open);
-        doorsFrame.setAttribute("aria-pressed", String(open));
-      };
+    /* رسم خط الميثاق وتفعيل الختم مع التمرير */
+    const charterSheet = document.getElementById("charter-sheet");
+    if (charterSheet) {
+      const sealCharter = () => charterSheet.classList.add("is-sealed");
 
       if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
-                setDoorsState(true);
+                sealCharter();
                 observer.unobserve(entry.target);
               }
             });
           },
-          { threshold: 0.28, rootMargin: "0px 0px -8% 0px" }
+          { threshold: 0.25, rootMargin: "0px 0px -8% 0px" }
         );
-        observer.observe(doorsFrame);
+        observer.observe(charterSheet);
       } else {
-        setDoorsState(true);
+        sealCharter();
       }
-
-      doorsFrame.addEventListener("click", () => {
-        const nextOpen = !doorsFrame.classList.contains("is-open");
-        setDoorsState(nextOpen);
-      });
-
-      doorsFrame.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          const nextOpen = !doorsFrame.classList.contains("is-open");
-          setDoorsState(nextOpen);
-        }
-      });
     }
 
     const accordionRow = document.getElementById("accordion-row");
