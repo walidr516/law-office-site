@@ -241,6 +241,7 @@
       aspect-ratio: 16 / 9;
       background-color: #12110f;
       overflow: hidden;
+      z-index: 1;
     }
 
     .hero-bg video {
@@ -255,155 +256,195 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to bottom, rgba(24, 23, 21, 0.08), rgba(24, 23, 21, 0.35));
+      background: linear-gradient(
+        to bottom,
+        rgba(24, 23, 21, 0.05) 0%,
+        rgba(24, 23, 21, 0.18) 65%,
+        rgba(5, 5, 5, 0.96) 100%
+      );
       pointer-events: none;
     }
 
-    /* 5. الميثاق المختوم (The Sealed Charter) */
-    .charter-section {
-      max-width: 960px;
-      margin: 56px auto;
-      padding: 0 24px;
-    }
-
-    .charter-sheet {
+    /* قسم About السوداء: من الغبار الذهبي تولد العدالة */
+    .justice-section {
       position: relative;
-      background:
-        radial-gradient(circle at top center, rgba(212, 175, 55, 0.09), transparent 58%),
-        linear-gradient(180deg, #24211b 0%, #1c1914 100%);
-      border: 1px solid rgba(212, 175, 55, 0.34);
-      border-radius: var(--radius);
-      padding: 56px 48px 46px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      width: 100%;
+      background-color: #050505;
+      color: #ffffff;
+      margin-top: -54px;
+      padding-top: 54px;
+      z-index: 2;
+      overflow-x: clip;
     }
 
-    .charter-sheet::before {
+    .justice-section::before {
       content: "";
       position: absolute;
-      inset: 10px;
-      border: 1px solid rgba(212, 175, 55, 0.14);
-      border-radius: 8px;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 110px;
+      background: linear-gradient(to bottom, #050505 0%, rgba(5, 5, 5, 0) 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .justice-scroll-track {
+      position: relative;
+      height: 290vh;
+    }
+
+    .justice-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      background-color: #050505;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .justice-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    .justice-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 44%,
+        rgba(255, 234, 158, 0.42) 0%,
+        rgba(212, 175, 55, 0.14) 36%,
+        rgba(5, 5, 5, 0) 72%
+      );
+      mix-blend-mode: screen;
+      will-change: opacity, transform;
+    }
+
+    .justice-copy {
+      position: relative;
+      z-index: 4;
+      max-width: 720px;
+      padding: 0 24px;
+      text-align: center;
+      margin-top: 195px;
       pointer-events: none;
     }
 
-    .charter-eyebrow {
-      font-size: 0.74rem;
+    .justice-eyebrow {
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 420ms ease, transform 420ms ease;
     }
 
-    .charter-title {
+    .justice-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.9rem, 3.8vw, 2.95rem);
-      font-weight: 400;
+      font-size: clamp(2.1rem, 5.2vw, 3.85rem);
+      font-weight: 500;
+      line-height: 1.12;
       color: #ffffff;
-      line-height: 1.18;
-      margin-bottom: 20px;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 520ms ease, transform 520ms ease;
     }
 
-    .charter-paragraph {
-      font-size: 1.04rem;
+    .justice-subtitle {
+      margin: 14px auto 24px;
+      max-width: 48ch;
+      font-size: 1rem;
+      line-height: 1.7;
       color: var(--text-muted);
-      line-height: 1.85;
-      opacity: 0.2;
-      transform: translateY(10px);
-      transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) 140ms,
-                  transform 720ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 520ms ease, transform 520ms ease;
     }
 
-    .charter-sheet.is-sealed .charter-paragraph {
+    .justice-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--gold);
+      color: #181715;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 9px;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.24);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: auto;
+      transition: opacity 520ms ease, transform 520ms ease, background-color 200ms ease;
+    }
+
+    .justice-cta:hover {
+      background-color: #e2bf4a;
+    }
+
+    .justice-copy.is-visible .justice-eyebrow,
+    .justice-copy.is-visible .justice-title,
+    .justice-copy.is-visible .justice-subtitle,
+    .justice-copy.is-visible .justice-cta {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .charter-footer {
-      margin-top: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
+    .justice-copy.is-visible .justice-title {
+      transition-delay: 80ms;
     }
 
-    .charter-line-wrap {
-      flex: 1 1 280px;
-      min-width: 180px;
+    .justice-copy.is-visible .justice-subtitle {
+      transition-delay: 170ms;
     }
 
-    .charter-line-svg {
-      width: 100%;
-      height: 20px;
-      display: block;
-      overflow: visible;
-    }
-
-    .charter-line-path {
-      stroke-dasharray: 520;
-      stroke-dashoffset: 520;
-      transition: stroke-dashoffset 1200ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;
-    }
-
-    .charter-sheet.is-sealed .charter-line-path {
-      stroke-dashoffset: 0;
-    }
-
-    .charter-caption {
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .charter-seal {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background:
-        radial-gradient(circle at 35% 30%, rgba(244, 218, 128, 0.25), rgba(35, 32, 26, 0.96) 72%);
-      color: var(--gold);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.12), 0 8px 20px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      transform: scale(1.22) rotate(-14deg);
-      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1) 760ms,
-                  transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 760ms;
-      flex-shrink: 0;
-    }
-
-    .charter-sheet.is-sealed .charter-seal {
-      opacity: 1;
-      transform: scale(1) rotate(0deg);
+    .justice-copy.is-visible .justice-cta {
+      transition-delay: 260ms;
     }
 
     @media (max-width: 768px) {
-      .charter-section {
-        margin: 28px auto;
-        padding: 0 12px;
+      .hero-bg {
+        margin-bottom: 0;
       }
 
-      .charter-sheet {
-        padding: 34px 22px 28px;
+      .justice-section {
+        margin-top: -32px;
+        padding-top: 32px;
       }
 
-      .charter-paragraph {
-        font-size: 0.95rem;
+      .justice-scroll-track {
+        height: 265vh;
       }
 
-      .charter-seal {
-        width: 56px;
-        height: 56px;
-        font-size: 1rem;
+      .justice-copy {
+        margin-top: 175px;
+        padding: 0 16px;
+      }
+
+      .justice-subtitle {
+        font-size: 0.92rem;
+        margin: 10px auto 18px;
+      }
+
+      .justice-cta {
+        padding: 10px 20px;
+        font-size: 0.86rem;
       }
     }
 
@@ -2043,9 +2084,34 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .charter-paragraph,
-      .charter-line-path,
-      .charter-seal,
+      .justice-scroll-track {
+        height: auto;
+      }
+
+      .justice-stage {
+        position: relative;
+        height: auto;
+        min-height: 440px;
+        padding: 56px 16px;
+      }
+
+      .justice-canvas,
+      .justice-flash {
+        display: none;
+      }
+
+      .justice-copy {
+        margin-top: 0;
+      }
+
+      .justice-eyebrow,
+      .justice-title,
+      .justice-subtitle,
+      .justice-cta {
+        opacity: 1;
+        transform: none;
+      }
+
       .accordion-item,
       .card-num,
       .card-meta,
@@ -2062,16 +2128,6 @@
       .footer-links a,
       .footer-top-btn {
         transition: none;
-      }
-
-      .charter-sheet .charter-paragraph,
-      .charter-sheet .charter-seal {
-        opacity: 1;
-        transform: none;
-      }
-
-      .charter-sheet .charter-line-path {
-        stroke-dashoffset: 0;
       }
 
       .consultation-card::before {
@@ -2126,24 +2182,21 @@
     </video>
   </section>
 
-  <!-- 5. الميثاق المختوم (The Sealed Charter) -->
-  <section class="charter-section" id="about" aria-labelledby="charter-heading">
-    <div class="charter-sheet" id="charter-sheet">
-      <p class="charter-eyebrow">The Sealed Charter</p>
-      <h2 class="charter-title" id="charter-heading">Our standard is simple.</h2>
-      <p class="charter-paragraph">
-        Every client receives direct partner judgment, candid risk assessment before a single filing is made, and disciplined execution from intake to resolution. We do not measure representation by volume—we measure it by how firmly your position holds when pressure peaks.
-      </p>
+  <!-- About: من الغبار الذهبي تولد العدالة -->
+  <section class="justice-section" id="about" aria-labelledby="justice-heading">
+    <div class="justice-scroll-track" id="justice-track">
+      <div class="justice-stage">
+        <canvas class="justice-canvas" id="justice-canvas" aria-hidden="true"></canvas>
+        <div class="justice-flash" id="justice-flash" aria-hidden="true"></div>
 
-      <div class="charter-footer">
-        <div class="charter-line-wrap">
-          <svg class="charter-line-svg" viewBox="0 0 520 20" fill="none" aria-hidden="true">
-            <path class="charter-line-path" d="M2 12 C120 12, 175 7, 290 11 C385 14, 455 12, 518 12" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" />
-          </svg>
-          <p class="charter-caption">Managing Partners’ Pledge</p>
+        <div class="justice-copy" id="justice-copy">
+          <p class="justice-eyebrow">From Golden Dust</p>
+          <h2 class="justice-title" id="justice-heading">Justice, carefully built.</h2>
+          <p class="justice-subtitle">
+            Measured strategy, disciplined preparation, and steady advocacy when the stakes are highest.
+          </p>
+          <a href="#contact-consultation" class="justice-cta">Book Consultation →</a>
         </div>
-
-        <div class="charter-seal" aria-label="Law Office Seal">LO</div>
       </div>
     </div>
   </section>
@@ -2752,28 +2805,298 @@
       });
     }
 
-    /* رسم خط الميثاق وتفعيل الختم مع التمرير */
-    const charterSheet = document.getElementById("charter-sheet");
-    if (charterSheet) {
-      const sealCharter = () => charterSheet.classList.add("is-sealed");
+    /* من الغبار الذهبي تولد العدالة */
+    (() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const track = document.getElementById("justice-track");
+      const canvas = document.getElementById("justice-canvas");
+      const flashEl = document.getElementById("justice-flash");
+      const copyEl = document.getElementById("justice-copy");
 
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                sealCharter();
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.25, rootMargin: "0px 0px -8% 0px" }
-        );
-        observer.observe(charterSheet);
-      } else {
-        sealCharter();
+      if (!track || !canvas || reducedMotion) {
+        if (copyEl) copyEl.classList.add("is-visible");
+        return;
       }
-    }
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const isMobile = window.innerWidth <= 768;
+      const PARTICLE_COUNT = isMobile ? 220 : 380;
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let scrollProgress = 0;
+      let smoothProgress = 0;
+
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+      // بناء نقاط الميزان الهندسي
+      function buildScaleTargets(w, h) {
+        const cx = w * 0.5;
+        const cy = h * 0.37;
+        const scaleSize = Math.min(w * 0.72, h * 0.44, 420);
+        const beamHalf = scaleSize * 0.44;
+        const mastTop = cy - scaleSize * 0.36;
+        const mastBottom = cy + scaleSize * 0.38;
+        const chainLen = scaleSize * 0.25;
+        const panWidth = scaleSize * 0.23;
+
+        const points = [];
+        const addLine = (x1, y1, x2, y2, count, group) => {
+          for (let i = 0; i < count; i++) {
+            const t = count === 1 ? 0.5 : i / (count - 1);
+            points.push({
+              x: lerp(x1, x2, t),
+              y: lerp(y1, y2, t),
+              group
+            });
+          }
+        };
+
+        // العمود والقاعدة
+        addLine(cx, mastTop, cx, mastBottom, 46, "mast");
+        addLine(cx - scaleSize * 0.21, mastBottom, cx + scaleSize * 0.21, mastBottom, 26, "base");
+        addLine(cx - scaleSize * 0.11, mastBottom - 10, cx + scaleSize * 0.11, mastBottom - 10, 14, "base");
+
+        // العارضة الأفقية
+        addLine(cx - beamHalf, mastTop, cx + beamHalf, mastTop, 56, "beam");
+
+        // الكفة اليسرى
+        const leftPivotX = cx - beamHalf;
+        const leftPanY = mastTop + chainLen;
+        addLine(leftPivotX, mastTop, leftPivotX - panWidth * 0.44, leftPanY, 18, "left");
+        addLine(leftPivotX, mastTop, leftPivotX + panWidth * 0.44, leftPanY, 18, "left");
+        addLine(leftPivotX - panWidth * 0.5, leftPanY, leftPivotX + panWidth * 0.5, leftPanY, 22, "left");
+
+        // الكفة اليمنى
+        const rightPivotX = cx + beamHalf;
+        const rightPanY = mastTop + chainLen;
+        addLine(rightPivotX, mastTop, rightPivotX - panWidth * 0.44, rightPanY, 18, "right");
+        addLine(rightPivotX, mastTop, rightPivotX + panWidth * 0.44, rightPanY, 18, "right");
+        addLine(rightPivotX - panWidth * 0.5, rightPanY, rightPivotX + panWidth * 0.5, rightPanY, 22, "right");
+
+        return {
+          cx,
+          cy,
+          mastTop,
+          beamHalf,
+          leftPivotX,
+          rightPivotX,
+          points
+        };
+      }
+
+      let geometry = buildScaleTargets(1000, 700);
+
+      const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => {
+        const seed = (i * 9301 + 49297) % 233280 / 233280;
+        const seed2 = ((i + 17) * 49297 + 1337) % 233280 / 233280;
+        return {
+          scatterX: seed,
+          scatterY: seed2 * 0.72,
+          fallSpeed: 0.00055 + seed * 0.00065,
+          driftPhase: seed2 * Math.PI * 2,
+          driftAmp: 6 + seed * 18,
+          size: 1.1 + seed2 * 2.2,
+          alpha: 0.35 + seed * 0.65,
+          targetIndex: i,
+          jitterSeed: seed * 100
+        };
+      });
+
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        geometry = buildScaleTargets(width, height);
+      };
+
+      const updateScrollProgress = () => {
+        const rect = track.getBoundingClientRect();
+        const scrollable = Math.max(1, rect.height - window.innerHeight);
+        scrollProgress = clamp(-rect.top / scrollable, 0, 1);
+      };
+
+      resize();
+      updateScrollProgress();
+
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("scroll", updateScrollProgress, { passive: true });
+
+      const drawScaleGlow = (strength, tiltAngle, flashAlpha) => {
+        const { cx, mastTop, beamHalf, leftPivotX, rightPivotX } = geometry;
+        const beamLen = beamHalf * 2;
+        const scaleSize = Math.min(width * 0.72, height * 0.44, 420);
+        const mastBottom = mastTop + scaleSize * 0.74;
+        const chainLen = scaleSize * 0.25;
+        const panWidth = scaleSize * 0.23;
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+
+        // العمود والقاعدة
+        ctx.strokeStyle = `rgba(212, 175, 55, ${0.26 * strength})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, mastTop);
+        ctx.lineTo(cx, mastBottom);
+        ctx.moveTo(cx - scaleSize * 0.21, mastBottom);
+        ctx.lineTo(cx + scaleSize * 0.21, mastBottom);
+        ctx.stroke();
+
+        // العارضة المائلة
+        ctx.save();
+        ctx.translate(cx, mastTop);
+        ctx.rotate(tiltAngle);
+
+        ctx.strokeStyle = `rgba(244, 214, 114, ${0.42 * strength})`;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(-beamHalf, 0);
+        ctx.lineTo(beamHalf, 0);
+        ctx.stroke();
+
+        // الكفة اليسرى
+        const lx = -beamHalf;
+        ctx.strokeStyle = `rgba(212, 175, 55, ${0.32 * strength})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(lx, 0);
+        ctx.lineTo(lx - panWidth * 0.44, chainLen);
+        ctx.moveTo(lx, 0);
+        ctx.lineTo(lx + panWidth * 0.44, chainLen);
+        ctx.moveTo(lx - panWidth * 0.5, chainLen);
+        ctx.lineTo(lx + panWidth * 0.5, chainLen);
+        ctx.stroke();
+
+        // الكفة اليمنى
+        const rx = beamHalf;
+        ctx.beginPath();
+        ctx.moveTo(rx, 0);
+        ctx.lineTo(rx - panWidth * 0.44, chainLen);
+        ctx.moveTo(rx, 0);
+        ctx.lineTo(rx + panWidth * 0.44, chainLen);
+        ctx.moveTo(rx - panWidth * 0.5, chainLen);
+        ctx.lineTo(rx + panWidth * 0.5, chainLen);
+        ctx.stroke();
+
+        ctx.restore();
+
+        // هالة مركزية وقت الومضة
+        if (flashAlpha > 0.01) {
+          const rad = Math.max(width, height) * 0.45;
+          const grad = ctx.createRadialGradient(cx, mastTop + 26, 4, cx, mastTop + 26, rad);
+          grad.addColorStop(0, `rgba(255, 238, 172, ${0.48 * flashAlpha})`);
+          grad.addColorStop(0.38, `rgba(212, 175, 55, ${0.18 * flashAlpha})`);
+          grad.addColorStop(1, "rgba(212, 175, 55, 0)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        ctx.restore();
+      };
+
+      let lastTime = performance.now();
+
+      const tick = (now) => {
+        const dt = Math.min(48, now - lastTime);
+        lastTime = now;
+
+        smoothProgress = lerp(smoothProgress, scrollProgress, 0.085);
+        const p = smoothProgress;
+
+        // المراحل الخمس
+        const gatherT = easeInOutCubic(clamp((p - 0.14) / 0.34, 0, 1));
+        const tiltRaw = clamp((p - 0.42) / 0.28, 0, 1);
+        const tiltWave = Math.sin(tiltRaw * Math.PI * 1.65) * Math.exp(-tiltRaw * 1.55);
+        const tiltAngle = tiltWave * 0.16;
+
+        const flashRaw = clamp((p - 0.62) / 0.24, 0, 1);
+        const flashAlpha = Math.sin(flashRaw * Math.PI);
+
+        if (flashEl) {
+          flashEl.style.opacity = String(flashAlpha);
+          const scale = 0.88 + flashRaw * 0.34;
+          flashEl.style.transform = `scale(${scale})`;
+        }
+
+        if (copyEl) {
+          copyEl.classList.toggle("is-visible", p >= 0.68);
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        // غبار ذهبي هابط من حافة الفيديو العلوية
+        const topDustAlpha = clamp(1 - p * 2.2, 0.18, 0.9);
+        const topGrad = ctx.createLinearGradient(0, 0, 0, height * 0.32);
+        topGrad.addColorStop(0, `rgba(212, 175, 55, ${0.22 * topDustAlpha})`);
+        topGrad.addColorStop(1, "rgba(5, 5, 5, 0)");
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(0, 0, width, height * 0.32);
+
+        const targets = geometry.points;
+        const { cx, mastTop } = geometry;
+        const cosA = Math.cos(tiltAngle);
+        const sinA = Math.sin(tiltAngle);
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+
+        for (let i = 0; i < particles.length; i++) {
+          const pt = particles[i];
+          pt.scatterY += pt.fallSpeed * dt;
+          if (pt.scatterY > 1.05) {
+            pt.scatterY = -0.04;
+          }
+
+          const driftX = Math.sin(now * 0.0012 + pt.driftPhase) * pt.driftAmp * (1 - gatherT * 0.85);
+          const scatterX = pt.scatterX * width + driftX;
+          const scatterY = pt.scatterY * height;
+
+          const tgt = targets[i % targets.length];
+          let tx = tgt.x;
+          let ty = tgt.y;
+
+          // تطبيق ميل الكفتين على الأجزاء المعلقة
+          if (tgt.group === "beam" || tgt.group === "left" || tgt.group === "right") {
+            const dx = tx - cx;
+            const dy = ty - mastTop;
+            tx = cx + dx * cosA - dy * sinA;
+            ty = mastTop + dx * sinA + dy * cosA;
+          }
+
+          const x = lerp(scatterX, tx, gatherT);
+          const y = lerp(scatterY, ty, gatherT);
+
+          const twinkle = 0.72 + 0.28 * Math.sin(now * 0.003 + pt.jitterSeed);
+          const alpha = clamp(pt.alpha * twinkle * (0.45 + gatherT * 0.55 + flashAlpha * 0.35), 0.12, 1);
+          const radius = pt.size * (0.85 + gatherT * 0.35 + flashAlpha * 0.45);
+
+          ctx.fillStyle = `rgba(244, 215, 118, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+
+        if (gatherT > 0.22) {
+          drawScaleGlow(clamp((gatherT - 0.22) / 0.78, 0, 1), tiltAngle, flashAlpha);
+        }
+
+        requestAnimationFrame(tick);
+      };
+
+      requestAnimationFrame(tick);
+    })();
 
     const accordionRow = document.getElementById("accordion-row");
     if (accordionRow) {
