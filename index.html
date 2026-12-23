@@ -305,7 +305,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding-top: 7vh;
+      padding-top: 4.5vh;
     }
 
     .justice-canvas {
@@ -319,8 +319,8 @@
 
     .justice-scale-wrap {
       position: relative;
-      width: min(94vw, 1180px);
-      height: 55vh;
+      width: min(98vw, 1340px);
+      height: 64vh;
       transform: scale(0.95);
       transform-origin: 50% 45%;
       z-index: 2;
@@ -340,8 +340,8 @@
       display: block;
       mix-blend-mode: screen;
       filter: drop-shadow(0 0 34px rgba(212, 175, 55, 0.34));
-      -webkit-mask-image: radial-gradient(ellipse 58% 66% at 50% 48%, #000 38%, rgba(0, 0, 0, 0.35) 68%, transparent 92%);
-      mask-image: radial-gradient(ellipse 58% 66% at 50% 48%, #000 38%, rgba(0, 0, 0, 0.35) 68%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 48%, #000 40%, rgba(0, 0, 0, 0.38) 70%, transparent 94%);
+      mask-image: radial-gradient(ellipse 62% 70% at 50% 48%, #000 40%, rgba(0, 0, 0, 0.38) 70%, transparent 94%);
     }
 
     .justice-flash {
@@ -365,7 +365,7 @@
       position: relative;
       z-index: 4;
       max-width: 780px;
-      margin-top: 10vh;
+      margin-top: 3.5vh;
       padding: 0 20px;
       text-align: center;
       background: none;
@@ -464,16 +464,16 @@
       }
 
       .justice-stage {
-        padding-top: 5vh;
+        padding-top: 3.5vh;
       }
 
       .justice-scale-wrap {
-        width: min(96vw, 760px);
-        height: 50vh;
+        width: min(99vw, 840px);
+        height: 58vh;
       }
 
       .justice-copy {
-        margin-top: 12vh;
+        margin-top: 4.5vh;
         padding: 0 14px;
         background: none;
       }
@@ -3037,10 +3037,10 @@
         ctx.fillStyle = topGrad;
         ctx.fillRect(0, 0, width, height * 0.32);
 
-        const boxW = isMobile ? Math.min(width * 0.96, 760) : Math.min(width * 0.94, 1180);
-        const boxH = Math.min(height * (isMobile ? 0.50 : 0.55), boxW * 1.14);
+        const boxW = isMobile ? Math.min(width * 0.99, 840) : Math.min(width * 0.98, 1340);
+        const boxH = Math.min(height * (isMobile ? 0.58 : 0.64), boxW * 1.14);
         const boxCenterX = width * 0.5;
-        const boxCenterY = height * (isMobile ? 0.30 : 0.345);
+        const boxCenterY = height * (isMobile ? 0.325 : 0.365);
         const radAngle = (tiltDeg * Math.PI) / 180;
         const cosA = Math.cos(radAngle);
         const sinA = Math.sin(radAngle);
