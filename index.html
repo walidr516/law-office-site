@@ -252,7 +252,7 @@
       pointer-events: none;
     }
 
-    /* الفكرة 2: قسم About ملتصق مباشرة بالفيديو مع توحيد التوهج العلوي في Canvas */
+    /* الفكرة 3: قسم About ملتصق مباشرة بالفيديو مع وهج خلفي موحّد خلف الالتقاء (Glow Seam) */
     .justice-section {
       position: relative;
       width: 100%;
@@ -262,6 +262,23 @@
       padding-top: 0;
       z-index: 2;
       overflow-x: clip;
+    }
+
+    .justice-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 140px;
+      background: radial-gradient(
+        ellipse 62% 100% at 72% 0%,
+        rgba(212, 175, 55, 0.14) 0%,
+        rgba(212, 175, 55, 0.05) 52%,
+        rgba(5, 5, 5, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 5;
     }
 
     .justice-scroll-track {
@@ -467,6 +484,10 @@
       .justice-section {
         margin-top: 0;
         padding-top: 0;
+      }
+
+      .justice-section::before {
+        height: 100px;
       }
 
       .justice-scroll-track {
@@ -3037,21 +3058,13 @@
 
         ctx.clearRect(0, 0, width, height);
 
-        /* الفكرة 2: توحيد التوهج العلوي مع موضع التمثال وإزالة الشريط الزيتوني العريض */
-        const topDustAlpha = clamp(1 - p * 2.4, 0.05, 0.45);
-        const seamGlow = ctx.createRadialGradient(
-          width * 0.72,
-          0,
-          0,
-          width * 0.72,
-          0,
-          Math.max(width * 0.42, 260)
-        );
-        seamGlow.addColorStop(0, `rgba(212, 175, 55, ${0.14 * topDustAlpha})`);
-        seamGlow.addColorStop(0.55, `rgba(212, 175, 55, ${0.04 * topDustAlpha})`);
-        seamGlow.addColorStop(1, "rgba(5, 5, 5, 0)");
-        ctx.fillStyle = seamGlow;
-        ctx.fillRect(0, 0, width, height * 0.34);
+        /* إبقاء التدرج العلوي خفيفًا جدًا ليتكامل مع .justice-section::before */
+        const topDustAlpha = clamp(1 - p * 2.4, 0.06, 0.5);
+        const topGrad = ctx.createLinearGradient(0, 0, 0, height * 0.25);
+        topGrad.addColorStop(0, `rgba(212, 175, 55, ${0.1 * topDustAlpha})`);
+        topGrad.addColorStop(1, "rgba(5, 5, 5, 0)");
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(0, 0, width, height * 0.25);
 
         const boxW = isMobile ? width : Math.min(width, 1600);
         const boxH = Math.min(height * (isMobile ? 0.76 : 0.78), boxW * 1.14);
