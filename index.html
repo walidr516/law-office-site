@@ -367,18 +367,18 @@
     .justice-copy {
       position: absolute;
       left: 50%;
-      bottom: 3.5vh;
+      bottom: 4.5vh;
       transform: translateX(-50%);
       z-index: 4;
-      width: min(860px, 92vw);
-      padding: 0 20px;
+      width: min(780px, 94vw);
+      padding: 0 16px;
       text-align: center;
       background: none;
       pointer-events: none;
     }
 
     .justice-eyebrow {
-      font-size: 1.05rem;
+      font-size: 0.88rem;
       font-weight: 700;
       letter-spacing: 0.26em;
       text-transform: uppercase;
@@ -391,7 +391,7 @@
 
     .justice-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(3.1rem, 6.2vw, 4.9rem);
+      font-size: clamp(2.45rem, 5.8vw, 4.25rem);
       font-weight: 500;
       line-height: 1.12;
       color: #ffffff;
@@ -402,9 +402,9 @@
     }
 
     .justice-subtitle {
-      margin: 14px auto 26px;
-      max-width: 52ch;
-      font-size: 1.32rem;
+      margin: 12px auto 22px;
+      max-width: 50ch;
+      font-size: 1.12rem;
       line-height: 1.65;
       color: var(--text-muted);
       opacity: 0;
@@ -419,9 +419,9 @@
       background-color: var(--gold);
       color: #181715;
       text-decoration: none;
-      font-size: 1.12rem;
+      font-size: 1rem;
       font-weight: 700;
-      padding: 14px 32px;
+      padding: 12px 26px;
       border-radius: 9px;
       box-shadow: 0 10px 28px rgba(212, 175, 55, 0.24);
       opacity: 0;
@@ -454,6 +454,36 @@
       transition-delay: 260ms;
     }
 
+    /* تكبير الكتابة على الكمبيوتر فقط */
+    @media (min-width: 769px) {
+      .justice-copy {
+        bottom: 4vh;
+        width: min(1040px, 92vw);
+        padding: 0 24px;
+      }
+
+      .justice-eyebrow {
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+      }
+
+      .justice-title {
+        font-size: clamp(4.4rem, 7.5vw, 6.8rem);
+        line-height: 1.06;
+      }
+
+      .justice-subtitle {
+        font-size: 1.55rem;
+        max-width: 56ch;
+        margin: 16px auto 28px;
+      }
+
+      .justice-cta {
+        font-size: 1.25rem;
+        padding: 16px 40px;
+      }
+    }
+
     @media (max-width: 768px) {
       .hero-bg {
         margin-bottom: 0;
@@ -476,7 +506,6 @@
 
       .justice-copy {
         bottom: 3.5vh;
-        width: min(780px, 94vw);
         padding: 0 14px;
         background: none;
       }
