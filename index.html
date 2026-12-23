@@ -259,7 +259,7 @@
       pointer-events: none;
     }
 
-    /* قسم من نحن - About (فكرة 1: ميثاق ذهبي / لوحة بيان Statement Plaque) */
+    /* قسم من نحن - About (فكرة 2: Split Monolith) */
     .about-section {
       position: relative;
       max-width: 1120px;
@@ -267,131 +267,190 @@
       padding: 0 24px;
     }
 
-    .about-plaque {
+    .about-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .about-monolith {
       position: relative;
-      border-radius: 16px;
-      padding: 54px 48px;
+      border-radius: 14px;
+      padding: 36px 34px 34px 40px;
       background:
-        radial-gradient(ellipse 72% 48% at 50% 0%, rgba(255, 224, 130, 0.18), rgba(212, 175, 55, 0.05) 54%, transparent 78%),
-        linear-gradient(180deg, #242018 0%, #191713 58%, #141310 100%);
-      border: 1px solid rgba(212, 175, 55, 0.36);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 228, 145, 0.24),
-        0 24px 60px rgba(0, 0, 0, 0.45);
+        radial-gradient(ellipse 80% 55% at 15% 0%, rgba(212, 175, 55, 0.14), transparent 72%),
+        linear-gradient(180deg, #211e18 0%, #161411 100%);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       overflow: hidden;
       isolation: isolate;
     }
 
-    .about-plaque::before {
+    .about-monolith::before {
       content: "";
       position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      padding: 1.5px;
-      background: linear-gradient(
-        115deg,
-        transparent 28%,
-        rgba(212, 175, 55, 0.16) 43%,
-        rgba(255, 226, 130, 0.9) 50%,
-        rgba(212, 175, 55, 0.16) 57%,
-        transparent 72%
-      );
-      background-size: 280% 280%;
-      -webkit-mask:
-        linear-gradient(#000 0 0) content-box,
-        linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      animation: borderSheenSweep 7s ease-in-out infinite;
-    }
-
-    .about-plaque-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-    }
-
-    .about-seal {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
+      left: 0;
+      top: 12%;
+      bottom: 12%;
+      width: 3px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      background-color: rgba(212, 175, 55, 0.08);
-      color: var(--gold);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(212, 175, 55, 0.28) 25%,
+        rgba(255, 228, 140, 0.96) 50%,
+        rgba(212, 175, 55, 0.28) 75%,
+        transparent 100%
+      );
+      background-size: 100% 240%;
+      animation: monolithBeam 5.5s ease-in-out infinite;
     }
 
-    .about-statement {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.15rem, 4.6vw, 3.85rem);
-      font-weight: 500;
-      line-height: 1.1;
-      letter-spacing: -0.015em;
-      color: #ffffff;
-      max-width: 24ch;
-      margin-bottom: 18px;
+    @keyframes monolithBeam {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 0% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    .about-section .section-heading {
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 1.12;
+      margin-bottom: 14px;
     }
 
     .about-lead {
       color: var(--text-muted);
-      font-size: 1.06rem;
-      line-height: 1.75;
-      max-width: 62ch;
+      font-size: 0.98rem;
+      line-height: 1.72;
+      max-width: 50ch;
     }
 
-    .about-pillars {
+    .about-metrics {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 32px;
-      padding-top: 26px;
-      border-top: 1px solid rgba(212, 175, 55, 0.22);
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
     }
 
-    .about-pillar {
-      padding: 16px 18px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, rgba(255, 224, 130, 0.05), rgba(24, 23, 21, 0.55));
+    .about-metric {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: rgba(24, 23, 21, 0.65);
       border: 1px solid rgba(212, 175, 55, 0.2);
     }
 
-    .about-pillar-num {
+    .about-metric strong {
+      display: block;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.65rem;
+      font-size: 1.25rem;
       color: var(--gold);
       line-height: 1.1;
-      margin-bottom: 4px;
     }
 
-    .about-pillar-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+    .about-metric span {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #ffffff;
-      margin-bottom: 2px;
-    }
-
-    .about-pillar-desc {
-      font-size: 0.85rem;
       color: var(--text-muted);
     }
 
     .about-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-top: 28px;
+      gap: 12px;
+      margin-top: 24px;
       flex-wrap: wrap;
+    }
+
+    .about-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 410px;
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      background:
+        radial-gradient(circle at 50% 34%, rgba(255, 224, 130, 0.28), rgba(212, 175, 55, 0.08) 48%, #11100d 82%);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      isolation: isolate;
+    }
+
+    .about-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(16, 15, 13, 0.45) 0%, rgba(16, 15, 13, 0) 28%),
+        linear-gradient(to top, rgba(14, 13, 11, 0.92) 0%, rgba(14, 13, 11, 0.35) 34%, transparent 62%);
+    }
+
+    .about-frame-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 3;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background-color: rgba(24, 23, 21, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .about-frame img {
+      position: relative;
+      z-index: 1;
+      width: 92%;
+      height: 92%;
+      object-fit: contain;
+      display: block;
+      filter: contrast(1.08) saturate(1.08) drop-shadow(0 18px 26px rgba(0, 0, 0, 0.72));
+    }
+
+    .about-frame-caption {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+
+    .about-frame-caption span {
+      font-family: system-ui, sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    @media (max-width: 900px) {
+      .about-split {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .about-frame {
+        min-height: 310px;
+      }
     }
 
     @media (max-width: 768px) {
@@ -400,24 +459,33 @@
         padding: 0 12px;
       }
 
-      .about-plaque {
-        padding: 28px 18px;
-        border-radius: 12px;
+      .about-monolith {
+        padding: 24px 18px 22px 24px;
       }
 
-      .about-statement {
-        font-size: 1.85rem;
+      .about-section .section-heading {
+        font-size: 1.72rem;
       }
 
       .about-lead {
-        font-size: 0.94rem;
+        font-size: 0.92rem;
       }
 
-      .about-pillars {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        margin-top: 22px;
-        padding-top: 18px;
+      .about-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .about-metric {
+        padding: 8px;
+      }
+
+      .about-metric strong {
+        font-size: 1.02rem;
+      }
+
+      .about-metric span {
+        font-size: 0.6rem;
       }
 
       .about-actions .cta-btn,
@@ -2081,7 +2149,7 @@
         transition: none;
       }
 
-      .about-plaque::before,
+      .about-monolith::before,
       .consultation-card::before {
         animation: none;
         opacity: 0.45;
@@ -2134,43 +2202,48 @@
     </video>
   </section>
 
-  <!-- قسم من نحن - About (Statement Plaque) -->
+  <!-- قسم من نحن - About (Split Monolith) -->
   <section class="about-section" id="about" aria-labelledby="about-heading">
-    <div class="about-plaque">
-      <div class="about-plaque-top">
-        <p class="section-eyebrow" style="margin-bottom: 0;">About</p>
-        <span class="about-seal">Private Counsel Charter</span>
+    <div class="about-split">
+      <div class="about-monolith">
+        <div>
+          <p class="section-eyebrow">About</p>
+          <h2 class="section-heading" id="about-heading">
+            Trusted legal counsel for <span class="accent-word">individuals</span>, businesses &amp; families<span class="heading-dot">.</span>
+          </h2>
+          <p class="about-lead">
+            We provide clear, strategic representation across immigration, estate &amp; probate, real estate, business law, and personal injury—serving clients in person and remotely across our regional offices.
+          </p>
+
+          <div class="about-metrics">
+            <div class="about-metric">
+              <strong>05</strong>
+              <span>Markets</span>
+            </div>
+            <div class="about-metric">
+              <strong>05</strong>
+              <span>Disciplines</span>
+            </div>
+            <div class="about-metric">
+              <strong>1:1</strong>
+              <span>Counsel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-actions">
+          <a href="#contact-consultation" class="cta-btn">Request a Consultation →</a>
+          <a href="#practice-heading" class="footer-ghost-btn">Learn About Our Firm</a>
+        </div>
       </div>
 
-      <h2 class="about-statement" id="about-heading">
-        Decisive <span class="accent-word">strategy</span> for moments that define your future<span class="heading-dot">.</span>
-      </h2>
-
-      <p class="about-lead">
-        We represent individuals, families, and enterprises across immigration, estate &amp; probate, real estate, business law, and personal injury—combining direct partner judgment with disciplined execution in person and remotely.
-      </p>
-
-      <div class="about-pillars">
-        <div class="about-pillar">
-          <div class="about-pillar-num">05</div>
-          <div class="about-pillar-label">Practice Areas</div>
-          <div class="about-pillar-desc">Focused legal disciplines under one roof</div>
+      <div class="about-frame" aria-hidden="true">
+        <span class="about-frame-tag">Signature Emblem</span>
+        <img src="./Picsart_26-12-22_22-04-48-222.png" alt="" loading="lazy" />
+        <div class="about-frame-caption">
+          <strong>Scales of Justice</strong>
+          <span>Est. Counsel</span>
         </div>
-        <div class="about-pillar">
-          <div class="about-pillar-num">05</div>
-          <div class="about-pillar-label">US Markets</div>
-          <div class="about-pillar-desc">Regional offices &amp; secure remote counsel</div>
-        </div>
-        <div class="about-pillar">
-          <div class="about-pillar-num">100%</div>
-          <div class="about-pillar-label">Discretion</div>
-          <div class="about-pillar-desc">Direct partner review from day one</div>
-        </div>
-      </div>
-
-      <div class="about-actions">
-        <a href="#contact-consultation" class="cta-btn">Request a Consultation →</a>
-        <a href="#practice-heading" class="footer-ghost-btn">Explore Practice Areas</a>
       </div>
     </div>
   </section>
