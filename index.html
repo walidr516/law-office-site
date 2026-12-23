@@ -360,19 +360,20 @@
       will-change: opacity, transform;
     }
 
-    /* الكتابة أسفل الميزان مباشرة وبدون أي خلفية */
+    /* الكتابة أسفل الميزان في المساحة السوداء وبدون خلفية */
     .justice-copy {
       position: relative;
       z-index: 4;
       max-width: 780px;
-      padding: 18px 20px 0;
+      margin-top: 10vh;
+      padding: 0 20px;
       text-align: center;
       background: none;
       pointer-events: none;
     }
 
     .justice-eyebrow {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 700;
       letter-spacing: 0.26em;
       text-transform: uppercase;
@@ -385,7 +386,7 @@
 
     .justice-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.35rem, 5.6vw, 4.1rem);
+      font-size: clamp(2.45rem, 5.8vw, 4.25rem);
       font-weight: 500;
       line-height: 1.12;
       color: #ffffff;
@@ -398,7 +399,7 @@
     .justice-subtitle {
       margin: 12px auto 22px;
       max-width: 50ch;
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       line-height: 1.65;
       color: var(--text-muted);
       opacity: 0;
@@ -413,7 +414,7 @@
       background-color: var(--gold);
       color: #181715;
       text-decoration: none;
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
       padding: 12px 26px;
       border-radius: 9px;
@@ -472,25 +473,27 @@
       }
 
       .justice-copy {
-        padding: 14px 14px 0;
+        margin-top: 12vh;
+        padding: 0 14px;
+        background: none;
       }
 
       .justice-eyebrow {
-        font-size: 0.78rem;
+        font-size: 0.82rem;
       }
 
       .justice-title {
-        font-size: clamp(2.15rem, 8.2vw, 3.1rem);
+        font-size: clamp(2.25rem, 8.6vw, 3.25rem);
       }
 
       .justice-subtitle {
-        font-size: 0.98rem;
+        font-size: 1.02rem;
         margin: 10px auto 18px;
       }
 
       .justice-cta {
-        padding: 11px 22px;
-        font-size: 0.92rem;
+        padding: 11px 24px;
+        font-size: 0.94rem;
       }
     }
 
