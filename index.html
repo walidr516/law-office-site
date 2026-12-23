@@ -259,7 +259,7 @@
       pointer-events: none;
     }
 
-    /* قسم من نحن - About (فكرة 2: Split Monolith) */
+    /* قسم من نحن - About (فكرة 3: شريط "نبض القوة" التفاعلي) */
     .about-section {
       position: relative;
       max-width: 1120px;
@@ -267,190 +267,169 @@
       padding: 0 24px;
     }
 
-    .about-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-      gap: 22px;
-      align-items: stretch;
-    }
-
-    .about-monolith {
+    .about-pulse-shell {
       position: relative;
-      border-radius: 14px;
-      padding: 36px 34px 34px 40px;
+      border-radius: 16px;
+      padding: 44px 40px 38px;
       background:
-        radial-gradient(ellipse 80% 55% at 15% 0%, rgba(212, 175, 55, 0.14), transparent 72%),
-        linear-gradient(180deg, #211e18 0%, #161411 100%);
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+        radial-gradient(ellipse 68% 52% at 50% 0%, rgba(212, 175, 55, 0.18), transparent 72%),
+        linear-gradient(180deg, #211e18 0%, #151411 100%);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
       overflow: hidden;
-      isolation: isolate;
     }
 
-    .about-monolith::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 12%;
-      bottom: 12%;
-      width: 3px;
+    .about-pulse-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .about-pulse-head .section-heading {
+      font-size: clamp(2rem, 4.2vw, 3.45rem);
+      line-height: 1.08;
+      margin-bottom: 0;
+      max-width: 20ch;
+    }
+
+    .about-pulse-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.38);
       border-radius: 999px;
-      background: linear-gradient(
-        180deg,
-        transparent 0%,
-        rgba(212, 175, 55, 0.28) 25%,
-        rgba(255, 228, 140, 0.96) 50%,
-        rgba(212, 175, 55, 0.28) 75%,
-        transparent 100%
-      );
-      background-size: 100% 240%;
-      animation: monolithBeam 5.5s ease-in-out infinite;
+      padding: 6px 14px;
+      background-color: rgba(212, 175, 55, 0.08);
     }
 
-    @keyframes monolithBeam {
-      0% { background-position: 0% 0%; }
-      50% { background-position: 0% 100%; }
-      100% { background-position: 0% 0%; }
-    }
-
-    .about-section .section-heading {
-      font-size: clamp(2rem, 3.6vw, 3.1rem);
-      line-height: 1.12;
-      margin-bottom: 14px;
-    }
-
-    .about-lead {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      line-height: 1.72;
-      max-width: 50ch;
-    }
-
-    .about-metrics {
+    .pulse-tabs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      gap: 12px;
+      margin-bottom: 22px;
     }
 
-    .about-metric {
-      padding: 10px 12px;
-      border-radius: 8px;
-      background-color: rgba(24, 23, 21, 0.65);
-      border: 1px solid rgba(212, 175, 55, 0.2);
+    .pulse-tab {
+      position: relative;
+      text-align: left;
+      background-color: rgba(24, 23, 21, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 10px;
+      padding: 16px 18px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: border-color 240ms ease, background-color 240ms ease, transform 220ms ease;
     }
 
-    .about-metric strong {
+    .pulse-tab:hover {
+      border-color: rgba(212, 175, 55, 0.62);
+      transform: translateY(-2px);
+    }
+
+    .pulse-tab.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(24, 23, 21, 0.92));
+      border-color: var(--gold);
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.14);
+    }
+
+    .pulse-tab-num {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .pulse-tab-title {
       display: block;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.25rem;
-      color: var(--gold);
-      line-height: 1.1;
+      font-size: 1.28rem;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.2;
     }
 
-    .about-metric span {
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+    .pulse-stage {
+      position: relative;
+      border-radius: 12px;
+      padding: 28px 30px;
+      background: linear-gradient(135deg, #1b1914 0%, #12110e 100%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 24px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .pulse-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      opacity: 0.9;
+    }
+
+    .pulse-quote {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 2.6vw, 2.05rem);
+      font-weight: 500;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 10px;
+      transition: opacity 220ms ease;
+    }
+
+    .pulse-desc {
       color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.68;
+      max-width: 56ch;
+      transition: opacity 220ms ease;
+    }
+
+    .pulse-stat-box {
+      border-radius: 10px;
+      padding: 20px 18px;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.16), rgba(24, 23, 21, 0.85));
+      border: 1px solid rgba(212, 175, 55, 0.36);
+    }
+
+    .pulse-stat-value {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      color: var(--gold);
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .pulse-stat-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .pulse-fade {
+      opacity: 0.25;
     }
 
     .about-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-top: 24px;
+      gap: 14px;
+      margin-top: 26px;
       flex-wrap: wrap;
-    }
-
-    .about-frame {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      min-height: 410px;
-      border: 1px solid rgba(212, 175, 55, 0.52);
-      background:
-        radial-gradient(circle at 50% 34%, rgba(255, 224, 130, 0.28), rgba(212, 175, 55, 0.08) 48%, #11100d 82%);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      isolation: isolate;
-    }
-
-    .about-frame::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background:
-        linear-gradient(to bottom, rgba(16, 15, 13, 0.45) 0%, rgba(16, 15, 13, 0) 28%),
-        linear-gradient(to top, rgba(14, 13, 11, 0.92) 0%, rgba(14, 13, 11, 0.35) 34%, transparent 62%);
-    }
-
-    .about-frame-tag {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      z-index: 3;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      background-color: rgba(24, 23, 21, 0.78);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-    }
-
-    .about-frame img {
-      position: relative;
-      z-index: 1;
-      width: 92%;
-      height: 92%;
-      object-fit: contain;
-      display: block;
-      filter: contrast(1.08) saturate(1.08) drop-shadow(0 18px 26px rgba(0, 0, 0, 0.72));
-    }
-
-    .about-frame-caption {
-      position: absolute;
-      left: 20px;
-      right: 20px;
-      bottom: 18px;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.05rem;
-      color: #ffffff;
-    }
-
-    .about-frame-caption span {
-      font-family: system-ui, sans-serif;
-      font-size: 0.74rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    @media (max-width: 900px) {
-      .about-split {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .about-frame {
-        min-height: 310px;
-      }
     }
 
     @media (max-width: 768px) {
@@ -459,33 +438,55 @@
         padding: 0 12px;
       }
 
-      .about-monolith {
-        padding: 24px 18px 22px 24px;
+      .about-pulse-shell {
+        padding: 24px 16px 22px;
+        border-radius: 12px;
       }
 
-      .about-section .section-heading {
+      .about-pulse-head {
+        margin-bottom: 18px;
+        gap: 10px;
+      }
+
+      .about-pulse-head .section-heading {
         font-size: 1.72rem;
       }
 
-      .about-lead {
-        font-size: 0.92rem;
-      }
-
-      .about-metrics {
+      .pulse-tabs {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 7px;
+        gap: 6px;
+        margin-bottom: 14px;
       }
 
-      .about-metric {
-        padding: 8px;
+      .pulse-tab {
+        padding: 10px 8px;
+        text-align: center;
       }
 
-      .about-metric strong {
-        font-size: 1.02rem;
+      .pulse-tab-num {
+        font-size: 0.62rem;
       }
 
-      .about-metric span {
-        font-size: 0.6rem;
+      .pulse-tab-title {
+        font-size: 0.9rem;
+      }
+
+      .pulse-stage {
+        grid-template-columns: 1fr;
+        padding: 18px 16px;
+        gap: 14px;
+      }
+
+      .pulse-quote {
+        font-size: 1.2rem;
+      }
+
+      .pulse-desc {
+        font-size: 0.9rem;
+      }
+
+      .pulse-stat-box {
+        padding: 14px;
       }
 
       .about-actions .cta-btn,
@@ -2131,6 +2132,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .pulse-tab,
+      .pulse-quote,
+      .pulse-desc,
       .accordion-item,
       .card-num,
       .card-meta,
@@ -2149,7 +2153,6 @@
         transition: none;
       }
 
-      .about-monolith::before,
       .consultation-card::before {
         animation: none;
         opacity: 0.45;
@@ -2202,48 +2205,52 @@
     </video>
   </section>
 
-  <!-- قسم من نحن - About (Split Monolith) -->
+  <!-- قسم من نحن - About (فكرة 3: شريط نبض القوة التفاعلي) -->
   <section class="about-section" id="about" aria-labelledby="about-heading">
-    <div class="about-split">
-      <div class="about-monolith">
+    <div class="about-pulse-shell">
+      <div class="about-pulse-head">
         <div>
           <p class="section-eyebrow">About</p>
           <h2 class="section-heading" id="about-heading">
-            Trusted legal counsel for <span class="accent-word">individuals</span>, businesses &amp; families<span class="heading-dot">.</span>
+            Built for <span class="accent-word">high-stakes</span> decisions<span class="heading-dot">.</span>
           </h2>
-          <p class="about-lead">
-            We provide clear, strategic representation across immigration, estate &amp; probate, real estate, business law, and personal injury—serving clients in person and remotely across our regional offices.
-          </p>
-
-          <div class="about-metrics">
-            <div class="about-metric">
-              <strong>05</strong>
-              <span>Markets</span>
-            </div>
-            <div class="about-metric">
-              <strong>05</strong>
-              <span>Disciplines</span>
-            </div>
-            <div class="about-metric">
-              <strong>1:1</strong>
-              <span>Counsel</span>
-            </div>
-          </div>
         </div>
+        <span class="about-pulse-hint">Tap to inspect our pillars</span>
+      </div>
 
-        <div class="about-actions">
-          <a href="#contact-consultation" class="cta-btn">Request a Consultation →</a>
-          <a href="#practice-heading" class="footer-ghost-btn">Learn About Our Firm</a>
+      <div class="pulse-tabs" id="pulse-tabs" role="tablist" aria-label="Firm pillars">
+        <button class="pulse-tab active" type="button" role="tab" aria-selected="true" data-pillar="strategy">
+          <span class="pulse-tab-num">01</span>
+          <span class="pulse-tab-title">Strategy</span>
+        </button>
+        <button class="pulse-tab" type="button" role="tab" aria-selected="false" data-pillar="discretion">
+          <span class="pulse-tab-num">02</span>
+          <span class="pulse-tab-title">Discretion</span>
+        </button>
+        <button class="pulse-tab" type="button" role="tab" aria-selected="false" data-pillar="reach">
+          <span class="pulse-tab-num">03</span>
+          <span class="pulse-tab-title">Reach</span>
+        </button>
+      </div>
+
+      <div class="pulse-stage" role="tabpanel">
+        <div>
+          <p class="pulse-quote" id="pulse-quote">
+            Every case begins with a clear legal roadmap—not guesswork.
+          </p>
+          <p class="pulse-desc" id="pulse-desc">
+            We align counsel with your long-term outcome across immigration, estate &amp; probate, real estate, business law, and personal injury—evaluating risk early and executing with discipline.
+          </p>
+        </div>
+        <div class="pulse-stat-box">
+          <div class="pulse-stat-value" id="pulse-stat-value">05</div>
+          <div class="pulse-stat-label" id="pulse-stat-label">Core Practice Areas</div>
         </div>
       </div>
 
-      <div class="about-frame" aria-hidden="true">
-        <span class="about-frame-tag">Signature Emblem</span>
-        <img src="./Picsart_26-12-22_22-04-48-222.png" alt="" loading="lazy" />
-        <div class="about-frame-caption">
-          <strong>Scales of Justice</strong>
-          <span>Est. Counsel</span>
-        </div>
+      <div class="about-actions">
+        <a href="#contact-consultation" class="cta-btn">Request a Consultation →</a>
+        <a href="#practice-heading" class="footer-ghost-btn">Explore Practice Areas</a>
       </div>
     </div>
   </section>
@@ -2848,6 +2855,62 @@
           navLinks.classList.remove("open");
           menuToggle.setAttribute("aria-expanded", "false");
           menuToggle.textContent = "☰";
+        });
+      });
+    }
+
+    /* تبويبات نبض القوة التفاعلية - About */
+    const pulseData = {
+      strategy: {
+        quote: "Every case begins with a clear legal roadmap—not guesswork.",
+        desc: "We align counsel with your long-term outcome across immigration, estate & probate, real estate, business law, and personal injury—evaluating risk early and executing with discipline.",
+        stat: "05",
+        label: "Core Practice Areas"
+      },
+      discretion: {
+        quote: "Direct partner attention and strict confidentiality from day one.",
+        desc: "Sensitive personal and commercial matters deserve judgment, privacy, and clear written communication—never generic templates or handoffs.",
+        stat: "100%",
+        label: "Confidential Review"
+      },
+      reach: {
+        quote: "Local courtroom insight backed by multi-office flexibility.",
+        desc: "Meet our attorneys in person across five major US markets or connect seamlessly through secure video and phone consultations wherever you are.",
+        stat: "05",
+        label: "Regional Offices"
+      }
+    };
+
+    const pulseTabs = document.querySelectorAll("#pulse-tabs .pulse-tab");
+    const pulseQuote = document.getElementById("pulse-quote");
+    const pulseDesc = document.getElementById("pulse-desc");
+    const pulseStatValue = document.getElementById("pulse-stat-value");
+    const pulseStatLabel = document.getElementById("pulse-stat-label");
+
+    if (pulseTabs.length && pulseQuote && pulseDesc && pulseStatValue && pulseStatLabel) {
+      pulseTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const key = tab.dataset.pillar;
+          const entry = pulseData[key];
+          if (!entry) return;
+
+          pulseTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+
+          pulseQuote.classList.add("pulse-fade");
+          pulseDesc.classList.add("pulse-fade");
+
+          setTimeout(() => {
+            pulseQuote.textContent = entry.quote;
+            pulseDesc.textContent = entry.desc;
+            pulseStatValue.textContent = entry.stat;
+            pulseStatLabel.textContent = entry.label;
+            pulseQuote.classList.remove("pulse-fade");
+            pulseDesc.classList.remove("pulse-fade");
+          }, 140);
         });
       });
     }
