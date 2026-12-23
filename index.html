@@ -291,7 +291,7 @@
 
     .justice-scroll-track {
       position: relative;
-      height: 290vh;
+      height: 295vh;
     }
 
     .justice-stage {
@@ -302,8 +302,10 @@
       background-color: #050505;
       overflow: hidden;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
+      padding-top: 7vh;
     }
 
     .justice-canvas {
@@ -316,12 +318,10 @@
     }
 
     .justice-scale-wrap {
-      position: absolute;
-      top: 43%;
-      left: 50%;
+      position: relative;
       width: min(94vw, 1180px);
-      max-height: 82vh;
-      transform: translate(-50%, -50%) scale(0.95);
+      height: 55vh;
+      transform: scale(0.95);
       transform-origin: 50% 45%;
       z-index: 2;
       pointer-events: none;
@@ -333,9 +333,9 @@
     }
 
     .justice-scale-img {
-      width: 100%;
-      height: auto;
-      max-height: 82vh;
+      width: auto;
+      height: 100%;
+      max-width: 100%;
       object-fit: contain;
       display: block;
       mix-blend-mode: screen;
@@ -360,24 +360,24 @@
       will-change: opacity, transform;
     }
 
+    /* الكتابة أسفل الميزان مباشرة وبدون أي خلفية */
     .justice-copy {
       position: relative;
       z-index: 4;
-      max-width: 720px;
-      padding: 28px 24px 18px;
+      max-width: 780px;
+      padding: 18px 20px 0;
       text-align: center;
-      margin-top: 340px;
-      background: radial-gradient(ellipse at center, rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.55) 62%, rgba(5, 5, 5, 0) 100%);
+      background: none;
       pointer-events: none;
     }
 
     .justice-eyebrow {
-      font-size: 0.76rem;
+      font-size: 0.84rem;
       font-weight: 700;
       letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       opacity: 0;
       transform: translateY(14px);
       transition: opacity 420ms ease, transform 420ms ease;
@@ -385,7 +385,7 @@
 
     .justice-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.1rem, 5.2vw, 3.85rem);
+      font-size: clamp(2.35rem, 5.6vw, 4.1rem);
       font-weight: 500;
       line-height: 1.12;
       color: #ffffff;
@@ -396,10 +396,10 @@
     }
 
     .justice-subtitle {
-      margin: 14px auto 24px;
-      max-width: 48ch;
-      font-size: 1rem;
-      line-height: 1.7;
+      margin: 12px auto 22px;
+      max-width: 50ch;
+      font-size: 1.08rem;
+      line-height: 1.65;
       color: var(--text-muted);
       opacity: 0;
       transform: translateY(16px);
@@ -413,9 +413,9 @@
       background-color: var(--gold);
       color: #181715;
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      padding: 12px 24px;
+      padding: 12px 26px;
       border-radius: 9px;
       box-shadow: 0 10px 28px rgba(212, 175, 55, 0.24);
       opacity: 0;
@@ -459,32 +459,38 @@
       }
 
       .justice-scroll-track {
-        height: 265vh;
+        height: 275vh;
+      }
+
+      .justice-stage {
+        padding-top: 5vh;
       }
 
       .justice-scale-wrap {
-        top: 42%;
         width: min(96vw, 760px);
-        max-height: 76vh;
-      }
-
-      .justice-scale-img {
-        max-height: 76vh;
+        height: 50vh;
       }
 
       .justice-copy {
-        margin-top: 290px;
-        padding: 20px 16px 12px;
+        padding: 14px 14px 0;
+      }
+
+      .justice-eyebrow {
+        font-size: 0.78rem;
+      }
+
+      .justice-title {
+        font-size: clamp(2.15rem, 8.2vw, 3.1rem);
       }
 
       .justice-subtitle {
-        font-size: 0.92rem;
+        font-size: 0.98rem;
         margin: 10px auto 18px;
       }
 
       .justice-cta {
-        padding: 10px 20px;
-        font-size: 0.86rem;
+        padding: 11px 22px;
+        font-size: 0.92rem;
       }
     }
 
@@ -2142,15 +2148,12 @@
 
       .justice-scale-wrap {
         position: relative;
-        top: auto;
-        left: auto;
         transform: none;
         opacity: 1;
         margin: 0 auto 24px;
       }
 
       .justice-copy {
-        margin-top: 0;
         background: none;
       }
 
@@ -3009,7 +3012,7 @@
         if (scaleWrap) {
           const scaleVal = 0.94 + imgReveal * 0.06 + flashAlpha * 0.03;
           scaleWrap.style.opacity = String(imgReveal);
-          scaleWrap.style.transform = `translate(-50%, -50%) scale(${scaleVal}) rotate(${tiltDeg}deg)`;
+          scaleWrap.style.transform = `scale(${scaleVal}) rotate(${tiltDeg}deg)`;
         }
 
         if (flashEl) {
@@ -3032,9 +3035,9 @@
         ctx.fillRect(0, 0, width, height * 0.32);
 
         const boxW = isMobile ? Math.min(width * 0.96, 760) : Math.min(width * 0.94, 1180);
-        const boxH = Math.min(height * (isMobile ? 0.76 : 0.82), boxW * 1.14);
+        const boxH = Math.min(height * (isMobile ? 0.50 : 0.55), boxW * 1.14);
         const boxCenterX = width * 0.5;
-        const boxCenterY = height * (isMobile ? 0.42 : 0.43);
+        const boxCenterY = height * (isMobile ? 0.30 : 0.345);
         const radAngle = (tiltDeg * Math.PI) / 180;
         const cosA = Math.cos(radAngle);
         const sinA = Math.sin(radAngle);
