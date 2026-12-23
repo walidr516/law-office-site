@@ -259,121 +259,177 @@
       pointer-events: none;
     }
 
-    /* 3. اللحظات الحاسمة (Crucial Moments) */
-    .moments-section {
-      position: relative;
+    /* 4. الأبواب (The Doors) */
+    .doors-section {
       max-width: 1120px;
       margin: 56px auto;
-      padding: 84px 24px;
-      text-align: center;
-      background: radial-gradient(ellipse 72% 56% at 50% 50%, rgba(212, 175, 55, 0.08), transparent 74%);
+      padding: 0 24px;
     }
 
-    .moments-eyebrow {
+    .doors-frame {
+      position: relative;
+      min-height: 400px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      overflow: hidden;
+      perspective: 1600px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.22), rgba(35, 32, 26, 0.94) 64%, #151412 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .doors-interior {
+      position: relative;
+      z-index: 1;
+      min-height: 400px;
+      padding: 64px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0.15;
+      transform: scale(0.97);
+      transition: opacity 850ms cubic-bezier(0.22, 1, 0.36, 1) 220ms,
+                  transform 850ms cubic-bezier(0.22, 1, 0.36, 1) 220ms;
+    }
+
+    .doors-frame.is-open .doors-interior {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .doors-eyebrow {
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .doors-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 4vw, 3.1rem);
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.2;
+      max-width: 24ch;
+      margin-bottom: 16px;
+    }
+
+    .doors-copy {
+      max-width: 56ch;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.75;
       margin-bottom: 24px;
     }
 
-    .moments-headline {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.2rem, 5.4vw, 4.45rem);
-      font-weight: 400;
-      line-height: 1.16;
-      letter-spacing: -0.015em;
-      color: #ffffff;
-      max-width: 22ch;
-      margin: 0 auto 24px;
-    }
-
-    .moments-swap {
-      display: inline-grid;
-      vertical-align: baseline;
-      text-align: left;
-      min-width: 5.8ch;
-    }
-
-    .moments-word {
-      grid-area: 1 / 1;
-      font-style: italic;
+    .doors-replay {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--gold);
-      position: relative;
-      padding-bottom: 0.05em;
-      border-bottom: 2px solid rgba(212, 175, 55, 0.65);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+      padding-bottom: 3px;
+    }
+
+    .doors-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
       pointer-events: none;
     }
 
-    .moments-word.is-active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .moments-copy {
-      max-width: 50ch;
-      margin: 0 auto 28px;
-      font-size: 1rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    .moments-indicators {
-      display: inline-flex;
+    .door-leaf {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      background:
+        linear-gradient(180deg, #211d17 0%, #161411 50%, #1c1813 100%);
+      transition: transform 1150ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 1150ms ease;
+      display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
     }
 
-    .moments-dot-btn {
-      background: transparent;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: var(--text-muted);
+    .door-leaf--left {
+      transform-origin: left center;
+      border-right: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow: inset -12px 0 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .door-leaf--right {
+      transform-origin: right center;
+      border-left: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow: inset 12px 0 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .door-leaf svg {
+      width: 82%;
+      height: 82%;
+      max-width: 360px;
+      max-height: 300px;
+      opacity: 0.9;
+    }
+
+    .door-handle {
+      position: absolute;
+      top: 50%;
+      width: 8px;
+      height: 54px;
+      transform: translateY(-50%);
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: lowercase;
-      cursor: pointer;
-      transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+      background: linear-gradient(180deg, #f3dc8a, #b88e24);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
     }
 
-    .moments-dot-btn.active {
-      background-color: rgba(212, 175, 55, 0.16);
-      border-color: var(--gold);
-      color: var(--gold);
-      font-weight: 600;
+    .door-leaf--left .door-handle {
+      right: 14px;
+    }
+
+    .door-leaf--right .door-handle {
+      left: 14px;
+    }
+
+    .doors-frame.is-open .door-leaf--left {
+      transform: rotateY(-102deg);
+    }
+
+    .doors-frame.is-open .door-leaf--right {
+      transform: rotateY(102deg);
     }
 
     @media (max-width: 768px) {
-      .moments-section {
+      .doors-section {
         margin: 28px auto;
-        padding: 52px 14px;
+        padding: 0 12px;
       }
 
-      .moments-eyebrow {
-        font-size: 0.68rem;
-        margin-bottom: 16px;
+      .doors-frame,
+      .doors-interior {
+        min-height: 330px;
       }
 
-      .moments-headline {
-        font-size: 1.78rem;
-        line-height: 1.28;
-        margin-bottom: 18px;
+      .doors-interior {
+        padding: 40px 18px;
       }
 
-      .moments-copy {
-        font-size: 0.92rem;
-        margin-bottom: 20px;
+      .doors-heading {
+        font-size: 1.55rem;
       }
 
-      .moments-dot-btn {
-        padding: 5px 11px;
-        font-size: 0.72rem;
+      .doors-copy {
+        font-size: 0.9rem;
+      }
+
+      .door-handle {
+        height: 38px;
+        width: 6px;
       }
     }
 
@@ -2013,8 +2069,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .moments-word,
-      .moments-dot-btn,
+      .doors-interior,
+      .door-leaf,
       .accordion-item,
       .card-num,
       .card-meta,
@@ -2033,7 +2089,13 @@
         transition: none;
       }
 
-      .moments-word.is-active {
+      .doors-frame .door-leaf--left,
+      .doors-frame .door-leaf--right {
+        transform: rotateY(-102deg);
+      }
+
+      .doors-frame .doors-interior {
+        opacity: 1;
         transform: none;
       }
 
@@ -2089,25 +2151,41 @@
     </video>
   </section>
 
-  <!-- 3. اللحظات الحاسمة (Crucial Moments) -->
-  <section class="moments-section" id="about" aria-labelledby="moments-heading">
-    <p class="moments-eyebrow">Crucial Moments</p>
-    <h2 class="moments-headline" id="moments-heading">
-      When your
-      <span class="moments-swap" aria-live="polite">
-        <span class="moments-word is-active" data-moment="family">family</span>
-        <span class="moments-word" data-moment="business">business</span>
-        <span class="moments-word" data-moment="home">home</span>
-      </span>
-      is at stake.
-    </h2>
-    <p class="moments-copy" id="moments-copy">
-      Steady counsel for residency petitions, inheritance transitions, and the people you love most.
-    </p>
-    <div class="moments-indicators" role="tablist" aria-label="Select crucial moment">
-      <button class="moments-dot-btn active" type="button" role="tab" aria-selected="true" data-index="0">family</button>
-      <button class="moments-dot-btn" type="button" role="tab" aria-selected="false" data-index="1">business</button>
-      <button class="moments-dot-btn" type="button" role="tab" aria-selected="false" data-index="2">home</button>
+  <!-- 4. الأبواب (The Doors) -->
+  <section class="doors-section" id="about" aria-labelledby="doors-heading">
+    <div class="doors-frame" id="doors-frame" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle chamber doors">
+      <div class="doors-interior">
+        <p class="doors-eyebrow">Inside The Chambers</p>
+        <h2 class="doors-heading" id="doors-heading">Quiet authority behind every argument.</h2>
+        <p class="doors-copy">
+          We prepare every filing as if it will be tested at trial—combining measured counsel, disciplined research, and direct partner accountability.
+        </p>
+        <span class="doors-replay">Tap to close / reopen</span>
+      </div>
+
+      <div class="doors-overlay" aria-hidden="true">
+        <div class="door-leaf door-leaf--left">
+          <svg viewBox="0 0 240 320" fill="none">
+            <rect x="18" y="18" width="204" height="284" rx="4" stroke="#d4af37" stroke-opacity="0.55" stroke-width="1.5" />
+            <rect x="34" y="34" width="172" height="112" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" />
+            <rect x="34" y="174" width="172" height="112" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" />
+            <circle cx="120" cy="90" r="24" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2" />
+            <path d="M120 58 L120 122 M96 90 L144 90" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" />
+          </svg>
+          <span class="door-handle"></span>
+        </div>
+
+        <div class="door-leaf door-leaf--right">
+          <svg viewBox="0 0 240 320" fill="none">
+            <rect x="18" y="18" width="204" height="284" rx="4" stroke="#d4af37" stroke-opacity="0.55" stroke-width="1.5" />
+            <rect x="34" y="34" width="172" height="112" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" />
+            <rect x="34" y="174" width="172" height="112" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" />
+            <circle cx="120" cy="230" r="24" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2" />
+            <path d="M120 198 L120 262 M96 230 L144 230" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" />
+          </svg>
+          <span class="door-handle"></span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2715,46 +2793,43 @@
       });
     }
 
-    /* تبديل الكلمة في اللحظات الحاسمة بهدوء */
-    const momentWords = Array.from(document.querySelectorAll(".moments-word"));
-    const momentBtns = Array.from(document.querySelectorAll(".moments-dot-btn"));
-    const momentCopy = document.getElementById("moments-copy");
-
-    const momentsData = [
-      "Steady counsel for residency petitions, inheritance transitions, and the people you love most.",
-      "Decisive contract architecture, risk containment, and representation that protects what you built.",
-      "Clear title protection, dispute resolution, and grounded advocacy across every transaction."
-    ];
-
-    if (momentWords.length === momentsData.length) {
-      let currentMoment = 0;
-      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      const setMoment = (index) => {
-        currentMoment = index % momentsData.length;
-        momentWords.forEach((word, i) => word.classList.toggle("is-active", i === currentMoment));
-        momentBtns.forEach((btn, i) => {
-          const active = i === currentMoment;
-          btn.classList.toggle("active", active);
-          btn.setAttribute("aria-selected", String(active));
-        });
-        if (momentCopy) {
-          momentCopy.textContent = momentsData[currentMoment];
-        }
+    /* فتح الأبواب مع التمرير وإمكانية تبديلها بالنقر */
+    const doorsFrame = document.getElementById("doors-frame");
+    if (doorsFrame) {
+      const setDoorsState = (open) => {
+        doorsFrame.classList.toggle("is-open", open);
+        doorsFrame.setAttribute("aria-pressed", String(open));
       };
 
-      momentBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.index || 0);
-          setMoment(idx);
-        });
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setDoorsState(true);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.28, rootMargin: "0px 0px -8% 0px" }
+        );
+        observer.observe(doorsFrame);
+      } else {
+        setDoorsState(true);
+      }
+
+      doorsFrame.addEventListener("click", () => {
+        const nextOpen = !doorsFrame.classList.contains("is-open");
+        setDoorsState(nextOpen);
       });
 
-      if (!prefersReduced) {
-        setInterval(() => {
-          setMoment(currentMoment + 1);
-        }, 2800);
-      }
+      doorsFrame.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          const nextOpen = !doorsFrame.classList.contains("is-open");
+          setDoorsState(nextOpen);
+        }
+      });
     }
 
     const accordionRow = document.getElementById("accordion-row");
