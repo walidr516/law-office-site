@@ -291,21 +291,23 @@
 
     .justice-scroll-track {
       position: relative;
-      height: 295vh;
+      height: 360vh;
     }
 
     .justice-stage {
       position: sticky;
       top: 0;
-      height: 100vh;
+      min-height: 100vh;
+      height: auto;
       width: 100%;
       background-color: #050505;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding-top: 4.5vh;
+      justify-content: center;
+      padding: 4vh 0 6vh;
+      gap: 2.5vh;
     }
 
     .justice-canvas {
@@ -319,8 +321,8 @@
 
     .justice-scale-wrap {
       position: relative;
-      width: min(98vw, 1340px);
-      height: 64vh;
+      width: min(100vw, 1520px);
+      height: 68vh;
       transform: scale(0.95);
       transform-origin: 50% 45%;
       z-index: 2;
@@ -333,15 +335,15 @@
     }
 
     .justice-scale-img {
-      width: auto;
+      width: 100%;
       height: 100%;
       max-width: 100%;
       object-fit: contain;
       display: block;
       mix-blend-mode: screen;
-      filter: drop-shadow(0 0 34px rgba(212, 175, 55, 0.34));
-      -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 48%, #000 40%, rgba(0, 0, 0, 0.38) 70%, transparent 94%);
-      mask-image: radial-gradient(ellipse 62% 70% at 50% 48%, #000 40%, rgba(0, 0, 0, 0.38) 70%, transparent 94%);
+      filter: drop-shadow(0 0 38px rgba(212, 175, 55, 0.36));
+      -webkit-mask-image: radial-gradient(ellipse 68% 76% at 50% 48%, #000 44%, rgba(0, 0, 0, 0.42) 72%, transparent 96%);
+      mask-image: radial-gradient(ellipse 68% 76% at 50% 48%, #000 44%, rgba(0, 0, 0, 0.42) 72%, transparent 96%);
     }
 
     .justice-flash {
@@ -365,7 +367,7 @@
       position: relative;
       z-index: 4;
       max-width: 780px;
-      margin-top: 3.5vh;
+      margin-top: 0;
       padding: 0 20px;
       text-align: center;
       background: none;
@@ -460,20 +462,21 @@
       }
 
       .justice-scroll-track {
-        height: 275vh;
+        height: 340vh;
       }
 
       .justice-stage {
-        padding-top: 3.5vh;
+        padding: 3vh 0 5.5vh;
+        gap: 2vh;
       }
 
       .justice-scale-wrap {
-        width: min(99vw, 840px);
-        height: 58vh;
+        width: 100vw;
+        height: 62vh;
       }
 
       .justice-copy {
-        margin-top: 4.5vh;
+        margin-top: 0;
         padding: 0 14px;
         background: none;
       }
@@ -3013,7 +3016,7 @@
         const imgReveal = easeInOutCubic(clamp((p - 0.44) / 0.28, 0, 1));
 
         if (scaleWrap) {
-          const scaleVal = 0.94 + imgReveal * 0.06 + flashAlpha * 0.03;
+          const scaleVal = 0.96 + imgReveal * 0.06 + flashAlpha * 0.03;
           scaleWrap.style.opacity = String(imgReveal);
           scaleWrap.style.transform = `scale(${scaleVal}) rotate(${tiltDeg}deg)`;
         }
@@ -3037,10 +3040,10 @@
         ctx.fillStyle = topGrad;
         ctx.fillRect(0, 0, width, height * 0.32);
 
-        const boxW = isMobile ? Math.min(width * 0.99, 840) : Math.min(width * 0.98, 1340);
-        const boxH = Math.min(height * (isMobile ? 0.58 : 0.64), boxW * 1.14);
+        const boxW = isMobile ? width : Math.min(width, 1520);
+        const boxH = Math.min(height * (isMobile ? 0.62 : 0.68), boxW * 1.14);
         const boxCenterX = width * 0.5;
-        const boxCenterY = height * (isMobile ? 0.325 : 0.365);
+        const boxCenterY = height * (isMobile ? 0.36 : 0.39);
         const radAngle = (tiltDeg * Math.PI) / 180;
         const cosA = Math.cos(radAngle);
         const sinA = Math.sin(radAngle);
