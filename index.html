@@ -291,23 +291,16 @@
 
     .justice-scroll-track {
       position: relative;
-      height: 360vh;
+      height: 380vh;
     }
 
     .justice-stage {
       position: sticky;
       top: 0;
-      min-height: 100vh;
-      height: auto;
+      height: 100vh;
       width: 100%;
       background-color: #050505;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 4vh 0 6vh;
-      gap: 2.5vh;
     }
 
     .justice-canvas {
@@ -320,18 +313,20 @@
     }
 
     .justice-scale-wrap {
-      position: relative;
-      width: min(100vw, 1520px);
-      height: 68vh;
-      transform: scale(0.95);
-      transform-origin: 50% 45%;
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: min(100vw, 1600px);
+      height: 78vh;
+      transform: translate(-50%, -50%) scale(1.06);
+      transform-origin: 50% 50%;
       z-index: 2;
       pointer-events: none;
       opacity: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity;
     }
 
     .justice-scale-img {
@@ -340,10 +335,16 @@
       max-width: 100%;
       object-fit: contain;
       display: block;
-      mix-blend-mode: screen;
-      filter: drop-shadow(0 0 38px rgba(212, 175, 55, 0.36));
-      -webkit-mask-image: radial-gradient(ellipse 68% 76% at 50% 48%, #000 44%, rgba(0, 0, 0, 0.42) 72%, transparent 96%);
-      mask-image: radial-gradient(ellipse 68% 76% at 50% 48%, #000 44%, rgba(0, 0, 0, 0.42) 72%, transparent 96%);
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.28));
+      -webkit-mask-image:
+        radial-gradient(ellipse 56% 62% at 50% 48%, #000 35%, rgba(0, 0, 0, 0.55) 62%, transparent 86%),
+        linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(ellipse 56% 62% at 50% 48%, #000 35%, rgba(0, 0, 0, 0.55) 62%, transparent 86%),
+        linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%);
+      mask-composite: intersect;
     }
 
     .justice-flash {
@@ -364,11 +365,13 @@
 
     /* الكتابة أسفل الميزان في المساحة السوداء وبدون خلفية */
     .justice-copy {
-      position: relative;
+      position: absolute;
+      left: 50%;
+      bottom: 4.5vh;
+      transform: translateX(-50%);
       z-index: 4;
-      max-width: 780px;
-      margin-top: 0;
-      padding: 0 20px;
+      width: min(780px, 94vw);
+      padding: 0 16px;
       text-align: center;
       background: none;
       pointer-events: none;
@@ -465,18 +468,14 @@
         height: 340vh;
       }
 
-      .justice-stage {
-        padding: 3vh 0 5.5vh;
-        gap: 2vh;
-      }
-
       .justice-scale-wrap {
+        top: 40%;
         width: 100vw;
-        height: 62vh;
+        height: 76vh;
       }
 
       .justice-copy {
-        margin-top: 0;
+        bottom: 3.5vh;
         padding: 0 14px;
         background: none;
       }
@@ -3016,9 +3015,9 @@
         const imgReveal = easeInOutCubic(clamp((p - 0.44) / 0.28, 0, 1));
 
         if (scaleWrap) {
-          const scaleVal = 0.96 + imgReveal * 0.06 + flashAlpha * 0.03;
+          const scaleVal = 1.06 + imgReveal * 0.12 + flashAlpha * 0.03;
           scaleWrap.style.opacity = String(imgReveal);
-          scaleWrap.style.transform = `scale(${scaleVal}) rotate(${tiltDeg}deg)`;
+          scaleWrap.style.transform = `translate(-50%, -50%) scale(${scaleVal}) rotate(${tiltDeg}deg)`;
         }
 
         if (flashEl) {
@@ -3040,10 +3039,10 @@
         ctx.fillStyle = topGrad;
         ctx.fillRect(0, 0, width, height * 0.32);
 
-        const boxW = isMobile ? width : Math.min(width, 1520);
-        const boxH = Math.min(height * (isMobile ? 0.62 : 0.68), boxW * 1.14);
+        const boxW = isMobile ? width : Math.min(width, 1600);
+        const boxH = Math.min(height * (isMobile ? 0.76 : 0.78), boxW * 1.14);
         const boxCenterX = width * 0.5;
-        const boxCenterY = height * (isMobile ? 0.36 : 0.39);
+        const boxCenterY = height * (isMobile ? 0.4 : 0.42);
         const radAngle = (tiltDeg * Math.PI) / 180;
         const cosA = Math.cos(radAngle);
         const sinA = Math.sin(radAngle);
