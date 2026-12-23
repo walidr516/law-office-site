@@ -252,7 +252,7 @@
       pointer-events: none;
     }
 
-    /* الفكرة 3: قسم About ملتصق مباشرة بالفيديو مع وهج خلفي موحّد خلف الالتقاء (Glow Seam) */
+    /* الفكرة 4: شريط انتقال نصي قصير (Bridge) فوق خلفية #050505 صافية */
     .justice-section {
       position: relative;
       width: 100%;
@@ -264,21 +264,38 @@
       overflow-x: clip;
     }
 
-    .justice-section::before {
+    .justice-bridge {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      background-color: #050505;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .justice-bridge::before,
+    .justice-bridge::after {
       content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 140px;
-      background: radial-gradient(
-        ellipse 62% 100% at 72% 0%,
-        rgba(212, 175, 55, 0.14) 0%,
-        rgba(212, 175, 55, 0.05) 52%,
-        rgba(5, 5, 5, 0) 100%
-      );
-      pointer-events: none;
-      z-index: 5;
+      flex: 0 1 64px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45));
+    }
+
+    .justice-bridge::after {
+      background: linear-gradient(270deg, transparent, rgba(212, 175, 55, 0.45));
+    }
+
+    .justice-bridge-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 0.86rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .justice-scroll-track {
@@ -448,6 +465,14 @@
 
     /* تكبير الكتابة على الكمبيوتر فقط */
     @media (min-width: 769px) {
+      .justice-bridge {
+        padding: 14px 24px;
+      }
+
+      .justice-bridge-text {
+        font-size: 0.98rem;
+      }
+
       .justice-copy {
         bottom: 4vh;
         width: min(1040px, 92vw);
@@ -486,8 +511,19 @@
         padding-top: 0;
       }
 
-      .justice-section::before {
-        height: 100px;
+      .justice-bridge {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .justice-bridge::before,
+      .justice-bridge::after {
+        flex: 0 1 28px;
+      }
+
+      .justice-bridge-text {
+        font-size: 0.76rem;
+        letter-spacing: 0.08em;
       }
 
       .justice-scroll-track {
@@ -2268,6 +2304,10 @@
 
   <!-- About: من الغبار الذهبي تولد العدالة -->
   <section class="justice-section" id="about" aria-labelledby="justice-heading">
+    <div class="justice-bridge" aria-hidden="true">
+      <span class="justice-bridge-text">From dust to balance</span>
+    </div>
+
     <div class="justice-scroll-track" id="justice-track">
       <div class="justice-stage">
         <canvas class="justice-canvas" id="justice-canvas" aria-hidden="true"></canvas>
@@ -3058,13 +3098,12 @@
 
         ctx.clearRect(0, 0, width, height);
 
-        /* إبقاء التدرج العلوي خفيفًا جدًا ليتكامل مع .justice-section::before */
-        const topDustAlpha = clamp(1 - p * 2.4, 0.06, 0.5);
-        const topGrad = ctx.createLinearGradient(0, 0, 0, height * 0.25);
-        topGrad.addColorStop(0, `rgba(212, 175, 55, ${0.1 * topDustAlpha})`);
+        const topDustAlpha = clamp(1 - p * 2.2, 0.18, 0.9);
+        const topGrad = ctx.createLinearGradient(0, 0, 0, height * 0.32);
+        topGrad.addColorStop(0, `rgba(212, 175, 55, ${0.22 * topDustAlpha})`);
         topGrad.addColorStop(1, "rgba(5, 5, 5, 0)");
         ctx.fillStyle = topGrad;
-        ctx.fillRect(0, 0, width, height * 0.25);
+        ctx.fillRect(0, 0, width, height * 0.32);
 
         const boxW = isMobile ? width : Math.min(width, 1600);
         const boxH = Math.min(height * (isMobile ? 0.76 : 0.78), boxW * 1.14);
