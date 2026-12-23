@@ -291,7 +291,7 @@
 
     .justice-scroll-track {
       position: relative;
-      height: 290vh;
+      height: 325vh;
     }
 
     .justice-stage {
@@ -302,8 +302,11 @@
       background-color: #050505;
       overflow: hidden;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 14px;
+      padding: 28px 16px 24px;
     }
 
     .justice-canvas {
@@ -315,33 +318,150 @@
       z-index: 1;
     }
 
-    .justice-scale-wrap {
-      position: absolute;
-      top: 43%;
-      left: 50%;
-      width: min(94vw, 1180px);
-      max-height: 82vh;
-      transform: translate(-50%, -50%) scale(0.95);
-      transform-origin: 50% 45%;
+    /* منطقة الميزان المرتكز على السطح مع الهالة الشعاعية */
+    .justice-hero-visual {
+      position: relative;
       z-index: 2;
-      pointer-events: none;
-      opacity: 0;
+      width: min(92vw, 980px);
+      height: min(62vh, 660px);
       display: flex;
       align-items: center;
       justify-content: center;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    .justice-halo {
+      position: absolute;
+      width: min(86vw, 760px);
+      height: min(56vh, 520px);
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      opacity: 0;
+      background:
+        conic-gradient(
+          from 0deg at 50% 44%,
+          transparent 0deg,
+          rgba(232, 185, 92, 0.24) 16deg,
+          transparent 34deg,
+          rgba(245, 212, 130, 0.3) 68deg,
+          transparent 92deg,
+          rgba(212, 175, 55, 0.22) 132deg,
+          transparent 162deg,
+          rgba(245, 212, 130, 0.28) 206deg,
+          transparent 234deg,
+          rgba(232, 185, 92, 0.24) 288deg,
+          transparent 316deg,
+          rgba(245, 212, 130, 0.26) 344deg,
+          transparent 360deg
+        ),
+        radial-gradient(
+          ellipse 54% 48% at 50% 45%,
+          rgba(255, 224, 140, 0.34) 0%,
+          rgba(194, 146, 56, 0.14) 44%,
+          rgba(5, 5, 5, 0) 76%
+        );
+      filter: blur(18px);
+      mix-blend-mode: screen;
+      will-change: opacity, transform;
+    }
+
+    .justice-scale-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.95);
+      transform-origin: 50% 56%;
+      opacity: 0;
       will-change: transform, opacity, filter;
     }
 
     .justice-scale-img {
-      width: 100%;
+      width: auto;
       height: auto;
-      max-height: 82vh;
+      max-width: 100%;
+      max-height: 92%;
       object-fit: contain;
       display: block;
       mix-blend-mode: screen;
-      filter: drop-shadow(0 0 34px rgba(212, 175, 55, 0.34));
-      -webkit-mask-image: radial-gradient(ellipse 82% 84% at 50% 50%, #000 70%, rgba(0, 0, 0, 0.28) 91%, transparent 100%);
-      mask-image: radial-gradient(ellipse 82% 84% at 50% 50%, #000 70%, rgba(0, 0, 0, 0.28) 91%, transparent 100%);
+      filter:
+        contrast(1.08)
+        brightness(1.04)
+        drop-shadow(0 0 28px rgba(212, 175, 55, 0.26))
+        drop-shadow(0 28px 26px rgba(0, 0, 0, 0.95));
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 88%,
+        rgba(0, 0, 0, 0.72) 95%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 88%,
+        rgba(0, 0, 0, 0.72) 95%,
+        transparent 100%
+      );
+    }
+
+    /* سطح الارتكاز وظل التلامس والانعكاس الخفيف */
+    .justice-pedestal {
+      position: absolute;
+      left: 50%;
+      bottom: 1.5%;
+      width: min(84vw, 680px);
+      height: 82px;
+      transform: translateX(-50%);
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .justice-pedestal::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      width: 62%;
+      height: 28px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.98) 0%,
+        rgba(0, 0, 0, 0.75) 55%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      filter: blur(8px);
+    }
+
+    .justice-pedestal::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 24px;
+      width: 96%;
+      height: 46px;
+      transform: translateX(-50%);
+      background:
+        radial-gradient(
+          ellipse 54% 55% at 50% 10%,
+          rgba(212, 175, 55, 0.16) 0%,
+          rgba(16, 14, 11, 0.45) 52%,
+          rgba(5, 5, 5, 0) 100%
+        ),
+        linear-gradient(
+          to bottom,
+          rgba(212, 175, 55, 0.14) 0%,
+          rgba(5, 5, 5, 0) 100%
+        );
+      border-top: 1px solid rgba(212, 175, 55, 0.14);
     }
 
     .justice-flash {
@@ -351,23 +471,23 @@
       pointer-events: none;
       opacity: 0;
       background: radial-gradient(
-        circle at 50% 42%,
-        rgba(255, 234, 158, 0.48) 0%,
-        rgba(212, 175, 55, 0.16) 36%,
-        rgba(5, 5, 5, 0) 72%
+        circle at 50% 38%,
+        rgba(255, 234, 158, 0.42) 0%,
+        rgba(212, 175, 55, 0.14) 36%,
+        rgba(5, 5, 5, 0) 70%
       );
       mix-blend-mode: screen;
       will-change: opacity, transform;
     }
 
+    /* الكتابة موضوعة أسفل الميزان بالكامل */
     .justice-copy {
       position: relative;
       z-index: 4;
       max-width: 720px;
-      padding: 28px 24px 18px;
+      padding: 4px 20px 0;
       text-align: center;
-      margin-top: 340px;
-      background: radial-gradient(ellipse at center, rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.55) 62%, rgba(5, 5, 5, 0) 100%);
+      flex-shrink: 0;
       pointer-events: none;
     }
 
@@ -377,7 +497,7 @@
       letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 12px;
+      margin-bottom: 6px;
       opacity: 0;
       transform: translateY(14px);
       transition: opacity 420ms ease, transform 420ms ease;
@@ -385,7 +505,7 @@
 
     .justice-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.1rem, 5.2vw, 3.85rem);
+      font-size: clamp(2rem, 4.8vw, 3.6rem);
       font-weight: 500;
       line-height: 1.12;
       color: #ffffff;
@@ -396,10 +516,10 @@
     }
 
     .justice-subtitle {
-      margin: 14px auto 24px;
+      margin: 10px auto 18px;
       max-width: 48ch;
-      font-size: 1rem;
-      line-height: 1.7;
+      font-size: 0.98rem;
+      line-height: 1.6;
       color: var(--text-muted);
       opacity: 0;
       transform: translateY(16px);
@@ -415,7 +535,7 @@
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 700;
-      padding: 12px 24px;
+      padding: 11px 24px;
       border-radius: 9px;
       box-shadow: 0 10px 28px rgba(212, 175, 55, 0.24);
       opacity: 0;
@@ -459,27 +579,36 @@
       }
 
       .justice-scroll-track {
-        height: 265vh;
+        height: 300vh;
       }
 
-      .justice-scale-wrap {
-        top: 42%;
+      .justice-stage {
+        gap: 10px;
+        padding: 18px 12px 20px;
+      }
+
+      .justice-hero-visual {
         width: min(96vw, 760px);
-        max-height: 76vh;
+        height: min(56vh, 520px);
       }
 
-      .justice-scale-img {
-        max-height: 76vh;
+      .justice-halo {
+        width: min(94vw, 540px);
+        height: min(46vh, 380px);
+      }
+
+      .justice-pedestal {
+        width: min(92vw, 460px);
+        height: 64px;
       }
 
       .justice-copy {
-        margin-top: 290px;
-        padding: 20px 16px 12px;
+        padding: 0 12px;
       }
 
       .justice-subtitle {
-        font-size: 0.92rem;
-        margin: 10px auto 18px;
+        font-size: 0.9rem;
+        margin: 8px auto 14px;
       }
 
       .justice-cta {
@@ -2140,18 +2269,14 @@
         display: none;
       }
 
-      .justice-scale-wrap {
-        position: relative;
-        top: auto;
-        left: auto;
-        transform: none;
+      .justice-halo,
+      .justice-pedestal {
         opacity: 1;
-        margin: 0 auto 24px;
       }
 
-      .justice-copy {
-        margin-top: 0;
-        background: none;
+      .justice-scale-wrap {
+        transform: none;
+        opacity: 1;
       }
 
       .justice-eyebrow,
@@ -2238,14 +2363,20 @@
       <div class="justice-stage">
         <canvas class="justice-canvas" id="justice-canvas" aria-hidden="true"></canvas>
 
-        <div class="justice-scale-wrap" id="justice-scale-wrap">
-          <img
-            src="./Picsart_26-12-22_22-04-48-222.png"
-            alt="Golden scales of justice"
-            class="justice-scale-img"
-            id="justice-scale-img"
-            crossorigin="anonymous"
-          />
+        <div class="justice-hero-visual" id="justice-hero-visual">
+          <div class="justice-halo" id="justice-halo" aria-hidden="true"></div>
+
+          <div class="justice-scale-wrap" id="justice-scale-wrap">
+            <img
+              src="./Picsart_26-12-22_22-04-48-222.png"
+              alt="Golden scales of justice"
+              class="justice-scale-img"
+              id="justice-scale-img"
+              crossorigin="anonymous"
+            />
+          </div>
+
+          <div class="justice-pedestal" id="justice-pedestal" aria-hidden="true"></div>
         </div>
 
         <div class="justice-flash" id="justice-flash" aria-hidden="true"></div>
@@ -2866,18 +2997,23 @@
       });
     }
 
-    /* من الغبار الذهبي تولد العدالة (تشكّل الذرات فوق صورة الميزان الحقيقية) */
+    /* من الغبار الذهبي تولد العدالة (ارتكاز + هالة شعاعية + كتابة تحت الميزان) */
     (() => {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const track = document.getElementById("justice-track");
       const canvas = document.getElementById("justice-canvas");
+      const heroVisual = document.getElementById("justice-hero-visual");
+      const haloEl = document.getElementById("justice-halo");
       const scaleWrap = document.getElementById("justice-scale-wrap");
       const scaleImg = document.getElementById("justice-scale-img");
+      const pedestalEl = document.getElementById("justice-pedestal");
       const flashEl = document.getElementById("justice-flash");
       const copyEl = document.getElementById("justice-copy");
 
       if (!track || !canvas || reducedMotion) {
         if (scaleWrap) scaleWrap.style.opacity = "1";
+        if (haloEl) haloEl.style.opacity = "1";
+        if (pedestalEl) pedestalEl.style.opacity = "1";
         if (copyEl) copyEl.classList.add("is-visible");
         return;
       }
@@ -3000,16 +3136,26 @@
 
         const tiltRaw = clamp((p - 0.42) / 0.28, 0, 1);
         const tiltWave = Math.sin(tiltRaw * Math.PI * 1.65) * Math.exp(-tiltRaw * 1.55);
-        const tiltDeg = tiltWave * 6.5;
+        const tiltDeg = tiltWave * 4.5;
 
         const flashRaw = clamp((p - 0.62) / 0.24, 0, 1);
         const flashAlpha = Math.sin(flashRaw * Math.PI);
         const imgReveal = easeInOutCubic(clamp((p - 0.44) / 0.28, 0, 1));
 
         if (scaleWrap) {
-          const scaleVal = 0.94 + imgReveal * 0.06 + flashAlpha * 0.03;
+          const scaleVal = 0.95 + imgReveal * 0.05 + flashAlpha * 0.025;
           scaleWrap.style.opacity = String(imgReveal);
-          scaleWrap.style.transform = `translate(-50%, -50%) scale(${scaleVal}) rotate(${tiltDeg}deg)`;
+          scaleWrap.style.transform = `scale(${scaleVal}) rotate(${tiltDeg}deg)`;
+        }
+
+        if (haloEl) {
+          const haloOpacity = clamp(imgReveal * 0.92 + flashAlpha * 0.28, 0, 1);
+          haloEl.style.opacity = String(haloOpacity);
+          haloEl.style.transform = `translate(-50%, -50%) scale(${0.92 + imgReveal * 0.12 + flashAlpha * 0.08})`;
+        }
+
+        if (pedestalEl) {
+          pedestalEl.style.opacity = String(clamp(imgReveal * 1.1, 0, 1));
         }
 
         if (flashEl) {
@@ -3031,10 +3177,12 @@
         ctx.fillStyle = topGrad;
         ctx.fillRect(0, 0, width, height * 0.32);
 
-        const boxW = isMobile ? Math.min(width * 0.96, 760) : Math.min(width * 0.94, 1180);
-        const boxH = Math.min(height * (isMobile ? 0.76 : 0.82), boxW * 1.14);
-        const boxCenterX = width * 0.5;
-        const boxCenterY = height * (isMobile ? 0.42 : 0.43);
+        const vRect = heroVisual ? heroVisual.getBoundingClientRect() : null;
+        const sRect = track.getBoundingClientRect();
+        const boxW = vRect ? Math.min(vRect.width * 0.92, vRect.height * 0.9) : (isMobile ? width * 0.88 : width * 0.64);
+        const boxH = vRect ? vRect.height * 0.88 : height * 0.56;
+        const boxCenterX = vRect ? (vRect.left - sRect.left) + vRect.width * 0.5 : width * 0.5;
+        const boxCenterY = vRect ? (vRect.top - sRect.top) + vRect.height * 0.5 : height * 0.4;
         const radAngle = (tiltDeg * Math.PI) / 180;
         const cosA = Math.cos(radAngle);
         const sinA = Math.sin(radAngle);
@@ -3042,7 +3190,7 @@
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
 
-        const particleFade = 1 - imgReveal * 0.62;
+        const particleFade = 1 - imgReveal * 0.65;
 
         for (let i = 0; i < particles.length; i++) {
           const pt = particles[i];
