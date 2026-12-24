@@ -234,7 +234,7 @@
       }
     }
 
-    /* فيديو الخلفية بدون أي تظليل */
+    /* فيديو الخلفية ملتصق مباشرة بالقسم التالي */
     .hero-bg {
       position: relative;
       width: 100%;
@@ -242,6 +242,9 @@
       background-color: #050505;
       overflow: hidden;
       z-index: 1;
+      margin: 0;
+      padding: 0;
+      line-height: 0;
     }
 
     .hero-bg video {
@@ -249,50 +252,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      pointer-events: none;
-    }
-
-    /* شريط الربط fade.mp4 مكان الفراغ الأسود مع إذابة ناعمة للأسفل */
-    .hero-rock-seam {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1344 / 160;
-      background-color: #050505;
-      overflow: hidden;
-      z-index: 2;
-      margin: 0;
-      padding: 0;
-      line-height: 0;
-    }
-
-    .hero-rock-seam video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      pointer-events: none;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 45%,
-        rgba(0, 0, 0, 0.45) 78%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 45%,
-        rgba(0, 0, 0, 0.45) 78%,
-        transparent 100%
-      );
-    }
-
-    .hero-rock-seam::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 55%;
-      background: linear-gradient(to bottom, rgba(5, 5, 5, 0) 0%, #050505 100%);
       pointer-events: none;
     }
 
@@ -2285,13 +2244,6 @@
     </video>
   </section>
 
-  <!-- شريط الربط fade.mp4 مكان الفراغ الأسود -->
-  <div class="hero-rock-seam" aria-hidden="true">
-    <video id="seam-video" autoplay muted loop playsinline preload="auto">
-      <source src="./fade.mp4" type="video/mp4" />
-    </video>
-  </div>
-
   <!-- About: من الغبار الذهبي تولد العدالة -->
   <section class="justice-section" id="about" aria-labelledby="justice-heading">
     <div class="justice-scroll-track" id="justice-track">
@@ -2905,12 +2857,6 @@
     if (bgVideo) {
       bgVideo.muted = true;
       bgVideo.play().catch(() => {});
-    }
-
-    const seamVideo = document.getElementById("seam-video");
-    if (seamVideo) {
-      seamVideo.muted = true;
-      seamVideo.play().catch(() => {});
     }
 
     const menuToggle = document.getElementById("menu-toggle");
