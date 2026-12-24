@@ -252,7 +252,49 @@
       pointer-events: none;
     }
 
-    /* الفكرة 4: شريط انتقال نصي قصير (Bridge) فوق خلفية #050505 صافية */
+    /* شريط ربط قصير من أسفل صورة الفيديو يتلاشى للأسود */
+    .hero-rock-seam {
+      position: relative;
+      width: 100%;
+      height: 156px;
+      background-color: #050505;
+      overflow: hidden;
+      z-index: 2;
+      margin: 0;
+      padding: 0;
+    }
+
+    .hero-rock-seam img {
+      width: 100%;
+      height: 240%;
+      object-fit: cover;
+      object-position: 84% 98%;
+      display: block;
+      transform: translateY(-34%);
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 42%,
+        rgba(0, 0, 0, 0.55) 72%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 42%,
+        rgba(0, 0, 0, 0.55) 72%,
+        transparent 100%
+      );
+    }
+
+    @media (max-width: 768px) {
+      .hero-rock-seam {
+        height: 104px;
+      }
+    }
+
+    /* قسم About: من الغبار الذهبي تولد العدالة */
     .justice-section {
       position: relative;
       width: 100%;
@@ -262,40 +304,6 @@
       padding-top: 0;
       z-index: 2;
       overflow-x: clip;
-    }
-
-    .justice-bridge {
-      position: relative;
-      z-index: 6;
-      width: 100%;
-      background-color: #050505;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
-    }
-
-    .justice-bridge::before,
-    .justice-bridge::after {
-      content: "";
-      flex: 0 1 64px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45));
-    }
-
-    .justice-bridge::after {
-      background: linear-gradient(270deg, transparent, rgba(212, 175, 55, 0.45));
-    }
-
-    .justice-bridge-text {
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: 0.86rem;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-      white-space: nowrap;
     }
 
     .justice-scroll-track {
@@ -463,16 +471,7 @@
       transition-delay: 260ms;
     }
 
-    /* تكبير الكتابة على الكمبيوتر فقط */
     @media (min-width: 769px) {
-      .justice-bridge {
-        padding: 14px 24px;
-      }
-
-      .justice-bridge-text {
-        font-size: 0.98rem;
-      }
-
       .justice-copy {
         bottom: 4vh;
         width: min(1040px, 92vw);
@@ -509,21 +508,6 @@
       .justice-section {
         margin-top: 0;
         padding-top: 0;
-      }
-
-      .justice-bridge {
-        padding: 10px 12px;
-        gap: 8px;
-      }
-
-      .justice-bridge::before,
-      .justice-bridge::after {
-        flex: 0 1 28px;
-      }
-
-      .justice-bridge-text {
-        font-size: 0.76rem;
-        letter-spacing: 0.08em;
       }
 
       .justice-scroll-track {
@@ -1523,7 +1507,6 @@
       white-space: nowrap;
     }
 
-    /* زر وقائمة خيارات الاتصال السريعة */
     .quick-contact-wrap {
       position: relative;
       flex-shrink: 0;
@@ -1624,7 +1607,6 @@
       flex-shrink: 0;
     }
 
-    /* بطاقة النموذج: خلفية ثابتة مع لمعة ذهبية خفيفة على الحافة */
     .consultation-card {
       position: relative;
       background-color: var(--bg-card);
@@ -1728,7 +1710,6 @@
       resize: vertical;
     }
 
-    /* حقل مفتاح الدولة بعلامة + ثابتة غير قابلة للحذف */
     .phone-row {
       display: flex;
       gap: 8px;
@@ -2302,12 +2283,13 @@
     </video>
   </section>
 
+  <!-- شريط ربط قصير من أسفل الصورة يتلاشى للأسود -->
+  <div class="hero-rock-seam" aria-hidden="true">
+    <img src="./1000073474.jpg" alt="" />
+  </div>
+
   <!-- About: من الغبار الذهبي تولد العدالة -->
   <section class="justice-section" id="about" aria-labelledby="justice-heading">
-    <div class="justice-bridge" aria-hidden="true">
-      <span class="justice-bridge-text">From dust to balance</span>
-    </div>
-
     <div class="justice-scroll-track" id="justice-track">
       <div class="justice-stage">
         <canvas class="justice-canvas" id="justice-canvas" aria-hidden="true"></canvas>
@@ -2940,7 +2922,7 @@
       });
     }
 
-    /* من الغبار الذهبي تولد العدالة (تشكّل الذرات فوق صورة الميزان الحقيقية) */
+    /* من الغبار الذهبي تولد العدالة */
     (() => {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const track = document.getElementById("justice-track");
