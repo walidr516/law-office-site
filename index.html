@@ -3271,7 +3271,19 @@
         const dt = Math.min(48, now - lastTime);
         lastTime = now;
 
-        smoothProgress = lerp(smoothProgress, scrollProgress, 0.085);
+        const MAX_DOWN_SPEED = 0.42; // أقصى سرعة للنزول (وحدة تقدم في الثانية)
+const delta = scrollProgress - smoothProgress;
+
+if (delta > 0) {
+  // عند النزول: تنعيم مع سقف سرعة محسوب
+  const maxDownStep = (dt / 1000) * MAX_DOWN_SPEED;
+  const smoothStep = delta * 0.085;
+  smoothProgress += Math.min(smoothStep, maxDownStep);
+} else {
+  // عند الصعود: حر وسريع كما هو الآن
+  smoothProgress = lerp(smoothProgress, scrollProgress, 0.085);
+}
+        
         const p = smoothProgress;
 
         const gatherT = easeInOutCubic(clamp((p - 0.14) / 0.34, 0, 1));
