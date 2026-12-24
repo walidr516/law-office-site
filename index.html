@@ -252,46 +252,23 @@
       pointer-events: none;
     }
 
-    /* شريط ربط قصير من أسفل صورة الفيديو يتلاشى للأسود */
+    /* شريط الربط fade.png مكان الفراغ الأسود */
     .hero-rock-seam {
       position: relative;
       width: 100%;
-      height: 156px;
       background-color: #050505;
       overflow: hidden;
       z-index: 2;
       margin: 0;
       padding: 0;
+      line-height: 0;
     }
 
     .hero-rock-seam img {
       width: 100%;
-      height: 240%;
-      object-fit: cover;
-      object-position: 84% 98%;
+      height: auto;
       display: block;
-      transform: translateY(-34%);
       pointer-events: none;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 42%,
-        rgba(0, 0, 0, 0.55) 72%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 42%,
-        rgba(0, 0, 0, 0.55) 72%,
-        transparent 100%
-      );
-    }
-
-    @media (max-width: 768px) {
-      .hero-rock-seam {
-        height: 104px;
-      }
     }
 
     /* قسم About: من الغبار الذهبي تولد العدالة */
@@ -2283,9 +2260,9 @@
     </video>
   </section>
 
-  <!-- شريط ربط قصير من أسفل الصورة يتلاشى للأسود -->
+  <!-- شريط الربط fade.png مكان الفراغ الأسود -->
   <div class="hero-rock-seam" aria-hidden="true">
-    <img src="./1000073474.jpg" alt="" />
+    <img src="./fade.png" alt="" />
   </div>
 
   <!-- About: من الغبار الذهبي تولد العدالة -->
