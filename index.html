@@ -1428,26 +1428,28 @@
       color: #fff3b5;
     }
 
-    /* لون خانات زجاجي داكن نظيف ومتباين */
+    /* لون خانات رمادي زجاجي واضح */
     .form-control {
       width: 100%;
-      background-color: rgba(20, 18, 13, 0.78);
+      background-color: rgba(82, 82, 86, 0.78);
       color: #ffffff;
-      border: 1px solid rgba(255, 232, 115, 0.42);
+      border: 1px solid rgba(226, 226, 232, 0.42);
       border-radius: 9px;
       padding: 13px 14px;
       font-family: inherit;
       font-size: 0.96rem;
       outline: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
     }
 
     .form-control::placeholder {
-      color: rgba(255, 246, 204, 0.58);
+      color: rgba(242, 242, 246, 0.68);
     }
 
     .form-control:focus {
-      background-color: rgba(16, 14, 10, 0.9);
+      background-color: rgba(98, 98, 104, 0.9);
       border-color: #ffe86b;
       box-shadow: 0 0 0 2px rgba(255, 232, 107, 0.28);
     }
@@ -1466,10 +1468,12 @@
       display: flex;
       align-items: center;
       flex: 0 0 84px;
-      background-color: rgba(20, 18, 13, 0.78);
-      border: 1px solid rgba(255, 232, 115, 0.42);
+      background-color: rgba(82, 82, 86, 0.78);
+      border: 1px solid rgba(226, 226, 232, 0.42);
       border-radius: 9px;
       padding: 0 10px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       transition: border-color 200ms ease, box-shadow 200ms ease;
     }
 
@@ -1497,7 +1501,7 @@
       padding: 13px 0;
     }
 
-    /* زر الإضافات الاختيارية بنفس اللون الأصفر الجذاب كخلفية */
+    /* زر الإضافات الاختيارية باللون السابق للخانات */
     .extra-details-wrap {
       margin-top: 20px;
     }
@@ -1508,21 +1512,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: linear-gradient(135deg, #ffe259 0%, #e5b822 100%);
-      border: 1.5px solid #fff099;
+      background-color: rgba(20, 18, 13, 0.78);
+      border: 1px solid rgba(255, 232, 115, 0.42);
       border-radius: 10px;
-      color: #161306;
+      color: #fff3b5;
       font-family: inherit;
       font-size: 0.95rem;
       font-weight: 700;
       padding: 13px 16px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-      transition: opacity 200ms ease, transform 180ms ease;
+      transition: background-color 200ms ease, border-color 200ms ease, transform 180ms ease;
     }
 
     .extra-details-btn:hover {
-      opacity: 0.95;
+      background-color: rgba(16, 14, 10, 0.92);
+      border-color: #ffe86b;
       transform: translateY(-1px);
     }
 
@@ -1605,6 +1609,8 @@
       font-size: 0.86rem;
       font-weight: 500;
       color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     .form-success {
