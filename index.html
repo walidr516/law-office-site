@@ -3144,7 +3144,7 @@
       });
     }
 
-    /* من الغبار الذهبي تولد العدالة - تشغيل تلقائي 8 ثوانٍ بعد اختفاء الفيديو */
+    /* من الغبار الذهبي تولد العدالة - تشغيل تلقائي 12 ثانية بعد اختفاء الفيديو */
     (() => {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const heroSection = document.getElementById("hero-video-section");
@@ -3164,7 +3164,7 @@
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      const AUTO_DURATION_MS = 8000; // مدة المشهد التلقائي: 8 ثوانٍ
+      const AUTO_DURATION_MS = 12000; // مدة المشهد التلقائي: 12 ثانية
       const isMobile = window.innerWidth <= 768;
       const PARTICLE_COUNT = isMobile ? 280 : 480;
 
@@ -3295,7 +3295,7 @@
           const elapsed = now - autoStartTime;
           autoProgress = clamp(elapsed / AUTO_DURATION_MS, 0, 1);
 
-          // تحريك التمرير تلقائيًا مع المشهد خلال 8 ثوانٍ حتى يبدو كأنه فيديو
+          // تحريك التمرير تلقائيًا مع المشهد خلال 12 ثانية حتى يبدو كأنه فيديو
           const trackRect = track.getBoundingClientRect();
           const trackTopDoc = trackRect.top + window.scrollY;
           const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
