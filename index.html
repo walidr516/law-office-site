@@ -252,10 +252,11 @@
       pointer-events: none;
     }
 
-    /* شريط الربط fade-fixed.png مكان الفراغ الأسود مع إذابة ناعمة للأسفل */
+    /* شريط الربط fade.mp4 مكان الفراغ الأسود مع إذابة ناعمة للأسفل */
     .hero-rock-seam {
       position: relative;
       width: 100%;
+      aspect-ratio: 1344 / 160;
       background-color: #050505;
       overflow: hidden;
       z-index: 2;
@@ -264,9 +265,10 @@
       line-height: 0;
     }
 
-    .hero-rock-seam img {
+    .hero-rock-seam video {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       display: block;
       pointer-events: none;
       -webkit-mask-image: linear-gradient(
@@ -2283,9 +2285,11 @@
     </video>
   </section>
 
-  <!-- شريط الربط fade-fixed.png مكان الفراغ الأسود -->
+  <!-- شريط الربط fade.mp4 مكان الفراغ الأسود -->
   <div class="hero-rock-seam" aria-hidden="true">
-    <img src="./fade-fixed.png" alt="" />
+    <video id="seam-video" autoplay muted loop playsinline preload="auto">
+      <source src="./fade.mp4" type="video/mp4" />
+    </video>
   </div>
 
   <!-- About: من الغبار الذهبي تولد العدالة -->
@@ -2903,6 +2907,12 @@
       bgVideo.play().catch(() => {});
     }
 
+    const seamVideo = document.getElementById("seam-video");
+    if (seamVideo) {
+      seamVideo.muted = true;
+      seamVideo.play().catch(() => {});
+    }
+
     const menuToggle = document.getElementById("menu-toggle");
     const navLinks = document.getElementById("nav-links");
 
@@ -3305,27 +3315,6 @@
       });
     }
   </script>
-<style>
-  /* إخفاء صورة الربط */
-  .hero-rock-seam {
-    display: none;
-  }
 
-  /* تلاشي أسفل الفيديو نحو القسم التالي */
-  .hero-bg::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 35%;
-    pointer-events: none;
-    background: linear-gradient(to bottom,
-      rgba(44, 38, 14, 0) 0%,
-      rgba(44, 38, 14, 0.2) 30%,
-      rgba(44, 38, 14, 0.65) 65%,
-      #2C260E 100%);
-  }
-</style>
 </body>
 </html>
