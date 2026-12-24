@@ -36,6 +36,22 @@
       line-height: 1.6;
     }
 
+    /* طبقة قفل التفاعل الكامل أثناء مشهد الـ 12 ثانية */
+    .scene-lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: transparent;
+      pointer-events: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body.scene-locked .scene-lock-overlay {
+      pointer-events: all;
+    }
+
     /* دعم الاتجاه العربي RTL دون كسر العناصر الفنية */
     html[dir="rtl"] body {
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
@@ -2267,6 +2283,8 @@
 </head>
 <body>
 
+  <div class="scene-lock-overlay" id="scene-lock-overlay" aria-hidden="true"></div>
+
   <header id="home">
     <nav class="nav-container">
       <a href="#home" class="brand">
@@ -3144,7 +3162,7 @@
       });
     }
 
-    /* من الغبار الذهبي تولد العدالة - تشغيل تلقائي 12 ثانية بعد اختفاء الفيديو */
+    /* من الغبار الذهبي تولد العدالة - كبح النزول + قفل كامل 12 ثانية + تكرار دائم */
     (() => {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const heroSection = document.getElementById("hero-video-section");
@@ -3154,6 +3172,7 @@
       const scaleImg = document.getElementById("justice-scale-img");
       const flashEl = document.getElementById("justice-flash");
       const copyEl = document.getElementById("justice-copy");
+      const lockOverlay = document.getElementById("scene-lock-overlay");
 
       if (!track || !canvas || reducedMotion) {
         if (scaleWrap) scaleWrap.style.opacity = "1";
@@ -3164,7 +3183,9 @@
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      const AUTO_DURATION_MS = 12000; // مدة المشهد التلقائي: 12 ثانية
+      const AUTO_DURATION_MS = 12000;
+      const MAX_DOWN_WHEEL_PX = 36;
+      const MAX_DOWN_TOUCH_PX = 28;
       const isMobile = window.innerWidth <= 768;
       const PARTICLE_COUNT = isMobile ? 280 : 480;
 
@@ -3174,14 +3195,84 @@
       let scrollProgress = 0;
       let smoothProgress = 0;
       let autoProgress = 0;
-      let autoStarted = false;
-      let autoStartTime = 0;
-      let autoCompleted = false;
+      let sceneState = "IDLE"; // "IDLE" | "LOCKED_PLAYING" | "COMPLETED"
+      let sceneStartTime = 0;
+      let lockStartScrollY = 0;
+      let lastTouchY = null;
+      let lastScrollY = window.scrollY;
+      let programmaticScroll = false;
       let imagePoints = [];
 
       const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
       const lerp = (a, b, t) => a + (b - a) * t;
       const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+      function getTrackTopDoc() {
+        return track.getBoundingClientRect().top + window.scrollY;
+      }
+
+      function getTrackScrollable() {
+        return Math.max(1, track.offsetHeight - window.innerHeight);
+      }
+
+      function setInstantScroll(y) {
+        const html = document.documentElement;
+        const prev = html.style.scrollBehavior;
+        html.style.scrollBehavior = "auto";
+        programmaticScroll = true;
+        window.scrollTo(0, Math.max(0, y));
+        lastScrollY = window.scrollY;
+        programmaticScroll = false;
+        html.style.scrollBehavior = prev;
+      }
+
+      function setLocked(locked) {
+        document.body.classList.toggle("scene-locked", locked);
+        if (lockOverlay) {
+          lockOverlay.style.pointerEvents = locked ? "all" : "none";
+        }
+      }
+
+      function resetSceneToIdle() {
+        sceneState = "IDLE";
+        autoProgress = 0;
+        smoothProgress = 0;
+        scrollProgress = 0;
+        setLocked(false);
+        if (scaleWrap) {
+          scaleWrap.style.opacity = "0";
+          scaleWrap.style.transform = "translate(-50%, -50%) scale(1.06) rotate(0deg)";
+        }
+        if (flashEl) {
+          flashEl.style.opacity = "0";
+          flashEl.style.transform = "scale(0.88)";
+        }
+        if (copyEl) {
+          copyEl.classList.remove("is-visible");
+        }
+      }
+
+      function startLockedScene(now) {
+        const trackTopDoc = getTrackTopDoc();
+        lockStartScrollY = Math.max(0, trackTopDoc);
+        setInstantScroll(lockStartScrollY);
+        sceneState = "LOCKED_PLAYING";
+        sceneStartTime = now;
+        autoProgress = 0;
+        smoothProgress = 0;
+        scrollProgress = 0;
+        setLocked(true);
+      }
+
+      function finishLockedScene() {
+        const endY = lockStartScrollY + getTrackScrollable();
+        setInstantScroll(endY);
+        sceneState = "COMPLETED";
+        autoProgress = 1;
+        smoothProgress = 1;
+        scrollProgress = 1;
+        setLocked(false);
+      }
 
       function sampleImagePoints(img) {
         try {
@@ -3199,21 +3290,10 @@
           for (let y = 0; y < sampleH; y += 2) {
             for (let x = 0; x < sampleW; x += 2) {
               const idx = (y * sampleW + x) * 4;
-              const r = data[idx];
-              const g = data[idx + 1];
-              const b = data[idx + 2];
-              const a = data[idx + 3];
-              const lum = (r * 0.299 + g * 0.587 + b * 0.114) * (a / 255);
-              if (lum > 48) {
-                candidates.push({
-                  nx: x / sampleW,
-                  ny: y / sampleH,
-                  weight: lum
-                });
-              }
+              const lum = (data[idx] * 0.299 + data[idx + 1] * 0.587 + data[idx + 2] * 0.114) * (data[idx + 3] / 255);
+              if (lum > 48) candidates.push({ nx: x / sampleW, ny: y / sampleH, weight: lum });
             }
           }
-
           if (candidates.length < 40) return [];
           candidates.sort((a, b) => b.weight - a.weight);
           return candidates.slice(0, Math.min(candidates.length, 1600));
@@ -3247,86 +3327,166 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
 
-      const maybeStartAuto = (now) => {
-        if (autoStarted) return;
-        const heroGone = heroSection ? heroSection.getBoundingClientRect().bottom <= 0 : false;
-        const trackRect = track.getBoundingClientRect();
-        const aboutReachedTop = trackRect.top <= 4;
-        if (heroGone || aboutReachedTop) {
-          autoStarted = true;
-          autoStartTime = now;
-        }
-      };
-
       const updateScrollProgress = () => {
         const rect = track.getBoundingClientRect();
         const scrollable = Math.max(1, rect.height - window.innerHeight);
         scrollProgress = clamp(-rect.top / scrollable, 0, 1);
       };
 
+      // كبح سرعة النزول بالماوس أثناء منطقة الفيديو فقط (الصعود حر بالكامل)
+      window.addEventListener("wheel", (e) => {
+        if (sceneState === "LOCKED_PLAYING") {
+          e.preventDefault();
+          return;
+        }
+        const trackTopDoc = getTrackTopDoc();
+        const inHeroZone = window.scrollY < trackTopDoc - 4;
+        if (inHeroZone && e.deltaY > MAX_DOWN_WHEEL_PX) {
+          e.preventDefault();
+          const nextY = Math.min(trackTopDoc, window.scrollY + MAX_DOWN_WHEEL_PX);
+          setInstantScroll(nextY);
+        }
+      }, { passive: false });
+
+      // كبح سرعة السحب باللمس للأسفل أثناء الفيديو فقط + منع أي تفاعل أثناء القفل
+      window.addEventListener("touchstart", (e) => {
+        if (sceneState === "LOCKED_PLAYING") {
+          e.preventDefault();
+          return;
+        }
+        if (e.touches && e.touches.length > 0) {
+          lastTouchY = e.touches[0].clientY;
+        }
+      }, { passive: false });
+
+      window.addEventListener("touchmove", (e) => {
+        if (sceneState === "LOCKED_PLAYING") {
+          e.preventDefault();
+          return;
+        }
+        if (!e.touches || e.touches.length === 0 || lastTouchY === null) return;
+        const currentY = e.touches[0].clientY;
+        const deltaDown = lastTouchY - currentY;
+        lastTouchY = currentY;
+
+        const trackTopDoc = getTrackTopDoc();
+        const inHeroZone = window.scrollY < trackTopDoc - 4;
+        if (inHeroZone && deltaDown > MAX_DOWN_TOUCH_PX) {
+          e.preventDefault();
+          const nextY = Math.min(trackTopDoc, window.scrollY + MAX_DOWN_TOUCH_PX);
+          setInstantScroll(nextY);
+        }
+      }, { passive: false });
+
+      window.addEventListener("touchend", (e) => {
+        if (sceneState === "LOCKED_PLAYING") {
+          e.preventDefault();
+          return;
+        }
+        lastTouchY = null;
+      }, { passive: false });
+
+      // منع مفاتيح التنقل/التمرير أثناء القفل فقط
+      window.addEventListener("keydown", (e) => {
+        if (sceneState !== "LOCKED_PLAYING") return;
+        const blockedKeys = [
+          "ArrowDown", "ArrowUp", "PageDown", "PageUp",
+          "Home", "End", " ", "Spacebar", "Tab"
+        ];
+        if (blockedKeys.includes(e.key)) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // منع الضغط على طبقة القفل تمامًا
+      if (lockOverlay) {
+        ["pointerdown", "pointerup", "click", "dblclick", "contextmenu", "touchstart", "touchmove", "wheel"].forEach((ev) => {
+          lockOverlay.addEventListener(ev, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }, { passive: false });
+        });
+      }
+
+      window.addEventListener("scroll", () => {
+        if (programmaticScroll) return;
+
+        const currentY = window.scrollY;
+        const trackTopDoc = getTrackTopDoc();
+
+        if (sceneState === "LOCKED_PLAYING") {
+          const expectedY = lockStartScrollY + getTrackScrollable() * autoProgress;
+          if (Math.abs(currentY - expectedY) > 1) {
+            setInstantScroll(expectedY);
+          }
+          return;
+        }
+
+        // إذا حاول الزائر القفز للأسفل عبر الفيديو بسرعة، نرجعه فوراً لحافة القفل
+        if (sceneState === "IDLE" && currentY > trackTopDoc + 2) {
+          startLockedScene(performance.now());
+          return;
+        }
+
+        // إذا صعد الزائر مجددًا حتى الفيديو، نُعيد تسليح المشهد ليتكرر في كل مرة
+        if (sceneState === "COMPLETED" && currentY < trackTopDoc - 6) {
+          resetSceneToIdle();
+        }
+
+        lastScrollY = currentY;
+        updateScrollProgress();
+      }, { passive: true });
+
       if (scaleImg) {
         const onImgReady = () => {
           const pts = sampleImagePoints(scaleImg);
           if (pts.length) imagePoints = pts;
         };
-        if (scaleImg.complete && scaleImg.naturalWidth > 0) {
-          onImgReady();
-        } else {
-          scaleImg.addEventListener("load", onImgReady, { once: true });
-        }
+        if (scaleImg.complete && scaleImg.naturalWidth > 0) onImgReady();
+        else scaleImg.addEventListener("load", onImgReady, { once: true });
       }
 
       resize();
       updateScrollProgress();
 
       window.addEventListener("resize", resize, { passive: true });
-      window.addEventListener("scroll", updateScrollProgress, { passive: true });
 
       let lastTime = performance.now();
-      let isAutoScrolling = false;
 
       const tick = (now) => {
         const dt = Math.min(48, now - lastTime);
         lastTime = now;
 
-        maybeStartAuto(now);
+        const trackTopDoc = getTrackTopDoc();
+        const heroBottom = heroSection ? heroSection.getBoundingClientRect().bottom : 1;
 
-        if (autoStarted && !autoCompleted) {
-          const elapsed = now - autoStartTime;
-          autoProgress = clamp(elapsed / AUTO_DURATION_MS, 0, 1);
-
-          // تحريك التمرير تلقائيًا مع المشهد خلال 12 ثانية حتى يبدو كأنه فيديو
-          const trackRect = track.getBoundingClientRect();
-          const trackTopDoc = trackRect.top + window.scrollY;
-          const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-          const targetScrollY = trackTopDoc + scrollable * autoProgress;
-
-          if (window.scrollY < targetScrollY - 1) {
-            isAutoScrolling = true;
-            window.scrollTo({ top: targetScrollY, behavior: "auto" });
-            isAutoScrolling = false;
-          }
-
-          if (autoProgress >= 1) {
-            autoCompleted = true;
+        if (sceneState === "IDLE") {
+          if (heroBottom <= 0 || window.scrollY >= trackTopDoc - 2) {
+            startLockedScene(now);
           }
         }
 
-        const effectiveTarget = autoStarted && !autoCompleted
-          ? Math.max(scrollProgress, autoProgress)
-          : scrollProgress;
+        if (sceneState === "LOCKED_PLAYING") {
+          autoProgress = clamp((now - sceneStartTime) / AUTO_DURATION_MS, 0, 1);
+          const expectedY = lockStartScrollY + getTrackScrollable() * autoProgress;
+          setInstantScroll(expectedY);
 
+          if (autoProgress >= 1) {
+            finishLockedScene();
+          }
+        }
+
+        const effectiveTarget = sceneState === "LOCKED_PLAYING" ? autoProgress : scrollProgress;
         smoothProgress = lerp(smoothProgress, effectiveTarget, 0.14);
-        const p = smoothProgress;
+        const p = sceneState === "COMPLETED" ? 1 : smoothProgress;
 
         const gatherT = easeInOutCubic(clamp((p - 0.14) / 0.34, 0, 1));
-
         const tiltRaw = clamp((p - 0.42) / 0.28, 0, 1);
         const tiltWave = Math.sin(tiltRaw * Math.PI * 1.65) * Math.exp(-tiltRaw * 1.55);
         const tiltDeg = tiltWave * 6.5;
 
         const flashRaw = clamp((p - 0.62) / 0.24, 0, 1);
-        const flashAlpha = Math.sin(flashRaw * Math.PI);
+        const flashAlpha = sceneState === "COMPLETED" ? 0 : Math.sin(flashRaw * Math.PI);
         const imgReveal = easeInOutCubic(clamp((p - 0.44) / 0.28, 0, 1));
 
         if (scaleWrap) {
@@ -3334,19 +3494,13 @@
           scaleWrap.style.opacity = String(imgReveal);
           scaleWrap.style.transform = `translate(-50%, -50%) scale(${scaleVal}) rotate(${tiltDeg}deg)`;
         }
-
         if (flashEl) {
           flashEl.style.opacity = String(flashAlpha);
-          const flashScale = 0.88 + flashRaw * 0.34;
-          flashEl.style.transform = `scale(${flashScale})`;
+          flashEl.style.transform = `scale(${0.88 + flashRaw * 0.34})`;
         }
-
-        if (copyEl) {
-          copyEl.classList.toggle("is-visible", p >= 0.68);
-        }
+        if (copyEl) copyEl.classList.toggle("is-visible", p >= 0.68 || sceneState === "COMPLETED");
 
         ctx.clearRect(0, 0, width, height);
-
         const topDustAlpha = clamp(1 - p * 2.2, 0.18, 0.9);
         const topGrad = ctx.createLinearGradient(0, 0, 0, height * 0.32);
         topGrad.addColorStop(0, `rgba(212, 175, 55, ${0.22 * topDustAlpha})`);
@@ -3364,15 +3518,12 @@
 
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
-
         const particleFade = 1 - imgReveal * 0.62;
 
         for (let i = 0; i < particles.length; i++) {
           const pt = particles[i];
           pt.scatterY += pt.fallSpeed * dt;
-          if (pt.scatterY > 1.05) {
-            pt.scatterY = -0.04;
-          }
+          if (pt.scatterY > 1.05) pt.scatterY = -0.04;
 
           const driftX = Math.sin(now * 0.0012 + pt.driftPhase) * pt.driftAmp * (1 - gatherT * 0.85);
           const scatterX = pt.scatterX * width + driftX;
@@ -3380,7 +3531,6 @@
 
           let tx = boxCenterX;
           let ty = boxCenterY;
-
           if (imagePoints.length > 0) {
             const sample = imagePoints[(i * 7 + Math.floor(pt.jitterSeed)) % imagePoints.length];
             const localX = (sample.nx - 0.5) * boxW;
@@ -3395,13 +3545,8 @@
 
           const x = lerp(scatterX, tx, gatherT);
           const y = lerp(scatterY, ty, gatherT);
-
           const twinkle = 0.72 + 0.28 * Math.sin(now * 0.003 + pt.jitterSeed);
-          const alpha = clamp(
-            pt.alpha * twinkle * (0.45 + gatherT * 0.55 + flashAlpha * 0.35) * particleFade,
-            0.08,
-            1
-          );
+          const alpha = clamp(pt.alpha * twinkle * (0.45 + gatherT * 0.55 + flashAlpha * 0.35) * particleFade, 0.08, 1);
           const radius = pt.size * (0.85 + gatherT * 0.35 + flashAlpha * 0.45);
 
           ctx.fillStyle = `rgba(244, 215, 118, ${alpha})`;
@@ -3409,13 +3554,8 @@
           ctx.arc(x, y, radius, 0, Math.PI * 2);
           ctx.fill();
         }
-
         ctx.restore();
-        if (!isAutoScrolling) {
-          requestAnimationFrame(tick);
-        } else {
-          requestAnimationFrame(tick);
-        }
+        requestAnimationFrame(tick);
       };
 
       requestAnimationFrame(tick);
