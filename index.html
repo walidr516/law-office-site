@@ -2305,7 +2305,7 @@
     </nav>
   </header>
 
-  <section class="hero-bg">
+  <section class="hero-bg" id="hero-video-section">
     <video id="bg-video" autoplay muted loop playsinline preload="auto">
       <source src="./video_web_720p.mp4" type="video/mp4" />
     </video>
@@ -3144,9 +3144,10 @@
       });
     }
 
-    /* من الغبار الذهبي تولد العدالة */
+    /* من الغبار الذهبي تولد العدالة - تشغيل تلقائي 8 ثوانٍ بعد اختفاء الفيديو */
     (() => {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const heroSection = document.getElementById("hero-video-section");
       const track = document.getElementById("justice-track");
       const canvas = document.getElementById("justice-canvas");
       const scaleWrap = document.getElementById("justice-scale-wrap");
@@ -3163,6 +3164,7 @@
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
+      const AUTO_DURATION_MS = 8000; // مدة المشهد التلقائي: 8 ثوانٍ
       const isMobile = window.innerWidth <= 768;
       const PARTICLE_COUNT = isMobile ? 280 : 480;
 
@@ -3171,6 +3173,10 @@
       let dpr = 1;
       let scrollProgress = 0;
       let smoothProgress = 0;
+      let autoProgress = 0;
+      let autoStarted = false;
+      let autoStartTime = 0;
+      let autoCompleted = false;
       let imagePoints = [];
 
       const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
@@ -3241,6 +3247,17 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
 
+      const maybeStartAuto = (now) => {
+        if (autoStarted) return;
+        const heroGone = heroSection ? heroSection.getBoundingClientRect().bottom <= 0 : false;
+        const trackRect = track.getBoundingClientRect();
+        const aboutReachedTop = trackRect.top <= 4;
+        if (heroGone || aboutReachedTop) {
+          autoStarted = true;
+          autoStartTime = now;
+        }
+      };
+
       const updateScrollProgress = () => {
         const rect = track.getBoundingClientRect();
         const scrollable = Math.max(1, rect.height - window.innerHeight);
@@ -3266,22 +3283,40 @@
       window.addEventListener("scroll", updateScrollProgress, { passive: true });
 
       let lastTime = performance.now();
+      let isAutoScrolling = false;
 
       const tick = (now) => {
         const dt = Math.min(48, now - lastTime);
         lastTime = now;
 
-        const MAX_DOWN_SPEED = 0.10; // أقصى سرعة للنزول (وحدة تقدم في الثانية)
-        const delta = scrollProgress - smoothProgress;
+        maybeStartAuto(now);
 
-        if (delta > 0) {
-          const maxDownStep = (dt / 1000) * MAX_DOWN_SPEED;
-          const smoothStep = delta * 0.085;
-          smoothProgress += Math.min(smoothStep, maxDownStep);
-        } else {
-          smoothProgress = lerp(smoothProgress, scrollProgress, 0.085);
+        if (autoStarted && !autoCompleted) {
+          const elapsed = now - autoStartTime;
+          autoProgress = clamp(elapsed / AUTO_DURATION_MS, 0, 1);
+
+          // تحريك التمرير تلقائيًا مع المشهد خلال 8 ثوانٍ حتى يبدو كأنه فيديو
+          const trackRect = track.getBoundingClientRect();
+          const trackTopDoc = trackRect.top + window.scrollY;
+          const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+          const targetScrollY = trackTopDoc + scrollable * autoProgress;
+
+          if (window.scrollY < targetScrollY - 1) {
+            isAutoScrolling = true;
+            window.scrollTo({ top: targetScrollY, behavior: "auto" });
+            isAutoScrolling = false;
+          }
+
+          if (autoProgress >= 1) {
+            autoCompleted = true;
+          }
         }
 
+        const effectiveTarget = autoStarted && !autoCompleted
+          ? Math.max(scrollProgress, autoProgress)
+          : scrollProgress;
+
+        smoothProgress = lerp(smoothProgress, effectiveTarget, 0.14);
         const p = smoothProgress;
 
         const gatherT = easeInOutCubic(clamp((p - 0.14) / 0.34, 0, 1));
@@ -3376,7 +3411,11 @@
         }
 
         ctx.restore();
-        requestAnimationFrame(tick);
+        if (!isAutoScrolling) {
+          requestAnimationFrame(tick);
+        } else {
+          requestAnimationFrame(tick);
+        }
       };
 
       requestAnimationFrame(tick);
