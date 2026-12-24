@@ -36,7 +36,7 @@
       line-height: 1.6;
     }
 
-    /* طبقة قفل التفاعل الكامل أثناء مشهد الـ 12 ثانية */
+    /* طبقة قفل التفاعل الكامل أثناء مشهد الـ 12 ثانية (المرة الأولى فقط) */
     .scene-lock-overlay {
       position: fixed;
       inset: 0;
@@ -3162,7 +3162,7 @@
       });
     }
 
-    /* من الغبار الذهبي تولد العدالة - كبح النزول + قفل كامل 12 ثانية + تكرار دائم */
+    /* من الغبار الذهبي تولد العدالة - قفل 12 ثانية لأول مرة فقط ثم وضع يدوي دائم */
     (() => {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const heroSection = document.getElementById("hero-video-section");
@@ -3195,11 +3195,11 @@
       let scrollProgress = 0;
       let smoothProgress = 0;
       let autoProgress = 0;
-      let sceneState = "IDLE"; // "IDLE" | "LOCKED_PLAYING" | "COMPLETED"
+      let sceneState = "IDLE"; // "IDLE" | "LOCKED_PLAYING" | "MANUAL_FOREVER"
+      let introPlayedOnce = false;
       let sceneStartTime = 0;
       let lockStartScrollY = 0;
       let lastTouchY = null;
-      let lastScrollY = window.scrollY;
       let programmaticScroll = false;
       let imagePoints = [];
 
@@ -3221,7 +3221,6 @@
         html.style.scrollBehavior = "auto";
         programmaticScroll = true;
         window.scrollTo(0, Math.max(0, y));
-        lastScrollY = window.scrollY;
         programmaticScroll = false;
         html.style.scrollBehavior = prev;
       }
@@ -3233,26 +3232,12 @@
         }
       }
 
-      function resetSceneToIdle() {
-        sceneState = "IDLE";
-        autoProgress = 0;
-        smoothProgress = 0;
-        scrollProgress = 0;
-        setLocked(false);
-        if (scaleWrap) {
-          scaleWrap.style.opacity = "0";
-          scaleWrap.style.transform = "translate(-50%, -50%) scale(1.06) rotate(0deg)";
-        }
-        if (flashEl) {
-          flashEl.style.opacity = "0";
-          flashEl.style.transform = "scale(0.88)";
-        }
-        if (copyEl) {
-          copyEl.classList.remove("is-visible");
-        }
-      }
-
       function startLockedScene(now) {
+        if (introPlayedOnce) {
+          sceneState = "MANUAL_FOREVER";
+          setLocked(false);
+          return;
+        }
         const trackTopDoc = getTrackTopDoc();
         lockStartScrollY = Math.max(0, trackTopDoc);
         setInstantScroll(lockStartScrollY);
@@ -3264,10 +3249,11 @@
         setLocked(true);
       }
 
-      function finishLockedScene() {
+      function finishLockedSceneToManual() {
         const endY = lockStartScrollY + getTrackScrollable();
         setInstantScroll(endY);
-        sceneState = "COMPLETED";
+        introPlayedOnce = true;
+        sceneState = "MANUAL_FOREVER";
         autoProgress = 1;
         smoothProgress = 1;
         scrollProgress = 1;
@@ -3333,8 +3319,9 @@
         scrollProgress = clamp(-rect.top / scrollable, 0, 1);
       };
 
-      // كبح سرعة النزول بالماوس أثناء منطقة الفيديو فقط (الصعود حر بالكامل)
+      // كبح سرعة النزول بالماوس فقط قبل انتهاء العرض الأول
       window.addEventListener("wheel", (e) => {
+        if (sceneState === "MANUAL_FOREVER") return;
         if (sceneState === "LOCKED_PLAYING") {
           e.preventDefault();
           return;
@@ -3348,8 +3335,9 @@
         }
       }, { passive: false });
 
-      // كبح سرعة السحب باللمس للأسفل أثناء الفيديو فقط + منع أي تفاعل أثناء القفل
+      // كبح اللمس للأسفل فقط قبل انتهاء العرض الأول + منع أي تفاعل أثناء القفل
       window.addEventListener("touchstart", (e) => {
+        if (sceneState === "MANUAL_FOREVER") return;
         if (sceneState === "LOCKED_PLAYING") {
           e.preventDefault();
           return;
@@ -3360,6 +3348,7 @@
       }, { passive: false });
 
       window.addEventListener("touchmove", (e) => {
+        if (sceneState === "MANUAL_FOREVER") return;
         if (sceneState === "LOCKED_PLAYING") {
           e.preventDefault();
           return;
@@ -3379,6 +3368,7 @@
       }, { passive: false });
 
       window.addEventListener("touchend", (e) => {
+        if (sceneState === "MANUAL_FOREVER") return;
         if (sceneState === "LOCKED_PLAYING") {
           e.preventDefault();
           return;
@@ -3386,7 +3376,6 @@
         lastTouchY = null;
       }, { passive: false });
 
-      // منع مفاتيح التنقل/التمرير أثناء القفل فقط
       window.addEventListener("keydown", (e) => {
         if (sceneState !== "LOCKED_PLAYING") return;
         const blockedKeys = [
@@ -3398,10 +3387,10 @@
         }
       }, { passive: false });
 
-      // منع الضغط على طبقة القفل تمامًا
       if (lockOverlay) {
         ["pointerdown", "pointerup", "click", "dblclick", "contextmenu", "touchstart", "touchmove", "wheel"].forEach((ev) => {
           lockOverlay.addEventListener(ev, (e) => {
+            if (sceneState !== "LOCKED_PLAYING") return;
             e.preventDefault();
             e.stopPropagation();
           }, { passive: false });
@@ -3422,18 +3411,11 @@
           return;
         }
 
-        // إذا حاول الزائر القفز للأسفل عبر الفيديو بسرعة، نرجعه فوراً لحافة القفل
-        if (sceneState === "IDLE" && currentY > trackTopDoc + 2) {
+        if (sceneState === "IDLE" && !introPlayedOnce && currentY > trackTopDoc + 2) {
           startLockedScene(performance.now());
           return;
         }
 
-        // إذا صعد الزائر مجددًا حتى الفيديو، نُعيد تسليح المشهد ليتكرر في كل مرة
-        if (sceneState === "COMPLETED" && currentY < trackTopDoc - 6) {
-          resetSceneToIdle();
-        }
-
-        lastScrollY = currentY;
         updateScrollProgress();
       }, { passive: true });
 
@@ -3460,7 +3442,7 @@
         const trackTopDoc = getTrackTopDoc();
         const heroBottom = heroSection ? heroSection.getBoundingClientRect().bottom : 1;
 
-        if (sceneState === "IDLE") {
+        if (sceneState === "IDLE" && !introPlayedOnce) {
           if (heroBottom <= 0 || window.scrollY >= trackTopDoc - 2) {
             startLockedScene(now);
           }
@@ -3472,13 +3454,13 @@
           setInstantScroll(expectedY);
 
           if (autoProgress >= 1) {
-            finishLockedScene();
+            finishLockedSceneToManual();
           }
         }
 
         const effectiveTarget = sceneState === "LOCKED_PLAYING" ? autoProgress : scrollProgress;
         smoothProgress = lerp(smoothProgress, effectiveTarget, 0.14);
-        const p = sceneState === "COMPLETED" ? 1 : smoothProgress;
+        const p = smoothProgress;
 
         const gatherT = easeInOutCubic(clamp((p - 0.14) / 0.34, 0, 1));
         const tiltRaw = clamp((p - 0.42) / 0.28, 0, 1);
@@ -3486,7 +3468,7 @@
         const tiltDeg = tiltWave * 6.5;
 
         const flashRaw = clamp((p - 0.62) / 0.24, 0, 1);
-        const flashAlpha = sceneState === "COMPLETED" ? 0 : Math.sin(flashRaw * Math.PI);
+        const flashAlpha = Math.sin(flashRaw * Math.PI);
         const imgReveal = easeInOutCubic(clamp((p - 0.44) / 0.28, 0, 1));
 
         if (scaleWrap) {
@@ -3498,7 +3480,7 @@
           flashEl.style.opacity = String(flashAlpha);
           flashEl.style.transform = `scale(${0.88 + flashRaw * 0.34})`;
         }
-        if (copyEl) copyEl.classList.toggle("is-visible", p >= 0.68 || sceneState === "COMPLETED");
+        if (copyEl) copyEl.classList.toggle("is-visible", p >= 0.68);
 
         ctx.clearRect(0, 0, width, height);
         const topDustAlpha = clamp(1 - p * 2.2, 0.18, 0.9);
