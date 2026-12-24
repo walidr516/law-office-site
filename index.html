@@ -61,6 +61,11 @@
       text-align: right;
     }
 
+    html[dir="rtl"] .quick-contact-menu {
+      right: auto;
+      left: 0;
+    }
+
     html[dir="rtl"] .footer-links a:hover {
       transform: translateX(-3px);
     }
@@ -1501,7 +1506,7 @@
       }
     }
 
-    /* قسم التواصل وحجز الاستشارة - Let's talk. (محدث) */
+    /* قسم التواصل وحجز الاستشارة - Let's talk. (زجاج داكن هادئ + قائمة اتصال بيضاء برموز سوداء) */
     .consultation-section {
       max-width: 1120px;
       margin: var(--space-lg) auto var(--space-lg);
@@ -1545,45 +1550,120 @@
       white-space: nowrap;
     }
 
-    .direct-icons-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .quick-contact-wrap {
+      position: relative;
       flex-shrink: 0;
       margin-left: auto;
     }
 
-    .direct-icon-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background-color: #111113;
-      border: 1px solid rgba(212, 175, 55, 0.42);
-      color: var(--gold);
+    .quick-contact-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 180ms ease;
+      gap: 9px;
+      background-color: #ffffff;
+      color: #0b0b0c;
+      border: 1.5px solid #ffffff;
+      border-radius: 10px;
+      padding: 11px 16px;
+      cursor: pointer;
+      transition: background-color 200ms ease, transform 180ms ease;
     }
 
-    .direct-icon-btn svg {
-      width: 19px;
-      height: 19px;
+    .quick-contact-btn:hover {
+      background-color: #f2f2f2;
+    }
+
+    .qc-icons-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #0b0b0c;
+    }
+
+    .qc-icons-inline svg {
+      width: 16px;
+      height: 16px;
       display: block;
     }
 
-    .direct-icon-btn:hover {
-      background-color: var(--gold);
-      border-color: var(--gold);
-      color: #111113;
-      transform: translateY(-2px);
+    .qc-caret {
+      font-size: 0.72rem;
+      color: #0b0b0c;
+      transition: transform 220ms ease;
     }
 
+    .quick-contact-wrap.open .qc-caret {
+      transform: rotate(180deg);
+    }
+
+    .quick-contact-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 268px;
+      background-color: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius);
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .quick-contact-wrap.open .quick-contact-menu {
+      display: flex;
+    }
+
+    .qc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .qc-item:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--gold);
+    }
+
+    .qc-item small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .qc-svg-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background-color: #ffffff;
+      color: #0b0b0c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .qc-svg-badge svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    /* الزجاج الداكن الهادئ بدون أي وميض حدود */
     .consultation-card {
       position: relative;
-      background-color: #111113;
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      background-color: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius);
       padding: 32px;
     }
@@ -1614,9 +1694,9 @@
 
     .form-control {
       width: 100%;
-      background-color: #0a0a0c;
+      background-color: rgba(0, 0, 0, 0.35);
       color: #ffffff;
-      border: 1px solid rgba(212, 175, 55, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 8px;
       padding: 13px 14px;
       font-family: inherit;
@@ -1626,7 +1706,7 @@
     }
 
     .form-control::placeholder {
-      color: rgba(201, 194, 178, 0.45);
+      color: rgba(201, 194, 178, 0.5);
     }
 
     .form-control:focus {
@@ -1648,8 +1728,8 @@
       display: flex;
       align-items: center;
       flex: 0 0 84px;
-      background-color: #0a0a0c;
-      border: 1px solid rgba(212, 175, 55, 0.24);
+      background-color: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 8px;
       padding: 0 10px;
       transition: border-color 200ms ease, box-shadow 200ms ease;
@@ -1681,7 +1761,7 @@
 
     .extra-details-wrap {
       margin-top: 18px;
-      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       padding-top: 14px;
     }
 
@@ -1818,18 +1898,22 @@
         line-height: 1.48;
       }
 
-      .direct-icons-bar {
-        gap: 7px;
+      .quick-contact-btn {
+        padding: 9px 11px;
+        gap: 6px;
       }
 
-      .direct-icon-btn {
-        width: 36px;
-        height: 36px;
+      .qc-icons-inline {
+        gap: 5px;
       }
 
-      .direct-icon-btn svg {
-        width: 16px;
-        height: 16px;
+      .qc-icons-inline svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .quick-contact-menu {
+        width: 228px;
       }
 
       .consultation-card {
@@ -2161,7 +2245,7 @@
       .loc-nav-btn,
       .faq-answer,
       .faq-icon,
-      .direct-icon-btn,
+      .quick-contact-btn,
       .submit-btn,
       .footer-social-link,
       .footer-links a,
@@ -2621,7 +2705,7 @@
     <p class="faq-disclaimer" data-i18n="faqDisclaimer">General information only; does not constitute legal advice or establish an attorney-client relationship.</p>
   </section>
 
-  <!-- قسم التواصل وحجز الاستشارة (محدث) -->
+  <!-- قسم التواصل وحجز الاستشارة (زجاج داكن هادئ + قائمة اتصال بيضاء برموز سوداء) -->
   <section class="consultation-section" id="contact-consultation" aria-labelledby="consultation-heading">
     <div class="consultation-header">
       <div class="consultation-header-left">
@@ -2633,25 +2717,92 @@
         <p class="consultation-sub" data-i18n="contactSub">Confidential, no obligation.<br />We typically respond within one business day.</p>
       </div>
 
-      <div class="direct-icons-bar" aria-label="Direct contact channels">
-        <a href="tel:+14695550142" class="direct-icon-btn" aria-label="Call us" title="Call">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
-          </svg>
-        </a>
+      <div class="quick-contact-wrap" id="quick-contact-wrap">
+        <button class="quick-contact-btn" id="quick-contact-btn" type="button" aria-expanded="false" aria-controls="quick-contact-menu" aria-label="Quick contact channels">
+          <span class="qc-icons-inline" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </span>
+          <span class="qc-caret" aria-hidden="true">▼</span>
+        </button>
 
-        <a href="https://wa.me/14695550142" target="_blank" rel="noopener" class="direct-icon-btn" aria-label="WhatsApp" title="WhatsApp">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
-        </a>
+        <div class="quick-contact-menu" id="quick-contact-menu" role="menu">
+          <a href="tel:+14695550142" class="qc-item" role="menuitem">
+            <span class="qc-svg-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            <span><span data-i18n="qcCall">Call Us</span><small>(469) 555-0142</small></span>
+          </a>
 
-        <a href="mailto:info@example.com" class="direct-icon-btn" aria-label="Email" title="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-          </svg>
-        </a>
+          <a href="https://wa.me/14695550142" target="_blank" rel="noopener" class="qc-item" role="menuitem">
+            <span class="qc-svg-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </span>
+            <span><span data-i18n="qcWhatsApp">WhatsApp</span><small data-i18n="qcWhatsAppSub">Instant messaging</small></span>
+          </a>
+
+          <a href="sms:+14695550142" class="qc-item" role="menuitem">
+            <span class="qc-svg-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </span>
+            <span><span data-i18n="qcSms">Text / SMS</span><small data-i18n="qcSmsSub">Send a quick message</small></span>
+          </a>
+
+          <a href="mailto:info@example.com" class="qc-item" role="menuitem">
+            <span class="qc-svg-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </span>
+            <span><span data-i18n="qcEmail">Email</span><small>info@example.com</small></span>
+          </a>
+
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="qc-item" role="menuitem">
+            <span class="qc-svg-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </span>
+            <span><span data-i18n="qcLinkedIn">LinkedIn</span><small data-i18n="qcLinkedInSub">Firm profile</small></span>
+          </a>
+
+          <a href="https://maps.google.com/?q=Dallas,TX" target="_blank" rel="noopener" class="qc-item" role="menuitem">
+            <span class="qc-svg-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </span>
+            <span><span data-i18n="qcDir">Directions</span><small data-i18n="qcDirSub">Open in Maps</small></span>
+          </a>
+
+          <a href="javascript:void(0)" class="qc-item" role="menuitem">
+            <span class="qc-svg-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+              </svg>
+            </span>
+            <span><span data-i18n="qcZoom">Video Call (Zoom)</span><small data-i18n="qcZoomSub">Schedule online meeting</small></span>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -2709,6 +2860,32 @@
               <div class="form-group">
                 <label for="incident-date" data-i18n="lblDate">Date of Incident</label>
                 <input class="form-control" type="date" id="incident-date" name="incidentDate" />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-method" data-i18n="lblContactMethod">Preferred Contact Method</label>
+                <select class="form-control" id="contact-method" name="contactMethod">
+                  <option value="" selected data-i18n="optAny">Any method</option>
+                  <option value="Phone" data-i18n="optPhone">Phone Call</option>
+                  <option value="WhatsApp" data-i18n="qcWhatsApp">WhatsApp</option>
+                  <option value="SMS" data-i18n="qcSms">Text / SMS</option>
+                  <option value="Email" data-i18n="qcEmail">Email</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="best-time" data-i18n="lblBestTime">Best Time to Reach You</label>
+                <select class="form-control" id="best-time" name="bestTime">
+                  <option value="" selected data-i18n="optAnyTime">Anytime</option>
+                  <option value="Morning" data-i18n="optMorning">Morning (8 AM – 12 PM)</option>
+                  <option value="Afternoon" data-i18n="optAfternoon">Afternoon (12 PM – 5 PM)</option>
+                  <option value="Evening" data-i18n="optEvening">Evening (After 5 PM)</option>
+                </select>
+              </div>
+
+              <div class="form-group form-group--full">
+                <label for="case-ref" data-i18n="lblCaseRef">Existing Case / Reference Number</label>
+                <input class="form-control" type="text" id="case-ref" name="caseRef" placeholder="Optional" />
               </div>
 
               <div class="form-group form-group--full">
@@ -2922,7 +3099,18 @@
         contactHeadingBefore: "لنتحدث",
         contactHeadingAccent: "الآن",
         contactSub: "سرية تامة وبدون التزام.<br />نرد عادةً خلال يوم عمل واحد.",
+        qcCall: "اتصل بنا",
+        qcWhatsApp: "واتساب",
+        qcWhatsAppSub: "مراسلة فورية",
+        qcSms: "رسالة نصية",
+        qcSmsSub: "أرسل رسالة سريعة",
         qcEmail: "البريد الإلكتروني",
+        qcLinkedIn: "لينكدإن",
+        qcLinkedInSub: "صفحة المكتب",
+        qcDir: "الاتجاهات",
+        qcDirSub: "فتح في الخرائط",
+        qcZoom: "مكالمة فيديو (Zoom)",
+        qcZoomSub: "جدولة اجتماع أونلاين",
         lblFullName: "الاسم الكامل *",
         lblEmail: "البريد الإلكتروني *",
         lblPhoneForm: "رقم الهاتف *",
@@ -2932,6 +3120,15 @@
         addCaseDetails: "إضافة تفاصيل القضية (اختياري)",
         lblCityState: "المدينة والولاية",
         lblDate: "تاريخ الحادث",
+        lblContactMethod: "طريقة التواصل المفضلة",
+        optAny: "أي وسيلة",
+        optPhone: "اتصال هاتفي",
+        lblBestTime: "أفضل وقت للتواصل",
+        optAnyTime: "أي وقت",
+        optMorning: "صباحًا (8 ص – 12 م)",
+        optAfternoon: "ظهرًا (12 م – 5 م)",
+        optEvening: "مساءً (بعد 5 م)",
+        lblCaseRef: "رقم ملف أو مرجع سابق",
         lblDesc: "وصف مختصر",
         consentTerms: "أفهم أن هذا لا يُنشئ علاقة محامٍ وموكل وأوافق على شروط الخصوصية. *",
         submitBtn: "طلب استشارة ←",
@@ -2975,7 +3172,9 @@
 
       const fullName = document.getElementById("full-name");
       const desc = document.getElementById("case-description");
+      const caseRef = document.getElementById("case-ref");
       if (fullName) fullName.placeholder = isAr ? "أحمد المنصور" : "John Miller";
+      if (caseRef) caseRef.placeholder = isAr ? "اختياري" : "Optional";
       if (desc) {
         desc.placeholder = isAr
           ? "صف قضيتك باختصار..."
@@ -3518,6 +3717,24 @@
             answer.style.maxHeight = answer.scrollHeight + "px";
           }
         });
+      });
+    }
+
+    const qcWrap = document.getElementById("quick-contact-wrap");
+    const qcBtn = document.getElementById("quick-contact-btn");
+
+    if (qcWrap && qcBtn) {
+      qcBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = qcWrap.classList.toggle("open");
+        qcBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!qcWrap.contains(e.target)) {
+          qcWrap.classList.remove("open");
+          qcBtn.setAttribute("aria-expanded", "false");
+        }
       });
     }
 
