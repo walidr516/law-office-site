@@ -36,7 +36,6 @@
       line-height: 1.6;
     }
 
-    /* دعم الاتجاه العربي RTL */
     html[dir="rtl"] body {
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
     }
@@ -659,7 +658,7 @@
       }
     }
 
-    /* قسم فريق العمل - Meet the team */
+    /* قسم فريق العمل */
     .team-section {
       max-width: 1120px;
       margin: var(--space-lg) auto var(--space-md);
@@ -818,7 +817,7 @@
       }
     }
 
-    /* قسم المكاتب / الفروع - Locations */
+    /* قسم المكاتب / الفروع */
     .locations-section {
       max-width: 1120px;
       margin: var(--space-lg) auto var(--space-md);
@@ -1117,7 +1116,7 @@
       }
     }
 
-    /* قسم الأسئلة الشائعة - FAQ */
+    /* قسم الأسئلة الشائعة */
     .faq-section {
       max-width: 1120px;
       margin: var(--space-lg) auto var(--space-md);
@@ -1239,7 +1238,7 @@
       }
     }
 
-    /* قسم التواصل وحجز الاستشارة - زجاج ذهبي مائل للأصفر مع ومضة حافة أنيقة */
+    /* قسم التواصل وحجز الاستشارة - أصفر زجاجي مشرق بدون ومضة */
     .consultation-section {
       max-width: 1120px;
       margin: var(--space-lg) auto var(--space-lg);
@@ -1334,8 +1333,8 @@
       top: calc(100% + 10px);
       right: 0;
       width: 268px;
-      background-color: #16140c;
-      border: 1px solid rgba(247, 212, 74, 0.5);
+      background-color: #19170e;
+      border: 1px solid rgba(255, 224, 85, 0.55);
       border-radius: var(--radius);
       padding: 8px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
@@ -1362,7 +1361,7 @@
     }
 
     .qc-item:hover {
-      background-color: rgba(247, 212, 74, 0.16);
+      background-color: rgba(255, 224, 85, 0.16);
       color: #ffe680;
     }
 
@@ -1390,48 +1389,19 @@
       display: block;
     }
 
-    /* إطار مضيء متحرك حول بطاقة الزجاج الذهبي (بدون شريط مزعج فوق الحقول) */
-    .consultation-card-frame {
-      position: relative;
-      border-radius: calc(var(--radius) + 1.5px);
-      padding: 1.5px;
-      overflow: hidden;
-      background: rgba(250, 214, 70, 0.28);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
-    }
-
-    .consultation-card-frame::before {
-      content: "";
-      position: absolute;
-      inset: -60%;
-      background: conic-gradient(
-        from 0deg,
-        transparent 0deg,
-        transparent 290deg,
-        rgba(255, 232, 130, 0.5) 325deg,
-        rgba(255, 255, 255, 0.95) 348deg,
-        transparent 360deg
-      );
-      animation: borderGlowSpin 6.5s linear infinite;
-      pointer-events: none;
-    }
-
-    @keyframes borderGlowSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
+    /* بطاقة أصفر زجاجي مشرق بدون ومضة */
     .consultation-card {
       position: relative;
-      z-index: 1;
       border-radius: var(--radius);
       padding: 32px;
       background:
-        radial-gradient(circle at 18% 12%, rgba(255, 226, 89, 0.24), transparent 52%),
-        radial-gradient(circle at 85% 88%, rgba(204, 158, 22, 0.2), transparent 55%),
-        linear-gradient(155deg, rgba(43, 36, 14, 0.94) 0%, rgba(24, 20, 8, 0.96) 58%, rgba(36, 30, 11, 0.94) 100%);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+        radial-gradient(circle at 18% 12%, rgba(255, 238, 118, 0.34), transparent 55%),
+        radial-gradient(circle at 86% 88%, rgba(255, 212, 56, 0.28), transparent 58%),
+        linear-gradient(155deg, rgba(96, 81, 22, 0.78) 0%, rgba(62, 52, 14, 0.86) 58%, rgba(84, 71, 19, 0.8) 100%);
+      border: 1.5px solid rgba(255, 232, 115, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .form-grid {
@@ -1452,32 +1422,34 @@
 
     .form-group label {
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #f6e39a;
+      color: #fff3b5;
     }
 
+    /* لون خانات زجاجي داكن نظيف ومتباين */
     .form-control {
       width: 100%;
-      background-color: rgba(16, 13, 4, 0.65);
+      background-color: rgba(20, 18, 13, 0.78);
       color: #ffffff;
-      border: 1px solid rgba(250, 214, 70, 0.3);
-      border-radius: 8px;
+      border: 1px solid rgba(255, 232, 115, 0.42);
+      border-radius: 9px;
       padding: 13px 14px;
       font-family: inherit;
       font-size: 0.96rem;
       outline: none;
-      transition: border-color 200ms ease, box-shadow 200ms ease;
+      transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
     }
 
     .form-control::placeholder {
-      color: rgba(246, 227, 154, 0.45);
+      color: rgba(255, 246, 204, 0.58);
     }
 
     .form-control:focus {
-      border-color: #ffe055;
-      box-shadow: 0 0 0 2px rgba(255, 224, 85, 0.22);
+      background-color: rgba(16, 14, 10, 0.9);
+      border-color: #ffe86b;
+      box-shadow: 0 0 0 2px rgba(255, 232, 107, 0.28);
     }
 
     textarea.form-control {
@@ -1494,20 +1466,20 @@
       display: flex;
       align-items: center;
       flex: 0 0 84px;
-      background-color: rgba(16, 13, 4, 0.65);
-      border: 1px solid rgba(250, 214, 70, 0.3);
-      border-radius: 8px;
+      background-color: rgba(20, 18, 13, 0.78);
+      border: 1px solid rgba(255, 232, 115, 0.42);
+      border-radius: 9px;
       padding: 0 10px;
       transition: border-color 200ms ease, box-shadow 200ms ease;
     }
 
     .country-code-wrap:focus-within {
-      border-color: #ffe055;
-      box-shadow: 0 0 0 2px rgba(255, 224, 85, 0.22);
+      border-color: #ffe86b;
+      box-shadow: 0 0 0 2px rgba(255, 232, 107, 0.28);
     }
 
     .country-plus {
-      color: #ffe055;
+      color: #ffe86b;
       font-weight: 700;
       font-size: 0.98rem;
       user-select: none;
@@ -1525,7 +1497,7 @@
       padding: 13px 0;
     }
 
-    /* زر واضح ومميز لفتح القائمة المنسدلة للتفاصيل الإضافية */
+    /* زر الإضافات الاختيارية بنفس اللون الأصفر الجذاب كخلفية */
     .extra-details-wrap {
       margin-top: 20px;
     }
@@ -1536,21 +1508,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background-color: rgba(255, 224, 85, 0.08);
-      border: 1.5px solid rgba(255, 224, 85, 0.55);
+      background: linear-gradient(135deg, #ffe259 0%, #e5b822 100%);
+      border: 1.5px solid #fff099;
       border-radius: 10px;
-      color: #ffe26a;
+      color: #161306;
       font-family: inherit;
       font-size: 0.95rem;
       font-weight: 700;
       padding: 13px 16px;
       cursor: pointer;
-      transition: background-color 200ms ease, border-color 200ms ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: opacity 200ms ease, transform 180ms ease;
     }
 
     .extra-details-btn:hover {
-      background-color: rgba(255, 224, 85, 0.16);
-      border-color: #ffe26a;
+      opacity: 0.95;
+      transform: translateY(-1px);
     }
 
     .extra-details-btn-arrow {
@@ -1567,8 +1540,8 @@
       margin-top: 14px;
       padding: 16px;
       border-radius: 10px;
-      background-color: rgba(12, 10, 3, 0.45);
-      border: 1px solid rgba(250, 214, 70, 0.22);
+      background-color: rgba(20, 18, 13, 0.56);
+      border: 1px solid rgba(255, 232, 115, 0.35);
     }
 
     .extra-details-panel.open {
@@ -1590,7 +1563,7 @@
 
     .consent-item input[type="checkbox"] {
       margin-top: 3px;
-      accent-color: #ffe055;
+      accent-color: #ffe259;
       width: 16px;
       height: 16px;
       flex-shrink: 0;
@@ -1613,7 +1586,7 @@
       gap: 8px;
       background: linear-gradient(135deg, #ffe259 0%, #e5b822 100%);
       color: #161306;
-      border: none;
+      border: 1.5px solid #fff099;
       border-radius: 8px;
       padding: 15px 32px;
       font-size: 0.96rem;
@@ -1629,8 +1602,9 @@
     }
 
     .submit-note {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #ffffff;
     }
 
     .form-success {
@@ -1638,8 +1612,8 @@
       margin-top: 16px;
       padding: 14px 16px;
       border-radius: 8px;
-      background-color: rgba(255, 224, 85, 0.14);
-      border: 1px solid rgba(255, 224, 85, 0.6);
+      background-color: rgba(20, 18, 13, 0.78);
+      border: 1px solid #ffe259;
       color: #ffffff;
       font-size: 0.92rem;
     }
@@ -1713,7 +1687,7 @@
       }
     }
 
-    /* الفوتر الاحترافي المميز */
+    /* الفوتر الاحترافي */
     .site-footer {
       position: relative;
       background:
@@ -1979,32 +1953,6 @@
 
       .footer-brand-col {
         grid-column: 1 / -1;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .consultation-card-frame::before {
-        animation: none;
-      }
-
-      .accordion-item,
-      .card-num,
-      .card-meta,
-      .team-card,
-      .team-media img,
-      .team-arrow,
-      .loc-card-inner,
-      .loc-nav-btn,
-      .faq-answer,
-      .faq-icon,
-      .quick-contact-btn,
-      .extra-details-btn,
-      .extra-details-btn-arrow,
-      .submit-btn,
-      .footer-social-link,
-      .footer-links a,
-      .footer-top-btn {
-        transition: none;
       }
     }
   </style>
@@ -2527,115 +2475,112 @@
       </div>
     </div>
 
-    <div class="consultation-card-frame">
-      <div class="consultation-card">
-        <form id="consultation-form">
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="full-name" data-i18n="lblFullName">Full Name *</label>
-              <input class="form-control" type="text" id="full-name" name="fullName" placeholder="John Miller" required />
-            </div>
+    <div class="consultation-card">
+      <form id="consultation-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="full-name" data-i18n="lblFullName">Full Name *</label>
+            <input class="form-control" type="text" id="full-name" name="fullName" placeholder="John Miller" required />
+          </div>
 
-            <div class="form-group">
-              <label for="phone" data-i18n="lblPhoneForm">Phone Number *</label>
-              <div class="phone-row">
-                <div class="country-code-wrap">
-                  <span class="country-plus" aria-hidden="true">+</span>
-                  <input class="country-digits" type="text" id="country-code" name="countryCode" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" value="1" aria-label="Country code digits" required />
-                </div>
-                <input class="form-control" type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required />
+          <div class="form-group">
+            <label for="practice-area" data-i18n="lblPracticeArea">Practice Area *</label>
+            <select class="form-control" id="practice-area" name="practiceArea" required>
+              <option value="" disabled selected data-i18n="optSelectArea">Select a practice area...</option>
+              <option value="Immigration" data-i18n="pa1Title">Immigration</option>
+              <option value="Estate & Probate" data-i18n="pa2Title">Estate &amp; Probate</option>
+              <option value="Real Estate" data-i18n="pa3Title">Real Estate</option>
+              <option value="Business Law" data-i18n="pa4Title">Business Law</option>
+              <option value="Personal Injury" data-i18n="pa5Title">Personal Injury</option>
+              <option value="Other" data-i18n="optOther">Other Legal Matter</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="email" data-i18n="lblEmail">Email Address *</label>
+            <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone" data-i18n="lblPhoneForm">Phone Number *</label>
+            <div class="phone-row">
+              <div class="country-code-wrap">
+                <span class="country-plus" aria-hidden="true">+</span>
+                <input class="country-digits" type="text" id="country-code" name="countryCode" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" value="1" aria-label="Country code digits" required />
               </div>
-            </div>
-
-            <div class="form-group">
-              <label for="email" data-i18n="lblEmail">Email Address *</label>
-              <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" required />
-            </div>
-
-            <div class="form-group">
-              <label for="practice-area" data-i18n="lblPracticeArea">Practice Area *</label>
-              <select class="form-control" id="practice-area" name="practiceArea" required>
-                <option value="" disabled selected data-i18n="optSelectArea">Select a practice area...</option>
-                <option value="Immigration" data-i18n="pa1Title">Immigration</option>
-                <option value="Estate & Probate" data-i18n="pa2Title">Estate &amp; Probate</option>
-                <option value="Real Estate" data-i18n="pa3Title">Real Estate</option>
-                <option value="Business Law" data-i18n="pa4Title">Business Law</option>
-                <option value="Personal Injury" data-i18n="pa5Title">Personal Injury</option>
-                <option value="Other" data-i18n="optOther">Other Legal Matter</option>
-              </select>
+              <input class="form-control" type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required />
             </div>
           </div>
 
-          <!-- زر واضح يفتح القائمة المنسدلة عند الضغط عليه -->
-          <div class="extra-details-wrap">
-            <button type="button" class="extra-details-btn" id="extra-details-toggle" aria-expanded="false" aria-controls="extra-details-panel">
-              <span data-i18n="addCaseDetails">Add case details (optional)</span>
-              <span class="extra-details-btn-arrow" aria-hidden="true">▼</span>
-            </button>
+          <div class="form-group form-group--full">
+            <label for="case-description" data-i18n="lblDesc">Brief Description</label>
+            <textarea class="form-control" id="case-description" name="caseDescription" placeholder="Briefly describe your legal matter..."></textarea>
+          </div>
+        </div>
 
-            <div class="extra-details-panel" id="extra-details-panel">
-              <div class="form-grid">
-                <div class="form-group">
-                  <label for="city-state" data-i18n="lblCityState">City &amp; State</label>
-                  <input class="form-control" type="text" id="city-state" name="cityState" placeholder="Dallas, TX" />
-                </div>
+        <div class="extra-details-wrap">
+          <button type="button" class="extra-details-btn" id="extra-details-toggle" aria-expanded="false" aria-controls="extra-details-panel">
+            <span data-i18n="addCaseDetails">Add case details (optional)</span>
+            <span class="extra-details-btn-arrow" aria-hidden="true">▼</span>
+          </button>
 
-                <div class="form-group">
-                  <label for="incident-date" data-i18n="lblDate">Date of Incident</label>
-                  <input class="form-control" type="date" id="incident-date" name="incidentDate" />
-                </div>
+          <div class="extra-details-panel" id="extra-details-panel">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="city-state" data-i18n="lblCityState">City &amp; State</label>
+                <input class="form-control" type="text" id="city-state" name="cityState" placeholder="Dallas, TX" />
+              </div>
 
-                <div class="form-group">
-                  <label for="contact-method" data-i18n="lblContactMethod">Preferred Contact Method</label>
-                  <select class="form-control" id="contact-method" name="contactMethod">
-                    <option value="" selected data-i18n="optAny">Any method</option>
-                    <option value="Phone" data-i18n="optPhone">Phone Call</option>
-                    <option value="WhatsApp" data-i18n="qcWhatsApp">WhatsApp</option>
-                    <option value="SMS" data-i18n="qcSms">Text / SMS</option>
-                    <option value="Email" data-i18n="qcEmail">Email</option>
-                  </select>
-                </div>
+              <div class="form-group">
+                <label for="incident-date" data-i18n="lblDate">Date of Incident</label>
+                <input class="form-control" type="date" id="incident-date" name="incidentDate" />
+              </div>
 
-                <div class="form-group">
-                  <label for="best-time" data-i18n="lblBestTime">Best Time to Reach You</label>
-                  <select class="form-control" id="best-time" name="bestTime">
-                    <option value="" selected data-i18n="optAnyTime">Anytime</option>
-                    <option value="Morning" data-i18n="optMorning">Morning (8 AM – 12 PM)</option>
-                    <option value="Afternoon" data-i18n="optAfternoon">Afternoon (12 PM – 5 PM)</option>
-                    <option value="Evening" data-i18n="optEvening">Evening (After 5 PM)</option>
-                  </select>
-                </div>
+              <div class="form-group">
+                <label for="contact-method" data-i18n="lblContactMethod">Preferred Contact Method</label>
+                <select class="form-control" id="contact-method" name="contactMethod">
+                  <option value="" selected data-i18n="optAny">Any method</option>
+                  <option value="Phone" data-i18n="optPhone">Phone Call</option>
+                  <option value="WhatsApp" data-i18n="qcWhatsApp">WhatsApp</option>
+                  <option value="SMS" data-i18n="qcSms">Text / SMS</option>
+                  <option value="Email" data-i18n="qcEmail">Email</option>
+                </select>
+              </div>
 
-                <div class="form-group form-group--full">
-                  <label for="case-ref" data-i18n="lblCaseRef">Existing Case / Reference Number</label>
-                  <input class="form-control" type="text" id="case-ref" name="caseRef" placeholder="Optional" />
-                </div>
+              <div class="form-group">
+                <label for="best-time" data-i18n="lblBestTime">Best Time to Reach You</label>
+                <select class="form-control" id="best-time" name="bestTime">
+                  <option value="" selected data-i18n="optAnyTime">Anytime</option>
+                  <option value="Morning" data-i18n="optMorning">Morning (8 AM – 12 PM)</option>
+                  <option value="Afternoon" data-i18n="optAfternoon">Afternoon (12 PM – 5 PM)</option>
+                  <option value="Evening" data-i18n="optEvening">Evening (After 5 PM)</option>
+                </select>
+              </div>
 
-                <div class="form-group form-group--full">
-                  <label for="case-description" data-i18n="lblDesc">Brief Description</label>
-                  <textarea class="form-control" id="case-description" name="caseDescription" placeholder="Briefly describe your legal matter..."></textarea>
-                </div>
+              <div class="form-group form-group--full">
+                <label for="case-ref" data-i18n="lblCaseRef">Existing Case / Reference Number</label>
+                <input class="form-control" type="text" id="case-ref" name="caseRef" placeholder="Optional" />
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="consent-list">
-            <label class="consent-item">
-              <input type="checkbox" id="consent-terms" required />
-              <span data-i18n="consentTerms">I understand this does not establish an attorney-client relationship and agree to the privacy terms. *</span>
-            </label>
-          </div>
+        <div class="consent-list">
+          <label class="consent-item">
+            <input type="checkbox" id="consent-terms" required />
+            <span data-i18n="consentTerms">I understand this does not establish an attorney-client relationship and agree to the privacy terms. *</span>
+          </label>
+        </div>
 
-          <div class="form-submit-row">
-            <button class="submit-btn" type="submit" data-i18n="submitBtn">Request Consultation →</button>
-            <span class="submit-note" data-i18n="submitNote">100% confidential — your information is never shared.</span>
-          </div>
+        <div class="form-submit-row">
+          <button class="submit-btn" type="submit" data-i18n="submitBtn">Request Consultation →</button>
+          <span class="submit-note" data-i18n="submitNote">100% confidential — your information is never shared.</span>
+        </div>
 
-          <div class="form-success" id="form-success" role="status" data-i18n="formSuccess">
-            Thank you! Your consultation request has been received. Our team will contact you within one business day.
-          </div>
-        </form>
-      </div>
+        <div class="form-success" id="form-success" role="status" data-i18n="formSuccess">
+          Thank you! Your consultation request has been received. Our team will contact you within one business day.
+        </div>
+      </form>
     </div>
   </section>
 
