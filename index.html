@@ -1238,7 +1238,7 @@
       }
     }
 
-    /* قسم التواصل وحجز الاستشارة - تحكم مباشر بالبطاقة فقط */
+    /* قسم التواصل وحجز الاستشارة - تحكم شامل بالبطاقة والعناصر الداخلية */
     .consultation-section {
       max-width: 1120px;
       margin: var(--space-lg) auto var(--space-lg);
@@ -1389,18 +1389,25 @@
       display: block;
     }
 
-    /* شريط التحكم المباشر لبطاقة الاستشارة فقط */
+    /* لوحة التحكم الشاملة داخل قسم الاستشارة فقط */
     .live-theme-bar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: column;
       gap: 12px;
-      padding: 12px 14px;
+      padding: 14px 16px;
       margin-bottom: 14px;
       border-radius: 10px;
       background: #141311;
       border: 1px dashed rgba(255, 226, 89, 0.65);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+    }
+
+    .ltb-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .ltb-title {
@@ -1408,22 +1415,65 @@
       color: #ffe259;
     }
 
-    .ltb-controls {
+    .ltb-swatches {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 6px;
+    }
+
+    .ltb-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      transition: transform 140ms ease;
+    }
+
+    .ltb-swatch:hover {
+      transform: scale(1.12);
+    }
+
+    .ltb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px 14px;
+      align-items: center;
     }
 
     .ltb-field {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
       color: #ffffff;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px 9px;
+      border-radius: 7px;
+    }
+
+    .ltb-field input[type="color"] {
+      width: 34px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .ltb-field input[type="range"] {
+      width: 90px;
+      accent-color: #ffe259;
+    }
+
+    .ltb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .ltb-btn {
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 7px;
       border: none;
       background: #ffe259;
@@ -1441,30 +1491,41 @@
     .ltb-output {
       width: 100%;
       color: #d7f7c2;
-      font-size: 0.78rem;
-      white-space: nowrap;
-      overflow-x: auto;
+      font-size: 0.76rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 8px 10px;
+      border-radius: 7px;
     }
 
-    /* بطاقة الاستشارة المرتبطة بمتغيرات التحكم */
+    /* بطاقة الاستشارة مع متغيرات لكل عنصر */
     .consultation-card {
-      --card-r: 245;
-      --card-g: 196;
-      --card-b: 0;
-      --card-alpha: 0.78;
-      --card-bright: 1.15;
+      --bg-c1: #f5c400;
+      --bg-c2: #181715;
+      --bg-angle: 155deg;
+      --bg-alpha: 0.82;
+      --bg-bright: 1;
+      --label-color: #fff3b5;
+      --input-bg: #525256;
+      --input-alpha: 0.82;
+      --input-text: #ffffff;
+      --input-border: rgba(226, 226, 232, 0.45);
+      --conf-color: #ffffff;
+      --extra-bg: #14120d;
+      --extra-text: #fff3b5;
+
       position: relative;
       border-radius: var(--radius);
       padding: 32px;
       background:
-        radial-gradient(circle at 18% 12%, rgba(var(--card-r), var(--card-g), var(--card-b), 0.36), transparent 55%),
         linear-gradient(
-          155deg,
-          rgba(var(--card-r), var(--card-g), var(--card-b), var(--card-alpha)),
-          rgba(24, 23, 21, 0.88)
+          var(--bg-angle),
+          color-mix(in srgb, var(--bg-c1) calc(var(--bg-alpha) * 100%), transparent),
+          color-mix(in srgb, var(--bg-c2) calc(var(--bg-alpha) * 100%), transparent)
         );
-      filter: brightness(var(--card-bright));
-      border: 1.5px solid rgba(var(--card-r), var(--card-g), var(--card-b), 0.75);
+      filter: brightness(var(--bg-bright));
+      border: 1.5px solid color-mix(in srgb, var(--bg-c1) 70%, #ffffff 30%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
@@ -1491,15 +1552,14 @@
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #fff3b5;
+      color: var(--label-color);
     }
 
-    /* لون خانات رمادي زجاجي واضح */
     .form-control {
       width: 100%;
-      background-color: rgba(82, 82, 86, 0.78);
-      color: #ffffff;
-      border: 1px solid rgba(226, 226, 232, 0.42);
+      background-color: color-mix(in srgb, var(--input-bg) calc(var(--input-alpha) * 100%), transparent);
+      color: var(--input-text);
+      border: 1px solid var(--input-border);
       border-radius: 9px;
       padding: 13px 14px;
       font-family: inherit;
@@ -1511,11 +1571,10 @@
     }
 
     .form-control::placeholder {
-      color: rgba(242, 242, 246, 0.68);
+      color: color-mix(in srgb, var(--input-text) 68%, transparent);
     }
 
     .form-control:focus {
-      background-color: rgba(98, 98, 104, 0.9);
       border-color: #ffe86b;
       box-shadow: 0 0 0 2px rgba(255, 232, 107, 0.28);
     }
@@ -1534,8 +1593,8 @@
       display: flex;
       align-items: center;
       flex: 0 0 84px;
-      background-color: rgba(82, 82, 86, 0.78);
-      border: 1px solid rgba(226, 226, 232, 0.42);
+      background-color: color-mix(in srgb, var(--input-bg) calc(var(--input-alpha) * 100%), transparent);
+      border: 1px solid var(--input-border);
       border-radius: 9px;
       padding: 0 10px;
       backdrop-filter: blur(8px);
@@ -1561,13 +1620,12 @@
       background: transparent;
       border: none;
       outline: none;
-      color: #ffffff;
+      color: var(--input-text);
       font-family: inherit;
       font-size: 0.96rem;
       padding: 13px 0;
     }
 
-    /* زر الإضافات الاختيارية باللون السابق للخانات */
     .extra-details-wrap {
       margin-top: 20px;
     }
@@ -1578,10 +1636,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background-color: rgba(20, 18, 13, 0.78);
+      background-color: var(--extra-bg);
       border: 1px solid rgba(255, 232, 115, 0.42);
       border-radius: 10px;
-      color: #fff3b5;
+      color: var(--extra-text);
       font-family: inherit;
       font-size: 0.95rem;
       font-weight: 700;
@@ -1591,7 +1649,6 @@
     }
 
     .extra-details-btn:hover {
-      background-color: rgba(16, 14, 10, 0.92);
       border-color: #ffe86b;
       transform: translateY(-1px);
     }
@@ -1627,7 +1684,7 @@
       align-items: flex-start;
       gap: 10px;
       font-size: 0.88rem;
-      color: #ffffff;
+      color: var(--label-color);
       cursor: pointer;
     }
 
@@ -1674,7 +1731,7 @@
     .submit-note {
       font-size: 0.86rem;
       font-weight: 500;
-      color: #ffffff;
+      color: var(--conf-color);
       text-decoration: underline;
       text-underline-offset: 4px;
     }
@@ -2547,25 +2604,41 @@
       </div>
     </div>
 
-    <div class="live-theme-bar" id="live-theme-bar" aria-label="Live background tuner">
-      <div class="ltb-title">Live Card Tuner (Consultation Only)</div>
-      <div class="ltb-controls">
-        <label class="ltb-field">
-          <span>Base Color</span>
-          <input type="color" id="ltb-color" value="#f5c400" />
-        </label>
-        <label class="ltb-field">
-          <span>Brightness</span>
-          <input type="range" id="ltb-bright" min="60" max="150" value="115" />
-        </label>
-        <label class="ltb-field">
-          <span>Opacity %</span>
-          <input type="range" id="ltb-alpha" min="25" max="95" value="78" />
-        </label>
-        <button type="button" class="ltb-btn" id="ltb-copy">Copy CSS</button>
-        <button type="button" class="ltb-btn ltb-btn--ghost" id="ltb-reset">Reset</button>
+    <div class="live-theme-bar" id="live-theme-bar" aria-label="Full consultation tuner">
+      <div class="ltb-top">
+        <div class="ltb-title">Full Card Tuner (Consultation Only)</div>
+        <div class="ltb-swatches" aria-label="Color presets">
+          <button type="button" class="ltb-swatch" style="background:#ffe259" data-pair="#ffe259,#2b2512" title="Bright Gold"></button>
+          <button type="button" class="ltb-swatch" style="background:#ff3b30" data-pair="#ff3b30,#1e1414" title="Crimson"></button>
+          <button type="button" class="ltb-swatch" style="background:#0a84ff" data-pair="#0a84ff,#101c2b" title="Royal Blue"></button>
+          <button type="button" class="ltb-swatch" style="background:#30d158" data-pair="#30d158,#122419" title="Emerald"></button>
+          <button type="button" class="ltb-swatch" style="background:#bf5af2" data-pair="#bf5af2,#1d1426" title="Amethyst"></button>
+          <button type="button" class="ltb-swatch" style="background:#ff9f0a" data-pair="#ff9f0a,#261c10" title="Amber"></button>
+          <button type="button" class="ltb-swatch" style="background:#8e8e93" data-pair="#8e8e93,#1e1e22" title="Slate"></button>
+          <button type="button" class="ltb-swatch" style="background:#f5f5f7" data-pair="#f5f5f7,#2b2b30" title="Silver"></button>
+        </div>
       </div>
-      <code class="ltb-output" id="ltb-output"></code>
+
+      <div class="ltb-grid">
+        <label class="ltb-field"><span>BG Color 1</span><input type="color" id="t-bg-c1" value="#f5c400" /></label>
+        <label class="ltb-field"><span>BG Color 2</span><input type="color" id="t-bg-c2" value="#181715" /></label>
+        <label class="ltb-field"><span>Angle</span><input type="range" id="t-bg-angle" min="0" max="360" value="155" /></label>
+        <label class="ltb-field"><span>BG Alpha %</span><input type="range" id="t-bg-alpha" min="20" max="100" value="82" /></label>
+        <label class="ltb-field"><span>Brightness</span><input type="range" id="t-bg-bright" min="65" max="140" value="100" /></label>
+        <label class="ltb-field"><span>Outside Text</span><input type="color" id="t-label" value="#fff3b5" /></label>
+        <label class="ltb-field"><span>Input BG</span><input type="color" id="t-input-bg" value="#525256" /></label>
+        <label class="ltb-field"><span>Input Alpha %</span><input type="range" id="t-input-alpha" min="20" max="100" value="82" /></label>
+        <label class="ltb-field"><span>Input Text</span><input type="color" id="t-input-text" value="#ffffff" /></label>
+        <label class="ltb-field"><span>Confidential</span><input type="color" id="t-conf" value="#ffffff" /></label>
+        <label class="ltb-field"><span>Extra BG</span><input type="color" id="t-extra-bg" value="#14120d" /></label>
+        <label class="ltb-field"><span>Extra Text</span><input type="color" id="t-extra-text" value="#fff3b5" /></label>
+      </div>
+
+      <div class="ltb-actions">
+        <button type="button" class="ltb-btn" id="t-copy">Copy CSS</button>
+        <button type="button" class="ltb-btn ltb-btn--ghost" id="t-reset">Reset</button>
+      </div>
+      <code class="ltb-output" id="t-output"></code>
     </div>
 
     <div class="consultation-card">
@@ -3115,67 +3188,86 @@
 
     (function () {
       const card = document.querySelector(".consultation-card");
-      const colorInput = document.getElementById("ltb-color");
-      const brightInput = document.getElementById("ltb-bright");
-      const alphaInput = document.getElementById("ltb-alpha");
-      const output = document.getElementById("ltb-output");
-      const copyBtn = document.getElementById("ltb-copy");
-      const resetBtn = document.getElementById("ltb-reset");
-      if (!card || !colorInput || !brightInput || !alphaInput) return;
+      const bar = document.getElementById("live-theme-bar");
+      const output = document.getElementById("t-output");
+      const copyBtn = document.getElementById("t-copy");
+      const resetBtn = document.getElementById("t-reset");
+      if (!card || !bar) return;
 
-      function hexToRgb(hex) {
-        const clean = hex.replace("#", "");
-        const num = parseInt(clean, 16);
-        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
-      }
+      const fields = {
+        bgC1: { el: document.getElementById("t-bg-c1"), prop: "--bg-c1", def: "#f5c400" },
+        bgC2: { el: document.getElementById("t-bg-c2"), prop: "--bg-c2", def: "#181715" },
+        bgAngle: { el: document.getElementById("t-bg-angle"), prop: "--bg-angle", def: "155", unit: "deg" },
+        bgAlpha: { el: document.getElementById("t-bg-alpha"), prop: "--bg-alpha", def: "82", scale: 0.01 },
+        bgBright: { el: document.getElementById("t-bg-bright"), prop: "--bg-bright", def: "100", scale: 0.01 },
+        label: { el: document.getElementById("t-label"), prop: "--label-color", def: "#fff3b5" },
+        inputBg: { el: document.getElementById("t-input-bg"), prop: "--input-bg", def: "#525256" },
+        inputAlpha: { el: document.getElementById("t-input-alpha"), prop: "--input-alpha", def: "82", scale: 0.01 },
+        inputText: { el: document.getElementById("t-input-text"), prop: "--input-text", def: "#ffffff" },
+        conf: { el: document.getElementById("t-conf"), prop: "--conf-color", def: "#ffffff" },
+        extraBg: { el: document.getElementById("t-extra-bg"), prop: "--extra-bg", def: "#14120d" },
+        extraText: { el: document.getElementById("t-extra-text"), prop: "--extra-text", def: "#fff3b5" }
+      };
 
-      function applyTuner() {
-        const { r, g, b } = hexToRgb(colorInput.value);
-        const alpha = (Number(alphaInput.value) / 100).toFixed(2);
-        const bright = (Number(brightInput.value) / 100).toFixed(2);
+      function applyAll() {
+        const snapshot = {};
+        Object.entries(fields).forEach(([key, cfg]) => {
+          if (!cfg.el) return;
+          const raw = cfg.el.value;
+          snapshot[key] = raw;
+          let val = raw;
+          if (cfg.scale) val = (Number(raw) * cfg.scale).toFixed(2);
+          if (cfg.unit) val = `${raw}${cfg.unit}`;
+          card.style.setProperty(cfg.prop, val);
+        });
 
-        card.style.setProperty("--card-r", r);
-        card.style.setProperty("--card-g", g);
-        card.style.setProperty("--card-b", b);
-        card.style.setProperty("--card-alpha", alpha);
-        card.style.setProperty("--card-bright", bright);
-
-        const cssSnippet = `.consultation-card { background: linear-gradient(155deg, rgba(${r}, ${g}, ${b}, ${alpha}), rgba(24, 23, 21, 0.88)); filter: brightness(${bright}); }`;
-        if (output) output.textContent = cssSnippet;
-        try {
-          localStorage.setItem("consult_tuner", JSON.stringify({ c: colorInput.value, a: alphaInput.value, br: brightInput.value }));
-        } catch (_e) {}
+        if (output) {
+          output.textContent =
+            `.consultation-card { --bg-c1: ${snapshot.bgC1}; --bg-c2: ${snapshot.bgC2}; ` +
+            `--bg-angle: ${snapshot.bgAngle}deg; --bg-alpha: ${(snapshot.bgAlpha / 100).toFixed(2)}; ` +
+            `--bg-bright: ${(snapshot.bgBright / 100).toFixed(2)}; --label-color: ${snapshot.label}; ` +
+            `--input-bg: ${snapshot.inputBg}; --input-alpha: ${(snapshot.inputAlpha / 100).toFixed(2)}; ` +
+            `--input-text: ${snapshot.inputText}; --conf-color: ${snapshot.conf}; ` +
+            `--extra-bg: ${snapshot.extraBg}; --extra-text: ${snapshot.extraText}; }`;
+        }
+        try { localStorage.setItem("consult_full_tuner", JSON.stringify(snapshot)); } catch (_e) {}
       }
 
       try {
-        const saved = JSON.parse(localStorage.getItem("consult_tuner") || "null");
+        const saved = JSON.parse(localStorage.getItem("consult_full_tuner") || "null");
         if (saved) {
-          if (saved.c) colorInput.value = saved.c;
-          if (saved.a) alphaInput.value = saved.a;
-          if (saved.br) brightInput.value = saved.br;
+          Object.entries(fields).forEach(([key, cfg]) => {
+            if (cfg.el && saved[key] !== undefined) cfg.el.value = saved[key];
+          });
         }
       } catch (_e) {}
 
-      [colorInput, brightInput, alphaInput].forEach((el) => el.addEventListener("input", applyTuner));
+      Object.values(fields).forEach((cfg) => cfg.el?.addEventListener("input", applyAll));
 
-      if (copyBtn && output) {
-        copyBtn.addEventListener("click", () => {
-          navigator.clipboard?.writeText(output.textContent || "");
-          copyBtn.textContent = "Copied";
-          setTimeout(() => (copyBtn.textContent = "Copy CSS"), 1200);
+      bar.querySelectorAll(".ltb-swatch").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [c1, c2] = (btn.getAttribute("data-pair") || "").split(",");
+          if (fields.bgC1.el && c1) fields.bgC1.el.value = c1;
+          if (fields.bgC2.el && c2) fields.bgC2.el.value = c2;
+          applyAll();
         });
-      }
+      });
 
-      if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
-          colorInput.value = "#f5c400";
-          brightInput.value = "115";
-          alphaInput.value = "78";
-          applyTuner();
+      copyBtn?.addEventListener("click", () => {
+        if (!output) return;
+        navigator.clipboard?.writeText(output.textContent || "");
+        copyBtn.textContent = "Copied";
+        setTimeout(() => (copyBtn.textContent = "Copy CSS"), 1200);
+      });
+
+      resetBtn?.addEventListener("click", () => {
+        Object.values(fields).forEach((cfg) => {
+          if (cfg.el) cfg.el.value = cfg.def;
         });
-      }
+        applyAll();
+      });
 
-      applyTuner();
+      applyAll();
     })();
 
     const extraToggle = document.getElementById("extra-details-toggle");
