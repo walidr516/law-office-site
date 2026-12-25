@@ -58,6 +58,10 @@
       right: 18px;
     }
 
+    html[dir="rtl"] .legal-modal-body {
+      text-align: right;
+    }
+
     @media (max-width: 768px) {
       html[dir="rtl"] .card-num {
         left: auto;
@@ -1971,14 +1975,23 @@
       flex-wrap: wrap;
     }
 
-    .footer-legal-links a {
+    .footer-legal-links a,
+    .footer-legal-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      cursor: pointer;
       color: var(--text-muted);
       text-decoration: none;
       font-size: 0.84rem;
     }
 
-    .footer-legal-links a:hover {
+    .footer-legal-links a:hover,
+    .footer-legal-btn:hover {
       color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .footer-top-btn {
@@ -2006,6 +2019,101 @@
       font-size: 0.78rem;
       color: rgba(201, 194, 178, 0.72);
       line-height: 1.55;
+    }
+
+    /* نافذة منبثقة (Modal) لسياسة الخصوصية وشروط الاستخدام */
+    .legal-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 6, 5, 0.78);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .legal-modal-backdrop.open {
+      display: flex;
+    }
+
+    .legal-modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      background: linear-gradient(165deg, #23201a 0%, #161411 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
+      border-radius: 14px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .legal-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      background-color: #1c1914;
+    }
+
+    .legal-modal-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--gold);
+    }
+
+    .legal-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: transparent;
+      color: #ffffff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .legal-modal-close:hover {
+      background-color: var(--gold);
+      color: #181715;
+    }
+
+    .legal-modal-body {
+      padding: 20px 22px 24px;
+      overflow-y: auto;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .legal-modal-body h4 {
+      color: #ffffff;
+      font-size: 1.02rem;
+      margin-top: 4px;
+    }
+
+    .legal-modal-note {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #ffe885;
+      font-size: 0.86rem;
     }
 
     @media (max-width: 900px) {
@@ -2550,23 +2658,13 @@
             </span>
             <span><span data-i18n="qcDir">Directions</span><small data-i18n="qcDirSub">Open in Maps</small></span>
           </a>
-
-          <a href="javascript:void(0)" class="qc-item" role="menuitem">
-            <span class="qc-svg-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="23 7 16 12 23 17 23 7"></polygon>
-                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-              </svg>
-            </span>
-            <span><span data-i18n="qcZoom">Video Call (Zoom)</span><small data-i18n="qcZoomSub">Schedule online meeting</small></span>
-          </a>
         </div>
       </div>
     </div>
 
     <div class="consultation-card">
       <form id="consultation-form" action="https://formspree.io/f/xaejaezy" method="POST">
-        <!-- Honeypot مخفي ضد السبام -->
+        <!-- Honeypot مخفي بالكامل ضد السبام -->
         <div class="hp-field" aria-hidden="true">
           <label for="gotcha-field">Leave empty</label>
           <input type="text" id="gotcha-field" name="_gotcha" tabindex="-1" autocomplete="off" />
@@ -2704,9 +2802,9 @@
             Decisive, confidential representation for individuals, families, and businesses across our regional offices.
           </p>
           <div class="footer-socials" aria-label="Social links">
-            <a href="javascript:void(0)" class="footer-social-link" aria-label="LinkedIn">in</a>
-            <a href="javascript:void(0)" class="footer-social-link" aria-label="X">X</a>
-            <a href="javascript:void(0)" class="footer-social-link" aria-label="Facebook">f</a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="footer-social-link" aria-label="LinkedIn">in</a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="footer-social-link" aria-label="X">X</a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook">f</a>
           </div>
         </div>
 
@@ -2756,8 +2854,8 @@
         <div class="footer-bottom-row">
           <span data-i18n="copyright">© 2026 Law Office. All Rights Reserved.</span>
           <div class="footer-legal-links">
-            <a href="javascript:void(0)" data-i18n="privacy">Privacy Policy</a>
-            <a href="javascript:void(0)" data-i18n="terms">Terms of Use</a>
+            <button type="button" class="footer-legal-btn" data-open-legal="privacy" data-i18n="privacy">Privacy Policy</button>
+            <button type="button" class="footer-legal-btn" data-open-legal="terms" data-i18n="terms">Terms of Use</button>
             <a href="#faq" data-i18n="disclaimer">Disclaimer</a>
             <a href="#home" class="footer-top-btn" aria-label="Back to top">↑</a>
           </div>
@@ -2768,6 +2866,17 @@
       </div>
     </div>
   </footer>
+
+  <!-- نافذة منبثقة (Modal) للخصوصية وشروط الاستخدام -->
+  <div class="legal-modal-backdrop" id="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
+    <div class="legal-modal">
+      <div class="legal-modal-header">
+        <h3 class="legal-modal-title" id="legal-modal-title">Privacy Policy</h3>
+        <button type="button" class="legal-modal-close" id="legal-modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="legal-modal-body" id="legal-modal-body"></div>
+    </div>
+  </div>
 
   <script>
     const translations = {
@@ -2868,8 +2977,6 @@
         qcLinkedInSub: "صفحة المكتب",
         qcDir: "الاتجاهات",
         qcDirSub: "فتح في الخرائط",
-        qcZoom: "مكالمة فيديو (Zoom)",
-        qcZoomSub: "جدولة اجتماع أونلاين",
         lblFullName: "الاسم الكامل *",
         lblEmail: "البريد الإلكتروني *",
         lblPhoneForm: "رقم الهاتف *",
@@ -2904,6 +3011,85 @@
         terms: "شروط الاستخدام",
         disclaimer: "إخلاء المسؤولية",
         footerDisclaimer: "إعلان محاماة. المعلومات الواردة في هذا الموقع لأغراض عامة فقط ولا تُعد استشارة قانونية."
+      }
+    };
+
+    const legalDocs = {
+      en: {
+        privacy: {
+          title: "Privacy Policy",
+          note: "Draft template for client review: the purchasing law firm should verify final wording with counsel to match its jurisdiction and intake tools.",
+          sections: [
+            {
+              heading: "Information We Collect",
+              text: "When you submit a consultation request, we collect the contact details and case summary you provide (such as your name, email address, phone number, practice area, and optional details)."
+            },
+            {
+              heading: "How Information Is Used",
+              text: "Submitted details are used solely to review potential representation, schedule consultations, and respond to inquiries. Form submissions may be routed through a configured form processor (such as Formspree) to the firm's inbox."
+            },
+            {
+              heading: "Confidentiality & Security",
+              text: "Submitting an online form does not by itself create an attorney-client relationship. Please avoid sending highly sensitive or privileged records before conflict checks are completed."
+            }
+          ]
+        },
+        terms: {
+          title: "Terms of Use",
+          note: "Draft template for client review: update licensing, governing state/country, and arbitration/venue disclosures prior to launch.",
+          sections: [
+            {
+              heading: "No Legal Advice",
+              text: "Content on this website is provided for general informational purposes only and does not constitute legal advice or establish an attorney-client relationship."
+            },
+            {
+              heading: "Permitted Use",
+              text: "You agree not to misuse the site, submit automated spam, or attempt to disrupt service availability. Hidden anti-spam controls may filter automated submissions."
+            },
+            {
+              heading: "Third-Party Links",
+              text: "External links (such as maps, phone, messaging, or social profiles) are provided for convenience; the firm is not responsible for third-party practices."
+            }
+          ]
+        }
+      },
+      ar: {
+        privacy: {
+          title: "سياسة الخصوصية",
+          note: "مسودة مبدئية للمراجعة: يُنصح بأن يعتمد مكتب المحاماة النص النهائي مع مستشاره القانوني ليتوافق مع الولاية/البلد ونظام استقبال الطلبات.",
+          sections: [
+            {
+              heading: "البيانات التي نجمعها",
+              text: "عند إرسال طلب استشارة، نجمع البيانات التي تدخلها بنفسك مثل الاسم، البريد الإلكتروني، رقم الهاتف، مجال التخصص، وأي تفاصيل اختيارية."
+            },
+            {
+              heading: "كيفية استخدام البيانات",
+              text: "تُستخدم البيانات لتقييم إمكانية التمثيل القانوني، وتنسيق المواعيد، والرد على الاستفسارات. قد تُمرَّر الطلبات عبر خدمة نماذج مضبوطة (مثل Formspree) إلى بريد المكتب."
+            },
+            {
+              heading: "الحدود والسرية",
+              text: "إرسال نموذج إلكتروني لا يُنشئ تلقائيًا علاقة محامٍ وموكل. يُفضّل عدم إرسال مستندات شديدة الحساسية قبل إجراء فحص تعارض المصالح."
+            }
+          ]
+        },
+        terms: {
+          title: "شروط الاستخدام",
+          note: "مسودة مبدئية للمراجعة: يجب تحديث بيانات الترخيص والاختصاص القضائي وأي شروط إضافية قبل النشر الرسمي.",
+          sections: [
+            {
+              heading: "ليست استشارة قانونية",
+              text: "المعلومات المعروضة في هذا الموقع لأغراض عامة فقط ولا تُعد استشارة قانونية أو تأسيسًا لعلاقة محامٍ وموكل."
+            },
+            {
+              heading: "الاستخدام المقبول",
+              text: "يلتزم المستخدم بعدم إساءة استخدام الموقع أو إرسال رسائل آلية مزعجة، وقد يتم حجب الإرسالات الآلية عبر أدوات الحماية."
+            },
+            {
+              heading: "روابط الطرف الثالث",
+              text: "تُوفَّر الروابط الخارجية (مثل الخرائط أو الاتصال أو الشبكات الاجتماعية) للتسهيل فقط، ولا يتحمل المكتب مسؤولية سياسات تلك الجهات."
+            }
+          ]
+        }
       }
     };
 
@@ -3184,6 +3370,58 @@
         }
       });
     }
+
+    /* تحكم نافذة الخصوصية وشروط الاستخدام */
+    const legalBackdrop = document.getElementById("legal-modal-backdrop");
+    const legalTitle = document.getElementById("legal-modal-title");
+    const legalBody = document.getElementById("legal-modal-body");
+    const legalClose = document.getElementById("legal-modal-close");
+
+    function openLegalModal(docKey) {
+      if (!legalBackdrop || !legalTitle || !legalBody) return;
+      const lang = document.documentElement.lang === "ar" ? "ar" : "en";
+      const doc = legalDocs[lang]?.[docKey] || legalDocs.en.privacy;
+
+      legalTitle.textContent = doc.title;
+      const sectionsHtml = doc.sections
+        .map((s) => `<h4>${s.heading}</h4><p>${s.text}</p>`)
+        .join("");
+
+      legalBody.innerHTML = `<div class="legal-modal-note">${doc.note}</div>${sectionsHtml}`;
+      legalBackdrop.hidden = false;
+      legalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLegalModal() {
+      if (!legalBackdrop) return;
+      legalBackdrop.classList.remove("open");
+      legalBackdrop.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-open-legal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-open-legal");
+        openLegalModal(key);
+      });
+    });
+
+    if (legalClose) {
+      legalClose.addEventListener("click", closeLegalModal);
+    }
+
+    if (legalBackdrop) {
+      legalBackdrop.addEventListener("click", (e) => {
+        if (e.target === legalBackdrop) closeLegalModal();
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && legalBackdrop && !legalBackdrop.hidden) {
+        closeLegalModal();
+      }
+    });
   </script>
 
 </body>
