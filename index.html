@@ -1520,6 +1520,17 @@
       color: rgba(11, 11, 12, 0.72);
     }
 
+    /* Honeypot مخفي بالكامل ضد السبام */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
     .extra-details-wrap {
       margin-top: 18px;
     }
@@ -1577,7 +1588,7 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.96rem;
+      font-size: 1rem;
       font-weight: 500;
       color: #ffffff;
       cursor: pointer;
@@ -1629,39 +1640,49 @@
       color: #0b0b0c;
       border: none;
       border-radius: 9px;
-      padding: 14px 28px;
-      font-size: 0.98rem;
+      padding: 16px 34px;
+      font-size: 1.08rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 200ms ease, transform 180ms ease;
+      transition: background-color 200ms ease, transform 180ms ease, opacity 180ms ease;
     }
 
-    .submit-btn:hover {
+    .submit-btn:hover:not(:disabled) {
       background-color: #fff04d;
       transform: translateY(-1px);
     }
 
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     .submit-note {
-      font-size: 0.92rem;
+      font-size: 1rem;
       font-weight: 500;
       color: #ffffff;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
-    .form-success {
+    .form-status {
       display: none;
       margin-top: 16px;
       padding: 14px 16px;
       border-radius: 9px;
-      background-color: rgba(22, 21, 18, 0.85);
+      background-color: rgba(22, 21, 18, 0.9);
       border: 1px solid #ffe600;
       color: #ffffff;
-      font-size: 0.92rem;
+      font-size: 0.96rem;
     }
 
-    .form-success.visible {
+    .form-status.visible {
       display: block;
+    }
+
+    .form-status.error {
+      border-color: #ff6b6b;
+      color: #ffd6d6;
     }
 
     @media (max-width: 768px) {
@@ -1716,12 +1737,31 @@
       }
 
       .consultation-card {
-        padding: 20px 16px;
+        padding: 20px 14px;
       }
 
       .form-grid {
         grid-template-columns: 1fr;
         gap: 14px;
+      }
+
+      .consent-item {
+        align-items: center;
+        gap: 7px;
+        font-size: 0.72rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .consent-item input[type="checkbox"] {
+        margin-top: 0;
+        width: 15px;
+        height: 15px;
+      }
+
+      .submit-note {
+        font-size: 0.86rem;
       }
 
       .form-footer-row {
@@ -1731,6 +1771,8 @@
 
       .submit-btn {
         justify-content: center;
+        padding: 14px 24px;
+        font-size: 0.98rem;
       }
     }
 
@@ -2523,7 +2565,16 @@
     </div>
 
     <div class="consultation-card">
-      <form id="consultation-form">
+      <form id="consultation-form" action="https://formspree.io/f/xaejaezy" method="POST">
+        <!-- Honeypot مخفي ضد السبام -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="gotcha-field">Leave empty</label>
+          <input type="text" id="gotcha-field" name="_gotcha" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <!-- حقل مدمج لرقم الهاتف الكامل -->
+        <input type="hidden" id="full-phone" name="fullPhone" value="" />
+
         <div class="form-grid">
           <div class="form-group">
             <label for="full-name" data-i18n="lblFullName">Full Name *</label>
@@ -2614,7 +2665,7 @@
 
         <div class="consent-list">
           <label class="consent-item">
-            <input type="checkbox" id="consent-terms" required />
+            <input type="checkbox" id="consent-terms" name="consentTerms" required />
             <span data-i18n="consentTerms">I understand this does not establish an attorney-client relationship and agree to the privacy terms. *</span>
           </label>
         </div>
@@ -2624,9 +2675,7 @@
           <p class="submit-note" data-i18n="submitNote">100% confidential — your information is never shared.</p>
         </div>
 
-        <div class="form-success" id="form-success" role="status" data-i18n="formSuccess">
-          Thank you! Your consultation request has been received. Our team will contact you within one business day.
-        </div>
+        <div class="form-status" id="form-success" role="status" aria-live="polite"></div>
       </form>
     </div>
   </section>
@@ -2843,7 +2892,6 @@
         consentTerms: "أفهم أن هذا لا يُنشئ علاقة محامٍ وموكل وأوافق على شروط الخصوصية. *",
         submitBtn: "طلب استشارة ←",
         submitNote: "سرية 100% — لا تتم مشاركة بياناتك مطلقًا.",
-        formSuccess: "شكرًا لك! تم استلام طلب الاستشارة وسيتواصل معك فريقنا خلال يوم عمل واحد.",
         footerEyebrow: "استشارة قانونية مباشرة",
         footerTitle: "هل تحتاج إلى وضوح في خطوتك القانونية القادمة؟",
         footerCall: "اتصل (469) 555-0142",
@@ -3083,16 +3131,57 @@
     }
 
     const consultForm = document.getElementById("consultation-form");
-    const formSuccess = document.getElementById("form-success");
+    const formStatus = document.getElementById("form-success");
+    const fullPhoneInput = document.getElementById("full-phone");
 
-    if (consultForm && formSuccess) {
-      consultForm.addEventListener("submit", (e) => {
+    if (consultForm && formStatus) {
+      consultForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        formSuccess.classList.add("visible");
-        consultForm.reset();
-        if (extraPanel) extraPanel.classList.remove("open");
-        if (extraToggle) extraToggle.setAttribute("aria-expanded", "false");
-        formSuccess.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        const submitBtn = consultForm.querySelector(".submit-btn");
+        const isAr = document.documentElement.lang === "ar";
+
+        const code = (document.getElementById("country-code")?.value || "").trim();
+        const phone = (document.getElementById("phone")?.value || "").trim();
+        const combinedPhone = phone ? `+${code || "1"} ${phone}`.trim() : "";
+        if (fullPhoneInput) fullPhoneInput.value = combinedPhone;
+
+        const formData = new FormData(consultForm);
+        formData.set("fullPhone", combinedPhone);
+
+        if (submitBtn) submitBtn.disabled = true;
+        formStatus.classList.remove("visible", "error");
+
+        try {
+          const response = await fetch(consultForm.action, {
+            method: "POST",
+            body: formData,
+            headers: { Accept: "application/json" }
+          });
+
+          if (!response.ok) {
+            throw new Error("Formspree submission failed");
+          }
+
+          formStatus.textContent = isAr
+            ? "شكرًا لك! تم إرسال طلب الاستشارة بنجاح وسيتواصل معك فريقنا خلال يوم عمل واحد."
+            : "Thank you! Your consultation request has been sent. Our team will contact you within one business day.";
+          formStatus.classList.add("visible");
+
+          consultForm.reset();
+          if (fullPhoneInput) fullPhoneInput.value = "";
+          if (extraPanel) extraPanel.classList.remove("open");
+          if (extraToggle) extraToggle.setAttribute("aria-expanded", "false");
+          formStatus.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (_err) {
+          formStatus.textContent = isAr
+            ? "تعذر إرسال الطلب حاليًا (تحقق من الاتصال بالإنترنت أو حاول مرة أخرى). لم يتم فقدان بياناتك."
+            : "Unable to send your request right now (check your connection or try again). Your entries were kept.";
+          formStatus.classList.add("visible", "error");
+          formStatus.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
       });
     }
   </script>
