@@ -1238,7 +1238,7 @@
       }
     }
 
-    /* قسم التواصل وحجز الاستشارة - بدون خلفية وبصورة متلاشية من الجهات الأربع */
+    /* قسم التواصل وحجز الاستشارة - التصميم الذهبي الأصلي + ومضتان ثابتتان + لوحة التحكم بالأسفل */
     .consultation-section {
       max-width: 1120px;
       margin: var(--space-lg) auto var(--space-lg);
@@ -1389,13 +1389,275 @@
       display: block;
     }
 
-    /* لوحة التحكم الكاملة (مرتبطة بقسم الاستشارة فقط) */
+    /* بطاقة الاستشارة الذهبية الأصلية + ومضتان ثابتتان يمين ويسار */
+    .consultation-card {
+      --bg-c1: #b88c00;
+      --bg-c2: #241b03;
+      --bg-angle: 135deg;
+      --bg-alpha: 0.95;
+      --bg-bright: 1;
+      --label-color: #ffe259;
+      --input-bg: #161512;
+      --input-alpha: 0.92;
+      --input-text: #ffffff;
+      --conf-color: #e6e2d6;
+      --extra-bg: #ffe259;
+      --extra-text: #161306;
+
+      position: relative;
+      isolation: isolate;
+      background:
+        linear-gradient(
+          var(--bg-angle),
+          color-mix(in srgb, var(--bg-c1) calc(var(--bg-alpha) * 100%), transparent),
+          color-mix(in srgb, var(--bg-c2) calc(var(--bg-alpha) * 100%), transparent)
+        );
+      filter: brightness(var(--bg-bright));
+      border: 1px solid rgba(255, 224, 85, 0.55);
+      border-radius: 16px;
+      padding: 34px 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    /* ومضتان ثابتتان بدون حركة: واحدة يمين وأخرى يسار */
+    .consultation-card::before,
+    .consultation-card::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 999px;
+    }
+
+    .consultation-card::before {
+      top: -90px;
+      left: -70px;
+      width: 340px;
+      height: 220px;
+      background: radial-gradient(ellipse at center, rgba(255, 245, 196, 0.34) 0%, rgba(255, 226, 89, 0.1) 48%, transparent 75%);
+      transform: rotate(-18deg);
+    }
+
+    .consultation-card::after {
+      bottom: -100px;
+      right: -70px;
+      width: 360px;
+      height: 230px;
+      background: radial-gradient(ellipse at center, rgba(255, 245, 196, 0.3) 0%, rgba(255, 226, 89, 0.08) 50%, transparent 76%);
+      transform: rotate(-18deg);
+    }
+
+    .consultation-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group--full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--label-color);
+    }
+
+    .form-control {
+      width: 100%;
+      background-color: color-mix(in srgb, var(--input-bg) calc(var(--input-alpha) * 100%), transparent);
+      color: var(--input-text);
+      border: 1px solid rgba(255, 224, 85, 0.25);
+      border-radius: 9px;
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .form-control:focus {
+      border-color: #ffe259;
+      box-shadow: 0 0 0 2px rgba(255, 226, 89, 0.22);
+    }
+
+    textarea.form-control {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .phone-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .country-code-wrap {
+      display: flex;
+      align-items: center;
+      flex: 0 0 84px;
+      background-color: color-mix(in srgb, var(--input-bg) calc(var(--input-alpha) * 100%), transparent);
+      border: 1px solid rgba(255, 224, 85, 0.25);
+      border-radius: 9px;
+      padding: 0 11px;
+    }
+
+    .country-plus {
+      color: #ffe259;
+      font-weight: 700;
+      margin-right: 3px;
+    }
+
+    .country-digits {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--input-text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      padding: 13px 0;
+    }
+
+    .extra-details-wrap {
+      margin-top: 18px;
+    }
+
+    .extra-details-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--extra-bg);
+      border: 1px solid rgba(255, 224, 85, 0.55);
+      border-radius: 9px;
+      color: var(--extra-text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 12px 16px;
+      cursor: pointer;
+    }
+
+    .extra-details-btn-arrow {
+      font-size: 0.78rem;
+      transition: transform 220ms ease;
+    }
+
+    .extra-details-btn[aria-expanded="true"] .extra-details-btn-arrow {
+      transform: rotate(180deg);
+    }
+
+    .extra-details-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 18px;
+      border-radius: 9px;
+      background-color: rgba(16, 15, 12, 0.72);
+      border: 1px solid rgba(255, 224, 85, 0.35);
+    }
+
+    .extra-details-panel.open {
+      display: block;
+    }
+
+    .consent-list {
+      margin-top: 18px;
+    }
+
+    .consent-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--conf-color);
+      cursor: pointer;
+    }
+
+    .consent-item input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: #ffe259;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .form-footer-row {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffe259;
+      color: #161306;
+      border: none;
+      border-radius: 9px;
+      padding: 14px 28px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 200ms ease, transform 180ms ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #ffea85;
+      transform: translateY(-1px);
+    }
+
+    .submit-note {
+      font-size: 0.86rem;
+      color: var(--conf-color);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .form-success {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 9px;
+      background-color: rgba(22, 21, 18, 0.85);
+      border: 1px solid #ffe259;
+      color: #ffffff;
+      font-size: 0.92rem;
+    }
+
+    .form-success.visible {
+      display: block;
+    }
+
+    /* لوحة التحكم الكاملة (أسفل قسم الاستشارة) */
     .live-theme-bar {
       display: flex;
       flex-direction: column;
       gap: 12px;
       padding: 14px 16px;
-      margin-bottom: 20px;
+      margin-top: 16px;
       border-radius: 10px;
       background: #141311;
       border: 1px dashed rgba(255, 226, 89, 0.65);
@@ -1499,282 +1761,6 @@
       border-radius: 7px;
     }
 
-    /* بطاقة الاستشارة العائمة (بدون خلفية أو حدود مرسومة) */
-    .consultation-card {
-      --label-color: #e4c268;
-      --input-bg: #1d1a15;
-      --input-alpha: 0.72;
-      --input-text: #ffffff;
-      --input-border-color: #d4af37;
-      --input-border-alpha: 0.35;
-      --input-border-width: 1px;
-      --conf-color: #b7ad98;
-      --extra-bg: #15120d;
-      --extra-text: #e8cf86;
-
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      align-items: center;
-      gap: 36px;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-    }
-
-    .consultation-visual {
-      position: relative;
-      min-height: 460px;
-      overflow: visible;
-      background: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .consultation-visual img {
-      width: 100%;
-      height: 460px;
-      object-fit: cover;
-      object-position: center 22%;
-      display: block;
-      border: none;
-      border-radius: 0;
-      -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
-      mask-composite: intersect;
-    }
-
-    .consultation-form-pane {
-      padding: 8px 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: transparent;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group--full {
-      grid-column: 1 / -1;
-    }
-
-    .form-group label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--label-color);
-    }
-
-    .form-control {
-      width: 100%;
-      background-color: color-mix(in srgb, var(--input-bg) calc(var(--input-alpha) * 100%), transparent);
-      color: var(--input-text);
-      border-style: solid;
-      border-width: var(--input-border-width);
-      border-color: color-mix(in srgb, var(--input-border-color) calc(var(--input-border-alpha) * 100%), transparent);
-      border-radius: 9px;
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      outline: none;
-      transition: border-color 200ms ease, box-shadow 200ms ease;
-    }
-
-    .form-control::placeholder {
-      color: color-mix(in srgb, var(--input-text) 55%, transparent);
-    }
-
-    .form-control:focus {
-      border-color: var(--input-border-color);
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--input-border-color) 28%, transparent);
-    }
-
-    textarea.form-control {
-      min-height: 92px;
-      resize: vertical;
-    }
-
-    .phone-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .country-code-wrap {
-      display: flex;
-      align-items: center;
-      flex: 0 0 78px;
-      background-color: color-mix(in srgb, var(--input-bg) calc(var(--input-alpha) * 100%), transparent);
-      border-style: solid;
-      border-width: var(--input-border-width);
-      border-color: color-mix(in srgb, var(--input-border-color) calc(var(--input-border-alpha) * 100%), transparent);
-      border-radius: 9px;
-      padding: 0 10px;
-    }
-
-    .country-plus {
-      color: var(--input-border-color);
-      font-weight: 700;
-      margin-right: 2px;
-    }
-
-    .country-digits {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--input-text);
-      font-family: inherit;
-      font-size: 0.94rem;
-      padding: 12px 0;
-    }
-
-    .extra-details-wrap {
-      margin-top: 14px;
-    }
-
-    .extra-details-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background-color: var(--extra-bg);
-      border-style: solid;
-      border-width: var(--input-border-width);
-      border-color: color-mix(in srgb, var(--input-border-color) calc(var(--input-border-alpha) * 100%), transparent);
-      border-radius: 9px;
-      color: var(--extra-text);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 11px 14px;
-      cursor: pointer;
-    }
-
-    .extra-details-btn-arrow {
-      font-size: 0.74rem;
-      transition: transform 220ms ease;
-    }
-
-    .extra-details-btn[aria-expanded="true"] .extra-details-btn-arrow {
-      transform: rotate(180deg);
-    }
-
-    .extra-details-panel {
-      display: none;
-      margin-top: 10px;
-      padding: 14px;
-      border-radius: 9px;
-      background-color: color-mix(in srgb, var(--input-bg) 55%, transparent);
-      border-style: solid;
-      border-width: var(--input-border-width);
-      border-color: color-mix(in srgb, var(--input-border-color) calc(var(--input-border-alpha) * 80%), transparent);
-    }
-
-    .extra-details-panel.open {
-      display: block;
-    }
-
-    .consent-list {
-      margin-top: 14px;
-    }
-
-    .consent-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 0.82rem;
-      color: var(--conf-color);
-      cursor: pointer;
-    }
-
-    .consent-item input[type="checkbox"] {
-      margin-top: 2px;
-      accent-color: #d4af37;
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-
-    .submit-btn {
-      margin-top: 16px;
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #e5c158 0%, #c89d28 100%);
-      color: #15120a;
-      border: none;
-      border-radius: 9px;
-      padding: 14px 24px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 200ms ease, transform 180ms ease;
-    }
-
-    .submit-btn:hover {
-      opacity: 0.95;
-      transform: translateY(-1px);
-    }
-
-    .submit-note {
-      margin-top: 10px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--conf-color);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .form-success {
-      display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background-color: rgba(212, 175, 55, 0.14);
-      border: 1px solid #d4af37;
-      color: #ffffff;
-      font-size: 0.88rem;
-    }
-
-    .form-success.visible {
-      display: block;
-    }
-
-    @media (max-width: 900px) {
-      .consultation-card {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .consultation-visual {
-        min-height: 300px;
-      }
-
-      .consultation-visual img {
-        height: 300px;
-      }
-    }
-
     @media (max-width: 768px) {
       .consultation-section {
         margin: var(--space-md) auto var(--space-lg);
@@ -1826,13 +1812,22 @@
         width: 228px;
       }
 
-      .consultation-form-pane {
-        padding: 4px 0 8px;
+      .consultation-card {
+        padding: 20px 16px;
       }
 
       .form-grid {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 14px;
+      }
+
+      .form-footer-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .submit-btn {
+        justify-content: center;
       }
     }
 
@@ -2624,30 +2619,139 @@
       </div>
     </div>
 
+    <div class="consultation-card">
+      <form id="consultation-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="full-name" data-i18n="lblFullName">Full Name *</label>
+            <input class="form-control" type="text" id="full-name" name="fullName" placeholder="John Miller" required />
+          </div>
+
+          <div class="form-group">
+            <label for="practice-area" data-i18n="lblPracticeArea">Practice Area *</label>
+            <select class="form-control" id="practice-area" name="practiceArea" required>
+              <option value="" disabled selected data-i18n="optSelectArea">Select a practice area...</option>
+              <option value="Immigration" data-i18n="pa1Title">Immigration</option>
+              <option value="Estate & Probate" data-i18n="pa2Title">Estate &amp; Probate</option>
+              <option value="Real Estate" data-i18n="pa3Title">Real Estate</option>
+              <option value="Business Law" data-i18n="pa4Title">Business Law</option>
+              <option value="Personal Injury" data-i18n="pa5Title">Personal Injury</option>
+              <option value="Other" data-i18n="optOther">Other Legal Matter</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="email" data-i18n="lblEmail">Email Address *</label>
+            <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone" data-i18n="lblPhoneForm">Phone Number *</label>
+            <div class="phone-row">
+              <div class="country-code-wrap">
+                <span class="country-plus" aria-hidden="true">+</span>
+                <input class="country-digits" type="text" id="country-code" name="countryCode" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" value="1" aria-label="Country code digits" required />
+              </div>
+              <input class="form-control" type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required />
+            </div>
+          </div>
+
+          <div class="form-group form-group--full">
+            <label for="case-description" data-i18n="lblDesc">Brief Description</label>
+            <textarea class="form-control" id="case-description" name="caseDescription" placeholder="Briefly describe your legal matter..."></textarea>
+          </div>
+        </div>
+
+        <div class="extra-details-wrap">
+          <button type="button" class="extra-details-btn" id="extra-details-toggle" aria-expanded="false" aria-controls="extra-details-panel">
+            <span data-i18n="addCaseDetails">Add case details (optional)</span>
+            <span class="extra-details-btn-arrow" aria-hidden="true">▼</span>
+          </button>
+
+          <div class="extra-details-panel" id="extra-details-panel">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="city-state" data-i18n="lblCityState">City &amp; State</label>
+                <input class="form-control" type="text" id="city-state" name="cityState" placeholder="Dallas, TX" />
+              </div>
+
+              <div class="form-group">
+                <label for="incident-date" data-i18n="lblDate">Date of Incident</label>
+                <input class="form-control" type="date" id="incident-date" name="incidentDate" />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-method" data-i18n="lblContactMethod">Preferred Contact Method</label>
+                <select class="form-control" id="contact-method" name="contactMethod">
+                  <option value="" selected data-i18n="optAny">Any method</option>
+                  <option value="Phone" data-i18n="optPhone">Phone Call</option>
+                  <option value="WhatsApp" data-i18n="qcWhatsApp">WhatsApp</option>
+                  <option value="SMS" data-i18n="qcSms">Text / SMS</option>
+                  <option value="Email" data-i18n="qcEmail">Email</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="best-time" data-i18n="lblBestTime">Best Time to Reach You</label>
+                <select class="form-control" id="best-time" name="bestTime">
+                  <option value="" selected data-i18n="optAnyTime">Anytime</option>
+                  <option value="Morning" data-i18n="optMorning">Morning (8 AM – 12 PM)</option>
+                  <option value="Afternoon" data-i18n="optAfternoon">Afternoon (12 PM – 5 PM)</option>
+                  <option value="Evening" data-i18n="optEvening">Evening (After 5 PM)</option>
+                </select>
+              </div>
+
+              <div class="form-group form-group--full">
+                <label for="case-ref" data-i18n="lblCaseRef">Existing Case / Reference Number</label>
+                <input class="form-control" type="text" id="case-ref" name="caseRef" placeholder="Optional" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="consent-list">
+          <label class="consent-item">
+            <input type="checkbox" id="consent-terms" required />
+            <span data-i18n="consentTerms">I understand this does not establish an attorney-client relationship and agree to the privacy terms. *</span>
+          </label>
+        </div>
+
+        <div class="form-footer-row">
+          <button class="submit-btn" type="submit" data-i18n="submitBtn">Request Consultation →</button>
+          <p class="submit-note" data-i18n="submitNote">100% confidential — your information is never shared.</p>
+        </div>
+
+        <div class="form-success" id="form-success" role="status" data-i18n="formSuccess">
+          Thank you! Your consultation request has been received. Our team will contact you within one business day.
+        </div>
+      </form>
+    </div>
+
     <div class="live-theme-bar" id="live-theme-bar" aria-label="Full consultation tuner">
       <div class="ltb-top">
-        <div class="ltb-title">Full Card Tuner (Floating Form &amp; Borders)</div>
+        <div class="ltb-title">Full Card Tuner (Consultation Only)</div>
         <div class="ltb-swatches" aria-label="Color presets">
-          <button type="button" class="ltb-swatch" style="background:#d4af37" data-border="#d4af37" data-label="#e4c268" title="Obsidian Gold"></button>
-          <button type="button" class="ltb-swatch" style="background:#ffe259" data-border="#ffe259" data-label="#ffe885" title="Warm Gold"></button>
-          <button type="button" class="ltb-swatch" style="background:#a1a1aa" data-border="#a1a1aa" data-label="#e4e4e7" title="Silver"></button>
-          <button type="button" class="ltb-swatch" style="background:#0a84ff" data-border="#38bdf8" data-label="#7dd3fc" title="Sky Blue"></button>
-          <button type="button" class="ltb-swatch" style="background:#30d158" data-border="#4ade80" data-label="#86efac" title="Emerald"></button>
-          <button type="button" class="ltb-swatch" style="background:#ff3b30" data-border="#f87171" data-label="#fca5a5" title="Crimson"></button>
+          <button type="button" class="ltb-swatch" style="background:#ffe259" data-pair="#b88c00,#241b03" title="Gold"></button>
+          <button type="button" class="ltb-swatch" style="background:#8e8e93" data-pair="#3a3a3c,#141416" title="Charcoal"></button>
+          <button type="button" class="ltb-swatch" style="background:#0a84ff" data-pair="#1c4e80,#0d1b2a" title="Blue"></button>
+          <button type="button" class="ltb-swatch" style="background:#30d158" data-pair="#1b5e38,#0c1f14" title="Green"></button>
+          <button type="button" class="ltb-swatch" style="background:#ff3b30" data-pair="#6b1d1d,#1f0b0b" title="Red"></button>
         </div>
       </div>
 
       <div class="ltb-grid">
-        <label class="ltb-field"><span>Outside Text</span><input type="color" id="t-label" value="#e4c268" /></label>
-        <label class="ltb-field"><span>Input BG</span><input type="color" id="t-input-bg" value="#1d1a15" /></label>
-        <label class="ltb-field"><span>Input Alpha %</span><input type="range" id="t-input-alpha" min="0" max="100" value="72" /></label>
+        <label class="ltb-field"><span>BG Color 1</span><input type="color" id="t-bg-c1" value="#b88c00" /></label>
+        <label class="ltb-field"><span>BG Color 2</span><input type="color" id="t-bg-c2" value="#241b03" /></label>
+        <label class="ltb-field"><span>Angle</span><input type="range" id="t-bg-angle" min="0" max="360" value="135" /></label>
+        <label class="ltb-field"><span>BG Alpha %</span><input type="range" id="t-bg-alpha" min="20" max="100" value="95" /></label>
+        <label class="ltb-field"><span>Brightness</span><input type="range" id="t-bg-bright" min="65" max="140" value="100" /></label>
+        <label class="ltb-field"><span>Outside Text</span><input type="color" id="t-label" value="#ffe259" /></label>
+        <label class="ltb-field"><span>Input BG</span><input type="color" id="t-input-bg" value="#161512" /></label>
+        <label class="ltb-field"><span>Input Alpha %</span><input type="range" id="t-input-alpha" min="20" max="100" value="92" /></label>
         <label class="ltb-field"><span>Input Text</span><input type="color" id="t-input-text" value="#ffffff" /></label>
-        <label class="ltb-field"><span>Border Color</span><input type="color" id="t-border-color" value="#d4af37" /></label>
-        <label class="ltb-field"><span>Border Alpha %</span><input type="range" id="t-border-alpha" min="0" max="100" value="35" /></label>
-        <label class="ltb-field"><span>Border Width</span><input type="range" id="t-border-width" min="0" max="4" step="0.5" value="1" /></label>
-        <label class="ltb-field"><span>Confidential</span><input type="color" id="t-conf" value="#b7ad98" /></label>
-        <label class="ltb-field"><span>Extra BG</span><input type="color" id="t-extra-bg" value="#15120d" /></label>
-        <label class="ltb-field"><span>Extra Text</span><input type="color" id="t-extra-text" value="#e8cf86" /></label>
+        <label class="ltb-field"><span>Confidential</span><input type="color" id="t-conf" value="#e6e2d6" /></label>
+        <label class="ltb-field"><span>Extra BG</span><input type="color" id="t-extra-bg" value="#ffe259" /></label>
+        <label class="ltb-field"><span>Extra Text</span><input type="color" id="t-extra-text" value="#161306" /></label>
       </div>
 
       <div class="ltb-actions">
@@ -2655,118 +2759,6 @@
         <button type="button" class="ltb-btn ltb-btn--ghost" id="t-reset">Reset</button>
       </div>
       <code class="ltb-output" id="t-output"></code>
-    </div>
-
-    <div class="consultation-card">
-      <div class="consultation-visual">
-        <img src="./IMG_20261225_110344.jpg" alt="Lady Justice" />
-      </div>
-
-      <div class="consultation-form-pane">
-        <form id="consultation-form">
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="full-name" data-i18n="lblFullName">Full Name *</label>
-              <input class="form-control" type="text" id="full-name" name="fullName" placeholder="John Miller" required />
-            </div>
-
-            <div class="form-group">
-              <label for="practice-area" data-i18n="lblPracticeArea">Practice Area *</label>
-              <select class="form-control" id="practice-area" name="practiceArea" required>
-                <option value="" disabled selected data-i18n="optSelectArea">Select a practice area...</option>
-                <option value="Immigration" data-i18n="pa1Title">Immigration</option>
-                <option value="Estate & Probate" data-i18n="pa2Title">Estate &amp; Probate</option>
-                <option value="Real Estate" data-i18n="pa3Title">Real Estate</option>
-                <option value="Business Law" data-i18n="pa4Title">Business Law</option>
-                <option value="Personal Injury" data-i18n="pa5Title">Personal Injury</option>
-                <option value="Other" data-i18n="optOther">Other Legal Matter</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="email" data-i18n="lblEmail">Email Address *</label>
-              <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" required />
-            </div>
-
-            <div class="form-group">
-              <label for="phone" data-i18n="lblPhoneForm">Phone Number *</label>
-              <div class="phone-row">
-                <div class="country-code-wrap">
-                  <span class="country-plus" aria-hidden="true">+</span>
-                  <input class="country-digits" type="text" id="country-code" name="countryCode" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" value="1" aria-label="Country code digits" required />
-                </div>
-                <input class="form-control" type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required />
-              </div>
-            </div>
-
-            <div class="form-group form-group--full">
-              <label for="case-description" data-i18n="lblDesc">Your Matter</label>
-              <textarea class="form-control" id="case-description" name="caseDescription" placeholder="Briefly describe your case..."></textarea>
-            </div>
-          </div>
-
-          <div class="extra-details-wrap">
-            <button type="button" class="extra-details-btn" id="extra-details-toggle" aria-expanded="false" aria-controls="extra-details-panel">
-              <span data-i18n="addCaseDetails">Add case details (optional)</span>
-              <span class="extra-details-btn-arrow" aria-hidden="true">▼</span>
-            </button>
-
-            <div class="extra-details-panel" id="extra-details-panel">
-              <div class="form-grid">
-                <div class="form-group">
-                  <label for="city-state" data-i18n="lblCityState">City &amp; State</label>
-                  <input class="form-control" type="text" id="city-state" name="cityState" placeholder="Dallas, TX" />
-                </div>
-
-                <div class="form-group">
-                  <label for="incident-date" data-i18n="lblDate">Date of Incident</label>
-                  <input class="form-control" type="date" id="incident-date" name="incidentDate" />
-                </div>
-
-                <div class="form-group">
-                  <label for="contact-method" data-i18n="lblContactMethod">Preferred Contact Method</label>
-                  <select class="form-control" id="contact-method" name="contactMethod">
-                    <option value="" selected data-i18n="optAny">Any method</option>
-                    <option value="Phone" data-i18n="optPhone">Phone Call</option>
-                    <option value="WhatsApp" data-i18n="qcWhatsApp">WhatsApp</option>
-                    <option value="SMS" data-i18n="qcSms">Text / SMS</option>
-                    <option value="Email" data-i18n="qcEmail">Email</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="best-time" data-i18n="lblBestTime">Best Time to Reach You</label>
-                  <select class="form-control" id="best-time" name="bestTime">
-                    <option value="" selected data-i18n="optAnyTime">Anytime</option>
-                    <option value="Morning" data-i18n="optMorning">Morning (8 AM – 12 PM)</option>
-                    <option value="Afternoon" data-i18n="optAfternoon">Afternoon (12 PM – 5 PM)</option>
-                    <option value="Evening" data-i18n="optEvening">Evening (After 5 PM)</option>
-                  </select>
-                </div>
-
-                <div class="form-group form-group--full">
-                  <label for="case-ref" data-i18n="lblCaseRef">Existing Case / Reference Number</label>
-                  <input class="form-control" type="text" id="case-ref" name="caseRef" placeholder="Optional" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="consent-list">
-            <label class="consent-item">
-              <input type="checkbox" id="consent-terms" required />
-              <span data-i18n="consentTerms">I understand this does not establish an attorney-client relationship and agree to the privacy terms. *</span>
-            </label>
-          </div>
-
-          <button class="submit-btn" type="submit" data-i18n="submitBtn">Request Consultation →</button>
-          <p class="submit-note" data-i18n="submitNote">100% confidential — your information is never shared.</p>
-
-          <div class="form-success" id="form-success" role="status" data-i18n="formSuccess">
-            Thank you! Your consultation request has been received. Our team will contact you within one business day.
-          </div>
-        </form>
-      </div>
     </div>
   </section>
 
@@ -2978,7 +2970,7 @@
         optAfternoon: "ظهرًا (12 م – 5 م)",
         optEvening: "مساءً (بعد 5 م)",
         lblCaseRef: "رقم ملف أو مرجع سابق",
-        lblDesc: "قضيتك",
+        lblDesc: "وصف مختصر",
         consentTerms: "أفهم أن هذا لا يُنشئ علاقة محامٍ وموكل وأوافق على شروط الخصوصية. *",
         submitBtn: "طلب استشارة ←",
         submitNote: "سرية 100% — لا تتم مشاركة بياناتك مطلقًا.",
@@ -3025,7 +3017,7 @@
       if (fullName) fullName.placeholder = isAr ? "أحمد المنصور" : "John Miller";
       if (caseRef) caseRef.placeholder = isAr ? "اختياري" : "Optional";
       if (desc) {
-        desc.placeholder = isAr ? "صف قضيتك باختصار..." : "Briefly describe your case...";
+        desc.placeholder = isAr ? "صف قضيتك القانونية باختصار..." : "Briefly describe your legal matter...";
       }
 
       try { localStorage.setItem("site_lang", lang); } catch (_e) {}
@@ -3212,19 +3204,21 @@
       const resetBtn = document.getElementById("t-reset");
       if (!card || !bar) return;
 
-      const STORAGE_KEY = "consult_full_tuner_v3";
+      const STORAGE_KEY = "consult_full_tuner_v4";
 
       const fields = {
-        label: { el: document.getElementById("t-label"), prop: "--label-color", def: "#e4c268" },
-        inputBg: { el: document.getElementById("t-input-bg"), prop: "--input-bg", def: "#1d1a15" },
-        inputAlpha: { el: document.getElementById("t-input-alpha"), prop: "--input-alpha", def: "72", scale: 0.01 },
+        bgC1: { el: document.getElementById("t-bg-c1"), prop: "--bg-c1", def: "#b88c00" },
+        bgC2: { el: document.getElementById("t-bg-c2"), prop: "--bg-c2", def: "#241b03" },
+        bgAngle: { el: document.getElementById("t-bg-angle"), prop: "--bg-angle", def: "135", unit: "deg" },
+        bgAlpha: { el: document.getElementById("t-bg-alpha"), prop: "--bg-alpha", def: "95", scale: 0.01 },
+        bgBright: { el: document.getElementById("t-bg-bright"), prop: "--bg-bright", def: "100", scale: 0.01 },
+        label: { el: document.getElementById("t-label"), prop: "--label-color", def: "#ffe259" },
+        inputBg: { el: document.getElementById("t-input-bg"), prop: "--input-bg", def: "#161512" },
+        inputAlpha: { el: document.getElementById("t-input-alpha"), prop: "--input-alpha", def: "92", scale: 0.01 },
         inputText: { el: document.getElementById("t-input-text"), prop: "--input-text", def: "#ffffff" },
-        borderColor: { el: document.getElementById("t-border-color"), prop: "--input-border-color", def: "#d4af37" },
-        borderAlpha: { el: document.getElementById("t-border-alpha"), prop: "--input-border-alpha", def: "35", scale: 0.01 },
-        borderWidth: { el: document.getElementById("t-border-width"), prop: "--input-border-width", def: "1", unit: "px" },
-        conf: { el: document.getElementById("t-conf"), prop: "--conf-color", def: "#b7ad98" },
-        extraBg: { el: document.getElementById("t-extra-bg"), prop: "--extra-bg", def: "#15120d" },
-        extraText: { el: document.getElementById("t-extra-text"), prop: "--extra-text", def: "#e8cf86" }
+        conf: { el: document.getElementById("t-conf"), prop: "--conf-color", def: "#e6e2d6" },
+        extraBg: { el: document.getElementById("t-extra-bg"), prop: "--extra-bg", def: "#ffe259" },
+        extraText: { el: document.getElementById("t-extra-text"), prop: "--extra-text", def: "#161306" }
       };
 
       function applyAll() {
@@ -3241,11 +3235,11 @@
 
         if (output) {
           output.textContent =
-            `.consultation-card { --label-color: ${snapshot.label}; ` +
+            `.consultation-card { --bg-c1: ${snapshot.bgC1}; --bg-c2: ${snapshot.bgC2}; ` +
+            `--bg-angle: ${snapshot.bgAngle}deg; --bg-alpha: ${(snapshot.bgAlpha / 100).toFixed(2)}; ` +
+            `--bg-bright: ${(snapshot.bgBright / 100).toFixed(2)}; --label-color: ${snapshot.label}; ` +
             `--input-bg: ${snapshot.inputBg}; --input-alpha: ${(snapshot.inputAlpha / 100).toFixed(2)}; ` +
-            `--input-text: ${snapshot.inputText}; --input-border-color: ${snapshot.borderColor}; ` +
-            `--input-border-alpha: ${(snapshot.borderAlpha / 100).toFixed(2)}; ` +
-            `--input-border-width: ${snapshot.borderWidth}px; --conf-color: ${snapshot.conf}; ` +
+            `--input-text: ${snapshot.inputText}; --conf-color: ${snapshot.conf}; ` +
             `--extra-bg: ${snapshot.extraBg}; --extra-text: ${snapshot.extraText}; }`;
         }
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot)); } catch (_e) {}
@@ -3254,6 +3248,7 @@
       try {
         localStorage.removeItem("consult_full_tuner");
         localStorage.removeItem("consult_full_tuner_v2");
+        localStorage.removeItem("consult_full_tuner_v3");
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
         if (saved) {
           Object.entries(fields).forEach(([key, cfg]) => {
@@ -3266,10 +3261,9 @@
 
       bar.querySelectorAll(".ltb-swatch").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const borderHex = btn.getAttribute("data-border");
-          const labelHex = btn.getAttribute("data-label");
-          if (fields.borderColor.el && borderHex) fields.borderColor.el.value = borderHex;
-          if (fields.label.el && labelHex) fields.label.el.value = labelHex;
+          const [c1, c2] = (btn.getAttribute("data-pair") || "").split(",");
+          if (fields.bgC1.el && c1) fields.bgC1.el.value = c1;
+          if (fields.bgC2.el && c2) fields.bgC2.el.value = c2;
           applyAll();
         });
       });
