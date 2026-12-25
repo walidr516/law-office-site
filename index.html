@@ -1238,7 +1238,7 @@
       }
     }
 
-    /* قسم التواصل وحجز الاستشارة - التصميم الذهبي الأصلي + ومضتان ثابتتان + لوحة التحكم بالأسفل */
+    /* قسم التواصل وحجز الاستشارة */
     .consultation-section {
       max-width: 1120px;
       margin: var(--space-lg) auto var(--space-lg);
@@ -1389,30 +1389,11 @@
       display: block;
     }
 
-    /* بطاقة الاستشارة الذهبية الأصلية + ومضتان ثابتتان يمين ويسار */
+    /* بطاقة الاستشارة الذهبية + ومضتان ثابتتان يمين ويسار */
     .consultation-card {
-      --bg-c1: #b88c00;
-      --bg-c2: #241b03;
-      --bg-angle: 135deg;
-      --bg-alpha: 0.95;
-      --bg-bright: 1;
-      --label-color: #ffe259;
-      --input-bg: #161512;
-      --input-alpha: 0.92;
-      --input-text: #ffffff;
-      --conf-color: #e6e2d6;
-      --extra-bg: #ffe259;
-      --extra-text: #161306;
-
       position: relative;
       isolation: isolate;
-      background:
-        linear-gradient(
-          var(--bg-angle),
-          color-mix(in srgb, var(--bg-c1) calc(var(--bg-alpha) * 100%), transparent),
-          color-mix(in srgb, var(--bg-c2) calc(var(--bg-alpha) * 100%), transparent)
-        );
-      filter: brightness(var(--bg-bright));
+      background: linear-gradient(135deg, #b88c00 0%, #241b03 100%);
       border: 1px solid rgba(255, 224, 85, 0.55);
       border-radius: 16px;
       padding: 34px 36px;
@@ -1420,7 +1401,6 @@
       overflow: hidden;
     }
 
-    /* ومضتان ثابتتان بدون حركة: واحدة يمين وأخرى يسار */
     .consultation-card::before,
     .consultation-card::after {
       content: "";
@@ -1474,14 +1454,14 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--label-color);
+      color: #ffe259;
     }
 
     .form-control {
       width: 100%;
-      background-color: color-mix(in srgb, var(--input-bg) calc(var(--input-alpha) * 100%), transparent);
-      color: var(--input-text);
-      border: 1px solid rgba(255, 224, 85, 0.25);
+      background-color: #ffffff;
+      color: #0b0b0c;
+      border: 1px solid rgba(11, 11, 12, 0.28);
       border-radius: 9px;
       padding: 13px 15px;
       font-family: inherit;
@@ -1491,12 +1471,12 @@
     }
 
     .form-control::placeholder {
-      color: rgba(255, 255, 255, 0.45);
+      color: rgba(11, 11, 12, 0.72);
     }
 
     .form-control:focus {
-      border-color: #ffe259;
-      box-shadow: 0 0 0 2px rgba(255, 226, 89, 0.22);
+      border-color: #0b0b0c;
+      box-shadow: 0 0 0 2px rgba(255, 230, 0, 0.65);
     }
 
     textarea.form-control {
@@ -1513,14 +1493,14 @@
       display: flex;
       align-items: center;
       flex: 0 0 84px;
-      background-color: color-mix(in srgb, var(--input-bg) calc(var(--input-alpha) * 100%), transparent);
-      border: 1px solid rgba(255, 224, 85, 0.25);
+      background-color: #ffffff;
+      border: 1px solid rgba(11, 11, 12, 0.28);
       border-radius: 9px;
       padding: 0 11px;
     }
 
     .country-plus {
-      color: #ffe259;
+      color: #0b0b0c;
       font-weight: 700;
       margin-right: 3px;
     }
@@ -1530,10 +1510,14 @@
       background: transparent;
       border: none;
       outline: none;
-      color: var(--input-text);
+      color: #0b0b0c;
       font-family: inherit;
       font-size: 0.96rem;
       padding: 13px 0;
+    }
+
+    .country-digits::placeholder {
+      color: rgba(11, 11, 12, 0.72);
     }
 
     .extra-details-wrap {
@@ -1546,15 +1530,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background-color: var(--extra-bg);
-      border: 1px solid rgba(255, 224, 85, 0.55);
+      background-color: #1c1912;
+      border: 1px solid rgba(255, 226, 89, 0.55);
       border-radius: 9px;
-      color: var(--extra-text);
+      color: #ffe885;
       font-family: inherit;
       font-size: 0.92rem;
       font-weight: 700;
       padding: 12px 16px;
       cursor: pointer;
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+
+    .extra-details-btn:hover {
+      background-color: #262218;
+      border-color: #ffe600;
     }
 
     .extra-details-btn-arrow {
@@ -1587,17 +1577,39 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.88rem;
-      color: var(--conf-color);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: #ffffff;
       cursor: pointer;
     }
 
     .consent-item input[type="checkbox"] {
-      margin-top: 3px;
-      accent-color: #ffe259;
-      width: 16px;
-      height: 16px;
+      appearance: none;
+      -webkit-appearance: none;
+      margin-top: 2px;
+      background-color: #ffffff;
+      border: 1.5px solid #0b0b0c;
+      border-radius: 4px;
+      width: 19px;
+      height: 19px;
       flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+      display: inline-grid;
+      place-content: center;
+    }
+
+    .consent-item input[type="checkbox"]:checked {
+      background-color: #ffffff;
+      border-color: #0b0b0c;
+    }
+
+    .consent-item input[type="checkbox"]:checked::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      background-color: #0b0b0c;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
     }
 
     .form-footer-row {
@@ -1613,8 +1625,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background-color: #ffe259;
-      color: #161306;
+      background-color: #ffe600;
+      color: #0b0b0c;
       border: none;
       border-radius: 9px;
       padding: 14px 28px;
@@ -1625,13 +1637,14 @@
     }
 
     .submit-btn:hover {
-      background-color: #ffea85;
+      background-color: #fff04d;
       transform: translateY(-1px);
     }
 
     .submit-note {
-      font-size: 0.86rem;
-      color: var(--conf-color);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #ffffff;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
@@ -1642,123 +1655,13 @@
       padding: 14px 16px;
       border-radius: 9px;
       background-color: rgba(22, 21, 18, 0.85);
-      border: 1px solid #ffe259;
+      border: 1px solid #ffe600;
       color: #ffffff;
       font-size: 0.92rem;
     }
 
     .form-success.visible {
       display: block;
-    }
-
-    /* لوحة التحكم الكاملة (أسفل قسم الاستشارة) */
-    .live-theme-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 14px 16px;
-      margin-top: 16px;
-      border-radius: 10px;
-      background: #141311;
-      border: 1px dashed rgba(255, 226, 89, 0.65);
-      font-size: 0.84rem;
-    }
-
-    .ltb-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .ltb-title {
-      font-weight: 700;
-      color: #ffe259;
-    }
-
-    .ltb-swatches {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .ltb-swatch {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      cursor: pointer;
-      transition: transform 140ms ease;
-    }
-
-    .ltb-swatch:hover {
-      transform: scale(1.12);
-    }
-
-    .ltb-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px 14px;
-      align-items: center;
-    }
-
-    .ltb-field {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 6px 9px;
-      border-radius: 7px;
-    }
-
-    .ltb-field input[type="color"] {
-      width: 34px;
-      height: 24px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .ltb-field input[type="range"] {
-      width: 90px;
-      accent-color: #ffe259;
-    }
-
-    .ltb-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .ltb-btn {
-      padding: 7px 13px;
-      border-radius: 7px;
-      border: none;
-      background: #ffe259;
-      color: #161306;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .ltb-btn--ghost {
-      background: transparent;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .ltb-output {
-      width: 100%;
-      color: #d7f7c2;
-      font-size: 0.76rem;
-      white-space: pre-wrap;
-      word-break: break-all;
-      background: rgba(0, 0, 0, 0.35);
-      padding: 8px 10px;
-      border-radius: 7px;
     }
 
     @media (max-width: 768px) {
@@ -2726,40 +2629,6 @@
         </div>
       </form>
     </div>
-
-    <div class="live-theme-bar" id="live-theme-bar" aria-label="Full consultation tuner">
-      <div class="ltb-top">
-        <div class="ltb-title">Full Card Tuner (Consultation Only)</div>
-        <div class="ltb-swatches" aria-label="Color presets">
-          <button type="button" class="ltb-swatch" style="background:#ffe259" data-pair="#b88c00,#241b03" title="Gold"></button>
-          <button type="button" class="ltb-swatch" style="background:#8e8e93" data-pair="#3a3a3c,#141416" title="Charcoal"></button>
-          <button type="button" class="ltb-swatch" style="background:#0a84ff" data-pair="#1c4e80,#0d1b2a" title="Blue"></button>
-          <button type="button" class="ltb-swatch" style="background:#30d158" data-pair="#1b5e38,#0c1f14" title="Green"></button>
-          <button type="button" class="ltb-swatch" style="background:#ff3b30" data-pair="#6b1d1d,#1f0b0b" title="Red"></button>
-        </div>
-      </div>
-
-      <div class="ltb-grid">
-        <label class="ltb-field"><span>BG Color 1</span><input type="color" id="t-bg-c1" value="#b88c00" /></label>
-        <label class="ltb-field"><span>BG Color 2</span><input type="color" id="t-bg-c2" value="#241b03" /></label>
-        <label class="ltb-field"><span>Angle</span><input type="range" id="t-bg-angle" min="0" max="360" value="135" /></label>
-        <label class="ltb-field"><span>BG Alpha %</span><input type="range" id="t-bg-alpha" min="20" max="100" value="95" /></label>
-        <label class="ltb-field"><span>Brightness</span><input type="range" id="t-bg-bright" min="65" max="140" value="100" /></label>
-        <label class="ltb-field"><span>Outside Text</span><input type="color" id="t-label" value="#ffe259" /></label>
-        <label class="ltb-field"><span>Input BG</span><input type="color" id="t-input-bg" value="#161512" /></label>
-        <label class="ltb-field"><span>Input Alpha %</span><input type="range" id="t-input-alpha" min="20" max="100" value="92" /></label>
-        <label class="ltb-field"><span>Input Text</span><input type="color" id="t-input-text" value="#ffffff" /></label>
-        <label class="ltb-field"><span>Confidential</span><input type="color" id="t-conf" value="#e6e2d6" /></label>
-        <label class="ltb-field"><span>Extra BG</span><input type="color" id="t-extra-bg" value="#ffe259" /></label>
-        <label class="ltb-field"><span>Extra Text</span><input type="color" id="t-extra-text" value="#161306" /></label>
-      </div>
-
-      <div class="ltb-actions">
-        <button type="button" class="ltb-btn" id="t-copy">Copy CSS</button>
-        <button type="button" class="ltb-btn ltb-btn--ghost" id="t-reset">Reset</button>
-      </div>
-      <code class="ltb-output" id="t-output"></code>
-    </div>
   </section>
 
   <!-- الفوتر الاحترافي -->
@@ -3195,95 +3064,6 @@
         }
       });
     }
-
-    (function () {
-      const card = document.querySelector(".consultation-card");
-      const bar = document.getElementById("live-theme-bar");
-      const output = document.getElementById("t-output");
-      const copyBtn = document.getElementById("t-copy");
-      const resetBtn = document.getElementById("t-reset");
-      if (!card || !bar) return;
-
-      const STORAGE_KEY = "consult_full_tuner_v4";
-
-      const fields = {
-        bgC1: { el: document.getElementById("t-bg-c1"), prop: "--bg-c1", def: "#b88c00" },
-        bgC2: { el: document.getElementById("t-bg-c2"), prop: "--bg-c2", def: "#241b03" },
-        bgAngle: { el: document.getElementById("t-bg-angle"), prop: "--bg-angle", def: "135", unit: "deg" },
-        bgAlpha: { el: document.getElementById("t-bg-alpha"), prop: "--bg-alpha", def: "95", scale: 0.01 },
-        bgBright: { el: document.getElementById("t-bg-bright"), prop: "--bg-bright", def: "100", scale: 0.01 },
-        label: { el: document.getElementById("t-label"), prop: "--label-color", def: "#ffe259" },
-        inputBg: { el: document.getElementById("t-input-bg"), prop: "--input-bg", def: "#161512" },
-        inputAlpha: { el: document.getElementById("t-input-alpha"), prop: "--input-alpha", def: "92", scale: 0.01 },
-        inputText: { el: document.getElementById("t-input-text"), prop: "--input-text", def: "#ffffff" },
-        conf: { el: document.getElementById("t-conf"), prop: "--conf-color", def: "#e6e2d6" },
-        extraBg: { el: document.getElementById("t-extra-bg"), prop: "--extra-bg", def: "#ffe259" },
-        extraText: { el: document.getElementById("t-extra-text"), prop: "--extra-text", def: "#161306" }
-      };
-
-      function applyAll() {
-        const snapshot = {};
-        Object.entries(fields).forEach(([key, cfg]) => {
-          if (!cfg.el) return;
-          const raw = cfg.el.value;
-          snapshot[key] = raw;
-          let val = raw;
-          if (cfg.scale) val = (Number(raw) * cfg.scale).toFixed(2);
-          if (cfg.unit) val = `${raw}${cfg.unit}`;
-          card.style.setProperty(cfg.prop, val);
-        });
-
-        if (output) {
-          output.textContent =
-            `.consultation-card { --bg-c1: ${snapshot.bgC1}; --bg-c2: ${snapshot.bgC2}; ` +
-            `--bg-angle: ${snapshot.bgAngle}deg; --bg-alpha: ${(snapshot.bgAlpha / 100).toFixed(2)}; ` +
-            `--bg-bright: ${(snapshot.bgBright / 100).toFixed(2)}; --label-color: ${snapshot.label}; ` +
-            `--input-bg: ${snapshot.inputBg}; --input-alpha: ${(snapshot.inputAlpha / 100).toFixed(2)}; ` +
-            `--input-text: ${snapshot.inputText}; --conf-color: ${snapshot.conf}; ` +
-            `--extra-bg: ${snapshot.extraBg}; --extra-text: ${snapshot.extraText}; }`;
-        }
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot)); } catch (_e) {}
-      }
-
-      try {
-        localStorage.removeItem("consult_full_tuner");
-        localStorage.removeItem("consult_full_tuner_v2");
-        localStorage.removeItem("consult_full_tuner_v3");
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (saved) {
-          Object.entries(fields).forEach(([key, cfg]) => {
-            if (cfg.el && saved[key] !== undefined) cfg.el.value = saved[key];
-          });
-        }
-      } catch (_e) {}
-
-      Object.values(fields).forEach((cfg) => cfg.el?.addEventListener("input", applyAll));
-
-      bar.querySelectorAll(".ltb-swatch").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const [c1, c2] = (btn.getAttribute("data-pair") || "").split(",");
-          if (fields.bgC1.el && c1) fields.bgC1.el.value = c1;
-          if (fields.bgC2.el && c2) fields.bgC2.el.value = c2;
-          applyAll();
-        });
-      });
-
-      copyBtn?.addEventListener("click", () => {
-        if (!output) return;
-        navigator.clipboard?.writeText(output.textContent || "");
-        copyBtn.textContent = "Copied";
-        setTimeout(() => (copyBtn.textContent = "Copy CSS"), 1200);
-      });
-
-      resetBtn?.addEventListener("click", () => {
-        Object.values(fields).forEach((cfg) => {
-          if (cfg.el) cfg.el.value = cfg.def;
-        });
-        applyAll();
-      });
-
-      applyAll();
-    })();
 
     const extraToggle = document.getElementById("extra-details-toggle");
     const extraPanel = document.getElementById("extra-details-panel");
