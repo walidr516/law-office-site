@@ -2689,7 +2689,7 @@
 
     <div class="consultation-card">
       <div class="consultation-visual">
-        <img src="./images/lady-justice.jpg" alt="Lady Justice" />
+        <img src="./IMG_20261225_110344.jpg" alt="Lady Justice" />
         <div class="consultation-visual-copy">
           <p class="consultation-visual-kicker" data-i18n="cardKicker">Consultation</p>
           <h3 class="consultation-visual-title">
@@ -3253,6 +3253,8 @@
       const resetBtn = document.getElementById("t-reset");
       if (!card || !bar) return;
 
+      const STORAGE_KEY = "consult_full_tuner_v2";
+
       const fields = {
         bgC1: { el: document.getElementById("t-bg-c1"), prop: "--bg-c1", def: "#231d12" },
         bgC2: { el: document.getElementById("t-bg-c2"), prop: "--bg-c2", def: "#12100d" },
@@ -3289,11 +3291,12 @@
             `--input-text: ${snapshot.inputText}; --conf-color: ${snapshot.conf}; ` +
             `--extra-bg: ${snapshot.extraBg}; --extra-text: ${snapshot.extraText}; }`;
         }
-        try { localStorage.setItem("consult_full_tuner", JSON.stringify(snapshot)); } catch (_e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot)); } catch (_e) {}
       }
 
       try {
-        const saved = JSON.parse(localStorage.getItem("consult_full_tuner") || "null");
+        localStorage.removeItem("consult_full_tuner");
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
         if (saved) {
           Object.entries(fields).forEach(([key, cfg]) => {
             if (cfg.el && saved[key] !== undefined) cfg.el.value = saved[key];
