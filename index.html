@@ -17,7 +17,7 @@
       --space-sm: 1rem;
       --space-md: 1.5rem;
       --space-lg: 2.5rem;
-      --ref-width: 1440;
+      --ref-width: 1366;
       --ui-scale: clamp(0.5, calc(100vw / (var(--ref-width) * 1px)), 3);
     }
 
@@ -29,7 +29,8 @@
 
     html {
       scroll-behavior: smooth;
-      font-size: clamp(12px, calc(100vw / 61.25), 48px);
+      font-size: clamp(12px, calc(100vw / 85.375), 48px);
+      overflow-x: clip;
     }
 
     @media (max-width: 768px) {
@@ -43,6 +44,7 @@
       background-color: var(--bg-dark);
       color: var(--text-main);
       line-height: 1.6;
+      overflow-x: clip;
     }
 
     html[dir="rtl"] body {
@@ -1759,16 +1761,17 @@
       }
 
       .consent-item {
-        align-items: center;
+        align-items: flex-start;
         gap: 7px;
-        font-size: 0.72rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        font-size: 0.78rem;
+        line-height: 1.45;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
       }
 
       .consent-item input[type="checkbox"] {
-        margin-top: 0;
+        margin-top: 2px;
         width: 15px;
         height: 15px;
       }
