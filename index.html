@@ -327,7 +327,8 @@
       line-height: 0;
     }
 
-    .hero-bg video {
+    .hero-bg video,
+    .hero-bg img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -2206,7 +2207,8 @@
   </header>
 
   <section class="hero-bg" id="hero-video-section">
-    <video id="bg-video" autoplay muted loop playsinline preload="metadata">
+    <img id="bg-ruler" src="./height_ruler_v2.png" alt="Height ruler 1280x720" loading="eager" decoding="async" />
+    <video id="bg-video" autoplay muted loop playsinline preload="metadata" hidden style="display: none;">
       <source src="./hero_video_4s.mp4" type="video/mp4" />
     </video>
   </section>
@@ -3151,7 +3153,7 @@
     } catch (_e) {}
 
     const bgVideo = document.getElementById("bg-video");
-    if (bgVideo) {
+    if (bgVideo && !bgVideo.hidden) {
       bgVideo.muted = true;
       bgVideo.play().catch(() => {});
     }
