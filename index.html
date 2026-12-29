@@ -318,7 +318,7 @@
     .hero-bg {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 1280 / 450;
       background-color: #050505;
       overflow: hidden;
       z-index: 1;
@@ -2207,9 +2207,8 @@
   </header>
 
   <section class="hero-bg" id="hero-video-section">
-    <img id="bg-ruler" src="./height_ruler_v2.png" alt="Height ruler 1280x720" loading="eager" decoding="async" />
-    <video id="bg-video" autoplay muted loop playsinline preload="metadata" hidden style="display: none;">
-      <source src="./hero_video_4s.mp4" type="video/mp4" />
+    <video id="bg-video" autoplay muted loop playsinline preload="metadata">
+      <source src="./hero_video_4s_1280x450.mp4" type="video/mp4" />
     </video>
   </section>
 
@@ -3153,7 +3152,7 @@
     } catch (_e) {}
 
     const bgVideo = document.getElementById("bg-video");
-    if (bgVideo && !bgVideo.hidden) {
+    if (bgVideo) {
       bgVideo.muted = true;
       bgVideo.play().catch(() => {});
     }
