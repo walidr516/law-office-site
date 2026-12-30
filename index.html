@@ -47,47 +47,7 @@
       overflow-x: clip;
     }
 
-    html[dir="rtl"] body {
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-    }
-
-    html[dir="rtl"] .faq-question {
-      text-align: right;
-    }
-
-    html[dir="rtl"] .quick-contact-menu {
-      right: auto;
-      left: 0;
-    }
-
-    html[dir="rtl"] .footer-links a:hover {
-      transform: translateX(-3px);
-    }
-
-    html[dir="rtl"] .card-num {
-      left: auto;
-      right: 1.125rem;
-    }
-
-    html[dir="rtl"] .legal-modal-body {
-      text-align: right;
-    }
-
-    @media (max-width: 768px) {
-      html[dir="rtl"] .card-num {
-        left: auto;
-        right: 50%;
-        transform: translateX(50%);
-      }
-
-      html[dir="rtl"] .accordion-item.active .card-num {
-        right: 10px;
-        left: auto;
-        transform: none;
-      }
-    }
-
-    /* الهيدر والتنقل */
+    /* Header & Navigation */
     header {
       position: relative;
       background-color: #1c1a17;
@@ -167,28 +127,6 @@
       flex-shrink: 0;
     }
 
-    .lang-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background-color: transparent;
-      color: var(--gold);
-      border: 1.5px solid var(--gold);
-      border-radius: 0.5rem;
-      padding: 0.5rem 0.6875rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 200ms ease, color 200ms ease;
-    }
-
-    .lang-btn:hover {
-      background-color: var(--gold);
-      color: #181715;
-    }
-
     .cta-btn {
       display: inline-flex;
       align-items: center;
@@ -245,11 +183,6 @@
 
       .brand-name {
         font-size: 0.92rem;
-      }
-
-      .lang-btn {
-        font-size: 0.72rem;
-        padding: 6px 8px;
       }
 
       .cta-btn {
@@ -314,7 +247,7 @@
       }
     }
 
-    /* فيديو الخلفية — ملاءمة كاملة للطول وتظليل ناعم للجوانب */
+    /* Hero video — full vertical fit + soft edge blending */
     .hero-bg {
       position: relative;
       width: 100%;
@@ -382,7 +315,7 @@
       }
     }
 
-    /* قسم عرض الخدمات القانونية */
+    /* Practice Areas */
     .practice-section {
       max-width: 78rem;
       margin: var(--space-lg) auto var(--space-md);
@@ -720,7 +653,7 @@
       }
     }
 
-    /* قسم فريق العمل */
+    /* Team */
     .team-section {
       max-width: 78rem;
       margin: var(--space-lg) auto var(--space-md);
@@ -879,7 +812,7 @@
       }
     }
 
-    /* قسم المكاتب / الفروع */
+    /* Locations */
     .locations-section {
       max-width: 78rem;
       margin: var(--space-lg) auto var(--space-md);
@@ -1178,7 +1111,7 @@
       }
     }
 
-    /* قسم الأسئلة الشائعة */
+    /* FAQ */
     .faq-section {
       max-width: 78rem;
       margin: var(--space-lg) auto var(--space-md);
@@ -1300,7 +1233,7 @@
       }
     }
 
-    /* قسم التواصل وحجز الاستشارة */
+    /* Consultation Form */
     .consultation-section {
       max-width: 78rem;
       margin: var(--space-lg) auto var(--space-lg);
@@ -1451,7 +1384,6 @@
       display: block;
     }
 
-    /* بطاقة الاستشارة الذهبية + ومضتان ثابتتان يمين ويسار */
     .consultation-card {
       position: relative;
       isolation: isolate;
@@ -1582,7 +1514,6 @@
       color: rgba(11, 11, 12, 0.72);
     }
 
-    /* Honeypot مخفي بالكامل ضد السبام */
     .hp-field {
       position: absolute;
       left: -9999px;
@@ -1839,7 +1770,7 @@
       }
     }
 
-    /* الفوتر الاحترافي */
+    /* Footer */
     .site-footer {
       position: relative;
       background:
@@ -2080,7 +2011,7 @@
       line-height: 1.55;
     }
 
-    /* نافذة منبثقة (Modal) لسياسة الخصوصية وشروط الاستخدام */
+    /* Legal Modal */
     .legal-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -2219,20 +2150,19 @@
     <nav class="nav-container">
       <a href="#home" class="brand">
         <span class="brand-logo">LO</span>
-        <span class="brand-name" data-i18n="brandName">Law Office</span>
+        <span class="brand-name">Law Office</span>
       </a>
 
       <ul class="nav-links" id="nav-links">
-        <li><a href="#home" data-i18n="navHome">Home</a></li>
-        <li><a href="#practice-heading" data-i18n="navServices">Services</a></li>
-        <li><a href="#team" data-i18n="navTeam">Team</a></li>
-        <li><a href="#locations" data-i18n="navLocations">Locations</a></li>
-        <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
-        <li><a href="#contact-consultation" data-i18n="navContact">Contact</a></li>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#practice-heading">Services</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#locations">Locations</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact-consultation">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">العربية</button>
         <a href="#contact-consultation" class="cta-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
@@ -2245,7 +2175,7 @@
             <circle cx="8" cy="18" r="1" fill="currentColor" stroke="none"></circle>
             <circle cx="12" cy="18" r="1" fill="currentColor" stroke="none"></circle>
           </svg>
-          <span data-i18n="bookCta">Book Consultation</span>
+          <span>Book Consultation</span>
         </a>
         <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
       </div>
@@ -2259,23 +2189,23 @@
   </section>
 
   <section class="practice-section" aria-labelledby="practice-heading">
-    <p class="section-eyebrow" data-i18n="practiceEyebrow">Practice Areas</p>
+    <p class="section-eyebrow">Practice Areas</p>
     <h2 class="section-heading" id="practice-heading">
-      <span data-i18n="practiceHeadingBefore">How we can</span>
-      <span class="accent-word" data-i18n="practiceHeadingAccent">help</span><span class="heading-dot">.</span>
+      <span>How we can</span>
+      <span class="accent-word">help</span><span class="heading-dot">.</span>
     </h2>
-    <p class="practice-hint" data-i18n="practiceHint">Hover to explore</p>
+    <p class="practice-hint">Hover to explore</p>
 
     <div class="accordion-row" id="accordion-row">
       <div class="accordion-item active" role="button" tabindex="0" aria-expanded="true">
         <span class="card-num">01</span>
         <img src="./images/1797585588249.webp" alt="Immigration" loading="eager" decoding="async" />
         <div class="card-meta">
-          <h3 class="card-title" data-i18n="pa1Title">Immigration</h3>
+          <h3 class="card-title">Immigration</h3>
           <div class="card-tags">
-            <span data-i18n="pa1Tag1">Family</span>
-            <span data-i18n="pa1Tag2">Green Cards</span>
-            <span data-i18n="pa1Tag3">Citizenship</span>
+            <span>Family</span>
+            <span>Green Cards</span>
+            <span>Citizenship</span>
           </div>
         </div>
       </div>
@@ -2284,11 +2214,11 @@
         <span class="card-num">02</span>
         <img src="./images/1797585715823.webp" alt="Estate &amp; Probate" loading="lazy" decoding="async" />
         <div class="card-meta">
-          <h3 class="card-title" data-i18n="pa2Title">Estate &amp; Probate</h3>
+          <h3 class="card-title">Estate &amp; Probate</h3>
           <div class="card-tags">
-            <span data-i18n="pa2Tag1">Wills</span>
-            <span data-i18n="pa2Tag2">Trusts</span>
-            <span data-i18n="pa2Tag3">Probate</span>
+            <span>Wills</span>
+            <span>Trusts</span>
+            <span>Probate</span>
           </div>
         </div>
       </div>
@@ -2297,11 +2227,11 @@
         <span class="card-num">03</span>
         <img src="./images/1797585765797.webp" alt="Real Estate" loading="lazy" decoding="async" />
         <div class="card-meta">
-          <h3 class="card-title" data-i18n="pa3Title">Real Estate</h3>
+          <h3 class="card-title">Real Estate</h3>
           <div class="card-tags">
-            <span data-i18n="pa3Tag1">Purchases</span>
-            <span data-i18n="pa3Tag2">Sales</span>
-            <span data-i18n="pa3Tag3">Disputes</span>
+            <span>Purchases</span>
+            <span>Sales</span>
+            <span>Disputes</span>
           </div>
         </div>
       </div>
@@ -2310,11 +2240,11 @@
         <span class="card-num">04</span>
         <img src="./images/1797585817680.webp" alt="Business Law" loading="lazy" decoding="async" />
         <div class="card-meta">
-          <h3 class="card-title" data-i18n="pa4Title">Business Law</h3>
+          <h3 class="card-title">Business Law</h3>
           <div class="card-tags">
-            <span data-i18n="pa4Tag1">Formation</span>
-            <span data-i18n="pa4Tag2">Contracts</span>
-            <span data-i18n="pa4Tag3">Disputes</span>
+            <span>Formation</span>
+            <span>Contracts</span>
+            <span>Disputes</span>
           </div>
         </div>
       </div>
@@ -2323,11 +2253,11 @@
         <span class="card-num">05</span>
         <img src="./images/1797586347424.webp" alt="Personal Injury" loading="lazy" decoding="async" />
         <div class="card-meta">
-          <h3 class="card-title" data-i18n="pa5Title">Personal Injury</h3>
+          <h3 class="card-title">Personal Injury</h3>
           <div class="card-tags">
-            <span data-i18n="pa5Tag1">Car crashes</span>
-            <span data-i18n="pa5Tag2">Falls</span>
-            <span data-i18n="pa5Tag3">Injuries</span>
+            <span>Car crashes</span>
+            <span>Falls</span>
+            <span>Injuries</span>
           </div>
         </div>
       </div>
@@ -2335,10 +2265,10 @@
   </section>
 
   <section class="team-section" id="team" aria-labelledby="team-heading">
-    <p class="section-eyebrow" data-i18n="teamEyebrow">Our Attorneys</p>
+    <p class="section-eyebrow">Our Attorneys</p>
     <h2 class="section-heading" id="team-heading">
-      <span data-i18n="teamHeadingBefore">Meet the</span>
-      <span class="accent-word accent-word--full" data-i18n="teamHeadingAccent">team</span><span class="heading-dot">.</span>
+      <span>Meet the</span>
+      <span class="accent-word accent-word--full">team</span><span class="heading-dot">.</span>
     </h2>
 
     <div class="team-grid">
@@ -2348,9 +2278,9 @@
         </div>
         <div class="team-body">
           <h3 class="team-name">Arthur Bennett</h3>
-          <p class="team-role" data-i18n="t1Role">Managing Attorney</p>
+          <p class="team-role">Managing Attorney</p>
           <div class="team-footer">
-            <span class="team-specialty" data-i18n="pa1Title">Immigration</span>
+            <span class="team-specialty">Immigration</span>
             <a href="#contact-consultation" class="team-arrow" aria-label="Contact Arthur Bennett">→</a>
           </div>
         </div>
@@ -2362,9 +2292,9 @@
         </div>
         <div class="team-body">
           <h3 class="team-name">Kenneth Sato</h3>
-          <p class="team-role" data-i18n="t2Role">Senior Partner</p>
+          <p class="team-role">Senior Partner</p>
           <div class="team-footer">
-            <span class="team-specialty" data-i18n="pa4Title">Business Law</span>
+            <span class="team-specialty">Business Law</span>
             <a href="#contact-consultation" class="team-arrow" aria-label="Contact Kenneth Sato">→</a>
           </div>
         </div>
@@ -2376,9 +2306,9 @@
         </div>
         <div class="team-body">
           <h3 class="team-name">Camila Reyes</h3>
-          <p class="team-role" data-i18n="t3Role">Senior Attorney</p>
+          <p class="team-role">Senior Attorney</p>
           <div class="team-footer">
-            <span class="team-specialty" data-i18n="pa3Title">Real Estate</span>
+            <span class="team-specialty">Real Estate</span>
             <a href="#contact-consultation" class="team-arrow" aria-label="Contact Camila Reyes">→</a>
           </div>
         </div>
@@ -2390,9 +2320,9 @@
         </div>
         <div class="team-body">
           <h3 class="team-name">Devon Brooks</h3>
-          <p class="team-role" data-i18n="t4Role">Commercial Counsel</p>
+          <p class="team-role">Commercial Counsel</p>
           <div class="team-footer">
-            <span class="team-specialty" data-i18n="pa5Title">Personal Injury</span>
+            <span class="team-specialty">Personal Injury</span>
             <a href="#contact-consultation" class="team-arrow" aria-label="Contact Devon Brooks">→</a>
           </div>
         </div>
@@ -2403,10 +2333,10 @@
   <section class="locations-section" id="locations" aria-labelledby="locations-heading">
     <div class="locations-header">
       <div>
-        <p class="section-eyebrow" data-i18n="locEyebrow">Locations</p>
+        <p class="section-eyebrow">Locations</p>
         <h2 class="section-heading" id="locations-heading">
-          <span data-i18n="locHeadingBefore">Our</span>
-          <span class="accent-word accent-word--full" data-i18n="locHeadingAccent">offices</span><span class="heading-dot">.</span>
+          <span>Our</span>
+          <span class="accent-word accent-word--full">offices</span><span class="heading-dot">.</span>
         </h2>
       </div>
       <div class="locations-controls">
@@ -2421,24 +2351,24 @@
           <div class="loc-face loc-front">
             <div class="loc-top">
               <span class="loc-num">01</span>
-              <span class="loc-badge" data-i18n="locMainBadge">Main Office</span>
+              <span class="loc-badge">Main Office</span>
             </div>
             <div class="loc-city-wrap">
-              <h3 class="loc-city" data-i18n="cityDallas">Dallas</h3>
-              <span class="loc-state" data-i18n="stateTX">Texas</span>
+              <h3 class="loc-city">Dallas</h3>
+              <span class="loc-state">Texas</span>
             </div>
-            <div class="loc-flip-hint"><span data-i18n="tapDetails">Tap for details</span> <span>↻</span></div>
+            <div class="loc-flip-hint"><span>Tap for details</span> <span>↻</span></div>
           </div>
           <div class="loc-face loc-back">
-            <h3 class="loc-back-title" data-i18n="officeDallas">Dallas Office</h3>
+            <h3 class="loc-back-title">Dallas Office</h3>
             <div class="loc-details">
-              <p><strong data-i18n="lblAddress">Address</strong>12801 N Central Expy, Suite 1100<br />Dallas, TX 75243</p>
-              <p><strong data-i18n="lblPhone">Phone</strong><a href="tel:+14695550142">(469) 555-0142</a></p>
-              <p><strong data-i18n="lblHours">Hours</strong>Mon–Fri: 8:30 AM – 5:30 PM</p>
+              <p><strong>Address</strong>12801 N Central Expy, Suite 1100<br />Dallas, TX 75243</p>
+              <p><strong>Phone</strong><a href="tel:+14695550142">(469) 555-0142</a></p>
+              <p><strong>Hours</strong>Mon–Fri: 8:30 AM – 5:30 PM</p>
             </div>
             <div class="loc-back-actions">
-              <a href="https://maps.google.com/?q=Dallas,TX" target="_blank" rel="noopener" class="loc-dir-link" data-i18n="directions">Directions →</a>
-              <span class="loc-return" data-i18n="tapFlipBack">Tap to flip back ↺</span>
+              <a href="https://maps.google.com/?q=Dallas,TX" target="_blank" rel="noopener" class="loc-dir-link">Directions →</a>
+              <span class="loc-return">Tap to flip back ↺</span>
             </div>
           </div>
         </div>
@@ -2449,24 +2379,24 @@
           <div class="loc-face loc-front">
             <div class="loc-top">
               <span class="loc-num">02</span>
-              <span class="loc-badge" data-i18n="locBranchBadge">Branch</span>
+              <span class="loc-badge">Branch</span>
             </div>
             <div class="loc-city-wrap">
-              <h3 class="loc-city" data-i18n="cityLA">Los Angeles</h3>
-              <span class="loc-state" data-i18n="stateCA">California</span>
+              <h3 class="loc-city">Los Angeles</h3>
+              <span class="loc-state">California</span>
             </div>
-            <div class="loc-flip-hint"><span data-i18n="tapDetails">Tap for details</span> <span>↻</span></div>
+            <div class="loc-flip-hint"><span>Tap for details</span> <span>↻</span></div>
           </div>
           <div class="loc-face loc-back">
-            <h3 class="loc-back-title" data-i18n="officeLA">Los Angeles Office</h3>
+            <h3 class="loc-back-title">Los Angeles Office</h3>
             <div class="loc-details">
-              <p><strong data-i18n="lblAddress">Address</strong>350 S Grand Ave, Suite 1800<br />Los Angeles, CA 90071</p>
-              <p><strong data-i18n="lblPhone">Phone</strong><a href="tel:+12135550198">(213) 555-0198</a></p>
-              <p><strong data-i18n="lblHours">Hours</strong>Mon–Fri: 9:00 AM – 5:00 PM</p>
+              <p><strong>Address</strong>350 S Grand Ave, Suite 1800<br />Los Angeles, CA 90071</p>
+              <p><strong>Phone</strong><a href="tel:+12135550198">(213) 555-0198</a></p>
+              <p><strong>Hours</strong>Mon–Fri: 9:00 AM – 5:00 PM</p>
             </div>
             <div class="loc-back-actions">
-              <a href="https://maps.google.com/?q=Los+Angeles,CA" target="_blank" rel="noopener" class="loc-dir-link" data-i18n="directions">Directions →</a>
-              <span class="loc-return" data-i18n="tapFlipBack">Tap to flip back ↺</span>
+              <a href="https://maps.google.com/?q=Los+Angeles,CA" target="_blank" rel="noopener" class="loc-dir-link">Directions →</a>
+              <span class="loc-return">Tap to flip back ↺</span>
             </div>
           </div>
         </div>
@@ -2477,24 +2407,24 @@
           <div class="loc-face loc-front">
             <div class="loc-top">
               <span class="loc-num">03</span>
-              <span class="loc-badge" data-i18n="locBranchBadge">Branch</span>
+              <span class="loc-badge">Branch</span>
             </div>
             <div class="loc-city-wrap">
-              <h3 class="loc-city" data-i18n="cityNY">New York</h3>
-              <span class="loc-state" data-i18n="stateNY">New York</span>
+              <h3 class="loc-city">New York</h3>
+              <span class="loc-state">New York</span>
             </div>
-            <div class="loc-flip-hint"><span data-i18n="tapDetails">Tap for details</span> <span>↻</span></div>
+            <div class="loc-flip-hint"><span>Tap for details</span> <span>↻</span></div>
           </div>
           <div class="loc-face loc-back">
-            <h3 class="loc-back-title" data-i18n="officeNY">New York Office</h3>
+            <h3 class="loc-back-title">New York Office</h3>
             <div class="loc-details">
-              <p><strong data-i18n="lblAddress">Address</strong>405 Lexington Ave, Suite 2600<br />New York, NY 10174</p>
-              <p><strong data-i18n="lblPhone">Phone</strong><a href="tel:+12125550164">(212) 555-0164</a></p>
-              <p><strong data-i18n="lblHours">Hours</strong>Mon–Fri: 9:00 AM – 5:30 PM</p>
+              <p><strong>Address</strong>405 Lexington Ave, Suite 2600<br />New York, NY 10174</p>
+              <p><strong>Phone</strong><a href="tel:+12125550164">(212) 555-0164</a></p>
+              <p><strong>Hours</strong>Mon–Fri: 9:00 AM – 5:30 PM</p>
             </div>
             <div class="loc-back-actions">
-              <a href="https://maps.google.com/?q=New+York,NY" target="_blank" rel="noopener" class="loc-dir-link" data-i18n="directions">Directions →</a>
-              <span class="loc-return" data-i18n="tapFlipBack">Tap to flip back ↺</span>
+              <a href="https://maps.google.com/?q=New+York,NY" target="_blank" rel="noopener" class="loc-dir-link">Directions →</a>
+              <span class="loc-return">Tap to flip back ↺</span>
             </div>
           </div>
         </div>
@@ -2505,24 +2435,24 @@
           <div class="loc-face loc-front">
             <div class="loc-top">
               <span class="loc-num">04</span>
-              <span class="loc-badge" data-i18n="locApptBadge">By Appt</span>
+              <span class="loc-badge">By Appt</span>
             </div>
             <div class="loc-city-wrap">
-              <h3 class="loc-city" data-i18n="cityCHI">Chicago</h3>
-              <span class="loc-state" data-i18n="stateIL">Illinois</span>
+              <h3 class="loc-city">Chicago</h3>
+              <span class="loc-state">Illinois</span>
             </div>
-            <div class="loc-flip-hint"><span data-i18n="tapDetails">Tap for details</span> <span>↻</span></div>
+            <div class="loc-flip-hint"><span>Tap for details</span> <span>↻</span></div>
           </div>
           <div class="loc-face loc-back">
-            <h3 class="loc-back-title" data-i18n="officeCHI">Chicago Office</h3>
+            <h3 class="loc-back-title">Chicago Office</h3>
             <div class="loc-details">
-              <p><strong data-i18n="lblAddress">Address</strong>233 S Wacker Dr, Suite 2100<br />Chicago, IL 60606</p>
-              <p><strong data-i18n="lblPhone">Phone</strong><a href="tel:+13125550129">(312) 555-0129</a></p>
-              <p><strong data-i18n="lblHours">Hours</strong><span data-i18n="byAppt">By Appointment Only</span></p>
+              <p><strong>Address</strong>233 S Wacker Dr, Suite 2100<br />Chicago, IL 60606</p>
+              <p><strong>Phone</strong><a href="tel:+13125550129">(312) 555-0129</a></p>
+              <p><strong>Hours</strong>By Appointment Only</p>
             </div>
             <div class="loc-back-actions">
-              <a href="https://maps.google.com/?q=Chicago,IL" target="_blank" rel="noopener" class="loc-dir-link" data-i18n="directions">Directions →</a>
-              <span class="loc-return" data-i18n="tapFlipBack">Tap to flip back ↺</span>
+              <a href="https://maps.google.com/?q=Chicago,IL" target="_blank" rel="noopener" class="loc-dir-link">Directions →</a>
+              <span class="loc-return">Tap to flip back ↺</span>
             </div>
           </div>
         </div>
@@ -2533,24 +2463,24 @@
           <div class="loc-face loc-front">
             <div class="loc-top">
               <span class="loc-num">05</span>
-              <span class="loc-badge" data-i18n="locApptBadge">By Appt</span>
+              <span class="loc-badge">By Appt</span>
             </div>
             <div class="loc-city-wrap">
-              <h3 class="loc-city" data-i18n="cityMIA">Miami</h3>
-              <span class="loc-state" data-i18n="stateFL">Florida</span>
+              <h3 class="loc-city">Miami</h3>
+              <span class="loc-state">Florida</span>
             </div>
-            <div class="loc-flip-hint"><span data-i18n="tapDetails">Tap for details</span> <span>↻</span></div>
+            <div class="loc-flip-hint"><span>Tap for details</span> <span>↻</span></div>
           </div>
           <div class="loc-face loc-back">
-            <h3 class="loc-back-title" data-i18n="officeMIA">Miami Office</h3>
+            <h3 class="loc-back-title">Miami Office</h3>
             <div class="loc-details">
-              <p><strong data-i18n="lblAddress">Address</strong>1450 Brickell Ave, Suite 1900<br />Miami, FL 33131</p>
-              <p><strong data-i18n="lblPhone">Phone</strong><a href="tel:+13055550175">(305) 555-0175</a></p>
-              <p><strong data-i18n="lblHours">Hours</strong><span data-i18n="byAppt">By Appointment Only</span></p>
+              <p><strong>Address</strong>1450 Brickell Ave, Suite 1900<br />Miami, FL 33131</p>
+              <p><strong>Phone</strong><a href="tel:+13055550175">(305) 555-0175</a></p>
+              <p><strong>Hours</strong>By Appointment Only</p>
             </div>
             <div class="loc-back-actions">
-              <a href="https://maps.google.com/?q=Miami,FL" target="_blank" rel="noopener" class="loc-dir-link" data-i18n="directions">Directions →</a>
-              <span class="loc-return" data-i18n="tapFlipBack">Tap to flip back ↺</span>
+              <a href="https://maps.google.com/?q=Miami,FL" target="_blank" rel="noopener" class="loc-dir-link">Directions →</a>
+              <span class="loc-return">Tap to flip back ↺</span>
             </div>
           </div>
         </div>
@@ -2559,20 +2489,20 @@
   </section>
 
   <section class="faq-section" id="faq" aria-labelledby="faq-heading">
-    <p class="section-eyebrow" data-i18n="faqEyebrow">FAQ</p>
+    <p class="section-eyebrow">FAQ</p>
     <h2 class="section-heading" id="faq-heading">
-      <span data-i18n="faqHeadingBefore">Common</span>
-      <span class="accent-word accent-word--full" data-i18n="faqHeadingAccent">questions</span><span class="heading-dot">.</span>
+      <span>Common</span>
+      <span class="accent-word accent-word--full">questions</span><span class="heading-dot">.</span>
     </h2>
 
     <div class="faq-list" id="faq-list">
       <div class="faq-item">
         <button class="faq-question" type="button" aria-expanded="false">
-          <span data-i18n="faqQ1">How do I schedule a consultation?</span>
+          <span>How do I schedule a consultation?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
         <div class="faq-answer">
-          <div class="faq-answer-inner" data-i18n="faqA1">
+          <div class="faq-answer-inner">
             Use the Book Consultation button at the top of the page or reach out directly to your nearest branch listed in the Locations section to request a convenient time.
           </div>
         </div>
@@ -2580,11 +2510,11 @@
 
       <div class="faq-item">
         <button class="faq-question" type="button" aria-expanded="false">
-          <span data-i18n="faqQ2">Is the initial consultation free?</span>
+          <span>Is the initial consultation free?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
         <div class="faq-answer">
-          <div class="faq-answer-inner" data-i18n="faqA2">
+          <div class="faq-answer-inner">
             Consultation terms vary by practice area and case complexity. During booking, our team will clearly confirm whether your first review is complimentary or billed at a flat rate.
           </div>
         </div>
@@ -2592,11 +2522,11 @@
 
       <div class="faq-item">
         <button class="faq-question" type="button" aria-expanded="false">
-          <span data-i18n="faqQ3">What documents should I bring to the first meeting?</span>
+          <span>What documents should I bring to the first meeting?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
         <div class="faq-answer">
-          <div class="faq-answer-inner" data-i18n="faqA3">
+          <div class="faq-answer-inner">
             Please bring a valid photo ID along with any relevant contracts, court notices, correspondence, or official records related to your matter so your attorney can give accurate guidance.
           </div>
         </div>
@@ -2604,11 +2534,11 @@
 
       <div class="faq-item">
         <button class="faq-question" type="button" aria-expanded="false">
-          <span data-i18n="faqQ4">Can you handle cases remotely or across multiple offices?</span>
+          <span>Can you handle cases remotely or across multiple offices?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
         <div class="faq-answer">
-          <div class="faq-answer-inner" data-i18n="faqA4">
+          <div class="faq-answer-inner">
             Yes. In addition to in-person appointments at the offices listed above, we offer secure video and phone consultations for clients who prefer remote follow-up.
           </div>
         </div>
@@ -2616,30 +2546,30 @@
 
       <div class="faq-item">
         <button class="faq-question" type="button" aria-expanded="false">
-          <span data-i18n="faqQ5">How are legal fees structured?</span>
+          <span>How are legal fees structured?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
         <div class="faq-answer">
-          <div class="faq-answer-inner" data-i18n="faqA5">
+          <div class="faq-answer-inner">
             Depending on the type of case, fees may be structured as a flat fee, an hourly rate, or a contingency arrangement. All terms are provided clearly in writing before work begins.
           </div>
         </div>
       </div>
     </div>
 
-    <p class="faq-disclaimer" data-i18n="faqDisclaimer">General information only; does not constitute legal advice or establish an attorney-client relationship.</p>
+    <p class="faq-disclaimer">General information only; does not constitute legal advice or establish an attorney-client relationship.</p>
   </section>
 
-  <!-- قسم التواصل وحجز الاستشارة -->
+  <!-- Contact & Consultation -->
   <section class="consultation-section" id="contact-consultation" aria-labelledby="consultation-heading">
     <div class="consultation-header">
       <div class="consultation-header-left">
-        <p class="section-eyebrow" data-i18n="contactEyebrow">Contact</p>
+        <p class="section-eyebrow">Contact</p>
         <h2 class="section-heading" id="consultation-heading">
-          <span data-i18n="contactHeadingBefore">Let’s</span>
-          <span class="accent-word accent-word--full" data-i18n="contactHeadingAccent">talk</span><span class="heading-dot">.</span>
+          <span>Let’s</span>
+          <span class="accent-word accent-word--full">talk</span><span class="heading-dot">.</span>
         </h2>
-        <p class="consultation-sub" data-i18n="contactSub">Confidential, no obligation.<br />We typically respond within one business day.</p>
+        <p class="consultation-sub">Confidential, no obligation.<br />We typically respond within one business day.</p>
       </div>
 
       <div class="quick-contact-wrap" id="quick-contact-wrap">
@@ -2666,7 +2596,7 @@
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
               </svg>
             </span>
-            <span><span data-i18n="qcCall">Call Us</span><small>(469) 555-0142</small></span>
+            <span><span>Call Us</span><small>(469) 555-0142</small></span>
           </a>
 
           <a href="https://wa.me/14695550142" target="_blank" rel="noopener" class="qc-item" role="menuitem">
@@ -2675,7 +2605,7 @@
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
             </span>
-            <span><span data-i18n="qcWhatsApp">WhatsApp</span><small data-i18n="qcWhatsAppSub">Instant messaging</small></span>
+            <span><span>WhatsApp</span><small>Instant messaging</small></span>
           </a>
 
           <a href="sms:+14695550142" class="qc-item" role="menuitem">
@@ -2684,7 +2614,7 @@
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
               </svg>
             </span>
-            <span><span data-i18n="qcSms">Text / SMS</span><small data-i18n="qcSmsSub">Send a quick message</small></span>
+            <span><span>Text / SMS</span><small>Send a quick message</small></span>
           </a>
 
           <a href="mailto:info@example.com" class="qc-item" role="menuitem">
@@ -2694,7 +2624,7 @@
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
               </svg>
             </span>
-            <span><span data-i18n="qcEmail">Email</span><small>info@example.com</small></span>
+            <span><span>Email</span><small>info@example.com</small></span>
           </a>
 
           <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="qc-item" role="menuitem">
@@ -2705,7 +2635,7 @@
                 <circle cx="4" cy="4" r="2"></circle>
               </svg>
             </span>
-            <span><span data-i18n="qcLinkedIn">LinkedIn</span><small data-i18n="qcLinkedInSub">Firm profile</small></span>
+            <span><span>LinkedIn</span><small>Firm profile</small></span>
           </a>
 
           <a href="https://maps.google.com/?q=Dallas,TX" target="_blank" rel="noopener" class="qc-item" role="menuitem">
@@ -2715,7 +2645,7 @@
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
             </span>
-            <span><span data-i18n="qcDir">Directions</span><small data-i18n="qcDirSub">Open in Maps</small></span>
+            <span><span>Directions</span><small>Open in Maps</small></span>
           </a>
         </div>
       </div>
@@ -2723,41 +2653,39 @@
 
     <div class="consultation-card">
       <form id="consultation-form" action="https://formspree.io/f/xaejaezy" method="POST">
-        <!-- Honeypot مخفي بالكامل ضد السبام -->
         <div class="hp-field" aria-hidden="true">
           <label for="gotcha-field">Leave empty</label>
           <input type="text" id="gotcha-field" name="_gotcha" tabindex="-1" autocomplete="off" />
         </div>
 
-        <!-- حقل مدمج لرقم الهاتف الكامل -->
         <input type="hidden" id="full-phone" name="fullPhone" value="" />
 
         <div class="form-grid">
           <div class="form-group">
-            <label for="full-name" data-i18n="lblFullName">Full Name *</label>
+            <label for="full-name">Full Name *</label>
             <input class="form-control" type="text" id="full-name" name="fullName" placeholder="John Miller" required />
           </div>
 
           <div class="form-group">
-            <label for="practice-area" data-i18n="lblPracticeArea">Practice Area *</label>
+            <label for="practice-area">Practice Area *</label>
             <select class="form-control" id="practice-area" name="practiceArea" required>
-              <option value="" disabled selected data-i18n="optSelectArea">Select a practice area...</option>
-              <option value="Immigration" data-i18n="pa1Title">Immigration</option>
-              <option value="Estate & Probate" data-i18n="pa2Title">Estate &amp; Probate</option>
-              <option value="Real Estate" data-i18n="pa3Title">Real Estate</option>
-              <option value="Business Law" data-i18n="pa4Title">Business Law</option>
-              <option value="Personal Injury" data-i18n="pa5Title">Personal Injury</option>
-              <option value="Other" data-i18n="optOther">Other Legal Matter</option>
+              <option value="" disabled selected>Select a practice area...</option>
+              <option value="Immigration">Immigration</option>
+              <option value="Estate & Probate">Estate &amp; Probate</option>
+              <option value="Real Estate">Real Estate</option>
+              <option value="Business Law">Business Law</option>
+              <option value="Personal Injury">Personal Injury</option>
+              <option value="Other">Other Legal Matter</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="email" data-i18n="lblEmail">Email Address *</label>
+            <label for="email">Email Address *</label>
             <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" required />
           </div>
 
           <div class="form-group">
-            <label for="phone" data-i18n="lblPhoneForm">Phone Number *</label>
+            <label for="phone">Phone Number *</label>
             <div class="phone-row">
               <div class="country-code-wrap">
                 <span class="country-plus" aria-hidden="true">+</span>
@@ -2768,52 +2696,52 @@
           </div>
 
           <div class="form-group form-group--full">
-            <label for="case-description" data-i18n="lblDesc">Brief Description</label>
+            <label for="case-description">Brief Description</label>
             <textarea class="form-control" id="case-description" name="caseDescription" placeholder="Briefly describe your legal matter..."></textarea>
           </div>
         </div>
 
         <div class="extra-details-wrap">
           <button type="button" class="extra-details-btn" id="extra-details-toggle" aria-expanded="false" aria-controls="extra-details-panel">
-            <span data-i18n="addCaseDetails">Add case details (optional)</span>
+            <span>Add case details (optional)</span>
             <span class="extra-details-btn-arrow" aria-hidden="true">▼</span>
           </button>
 
           <div class="extra-details-panel" id="extra-details-panel">
             <div class="form-grid">
               <div class="form-group">
-                <label for="city-state" data-i18n="lblCityState">City &amp; State</label>
+                <label for="city-state">City &amp; State</label>
                 <input class="form-control" type="text" id="city-state" name="cityState" placeholder="Dallas, TX" />
               </div>
 
               <div class="form-group">
-                <label for="incident-date" data-i18n="lblDate">Date of Incident</label>
+                <label for="incident-date">Date of Incident</label>
                 <input class="form-control" type="date" id="incident-date" name="incidentDate" />
               </div>
 
               <div class="form-group">
-                <label for="contact-method" data-i18n="lblContactMethod">Preferred Contact Method</label>
+                <label for="contact-method">Preferred Contact Method</label>
                 <select class="form-control" id="contact-method" name="contactMethod">
-                  <option value="" selected data-i18n="optAny">Any method</option>
-                  <option value="Phone" data-i18n="optPhone">Phone Call</option>
-                  <option value="WhatsApp" data-i18n="qcWhatsApp">WhatsApp</option>
-                  <option value="SMS" data-i18n="qcSms">Text / SMS</option>
-                  <option value="Email" data-i18n="qcEmail">Email</option>
+                  <option value="" selected>Any method</option>
+                  <option value="Phone">Phone Call</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="SMS">Text / SMS</option>
+                  <option value="Email">Email</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label for="best-time" data-i18n="lblBestTime">Best Time to Reach You</label>
+                <label for="best-time">Best Time to Reach You</label>
                 <select class="form-control" id="best-time" name="bestTime">
-                  <option value="" selected data-i18n="optAnyTime">Anytime</option>
-                  <option value="Morning" data-i18n="optMorning">Morning (8 AM – 12 PM)</option>
-                  <option value="Afternoon" data-i18n="optAfternoon">Afternoon (12 PM – 5 PM)</option>
-                  <option value="Evening" data-i18n="optEvening">Evening (After 5 PM)</option>
+                  <option value="" selected>Anytime</option>
+                  <option value="Morning">Morning (8 AM – 12 PM)</option>
+                  <option value="Afternoon">Afternoon (12 PM – 5 PM)</option>
+                  <option value="Evening">Evening (After 5 PM)</option>
                 </select>
               </div>
 
               <div class="form-group form-group--full">
-                <label for="case-ref" data-i18n="lblCaseRef">Existing Case / Reference Number</label>
+                <label for="case-ref">Existing Case / Reference Number</label>
                 <input class="form-control" type="text" id="case-ref" name="caseRef" placeholder="Optional" />
               </div>
             </div>
@@ -2823,13 +2751,13 @@
         <div class="consent-list">
           <label class="consent-item">
             <input type="checkbox" id="consent-terms" name="consentTerms" required />
-            <span data-i18n="consentTerms">I understand this does not establish an attorney-client relationship and agree to the privacy terms. *</span>
+            <span>I understand this does not establish an attorney-client relationship and agree to the privacy terms. *</span>
           </label>
         </div>
 
         <div class="form-footer-row">
-          <button class="submit-btn" type="submit" data-i18n="submitBtn">Request Consultation →</button>
-          <p class="submit-note" data-i18n="submitNote">100% confidential — your information is never shared.</p>
+          <button class="submit-btn" type="submit">Request Consultation →</button>
+          <p class="submit-note">100% confidential — your information is never shared.</p>
         </div>
 
         <div class="form-status" id="form-success" role="status" aria-live="polite"></div>
@@ -2837,17 +2765,17 @@
     </div>
   </section>
 
-  <!-- الفوتر الاحترافي -->
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-cta-strip">
         <div>
-          <p class="footer-cta-eyebrow" data-i18n="footerEyebrow">Direct Legal Counsel</p>
-          <h2 class="footer-cta-title" data-i18n="footerTitle">Need clarity on your next legal step?</h2>
+          <p class="footer-cta-eyebrow">Direct Legal Counsel</p>
+          <h2 class="footer-cta-title">Need clarity on your next legal step?</h2>
         </div>
         <div class="footer-cta-actions">
-          <a href="#contact-consultation" class="cta-btn" data-i18n="submitBtn">Request Consultation →</a>
-          <a href="tel:+14695550142" class="footer-ghost-btn" data-i18n="footerCall">Call (469) 555-0142</a>
+          <a href="#contact-consultation" class="cta-btn">Request Consultation →</a>
+          <a href="tel:+14695550142" class="footer-ghost-btn">Call (469) 555-0142</a>
         </div>
       </div>
 
@@ -2855,9 +2783,9 @@
         <div class="footer-brand-col">
           <a href="#home" class="brand">
             <span class="brand-logo">LO</span>
-            <span class="brand-name" data-i18n="brandName">Law Office</span>
+            <span class="brand-name">Law Office</span>
           </a>
-          <p class="footer-brand-desc" data-i18n="footerDesc">
+          <p class="footer-brand-desc">
             Decisive, confidential representation for individuals, families, and businesses across our regional offices.
           </p>
           <div class="footer-socials" aria-label="Social links">
@@ -2868,41 +2796,41 @@
         </div>
 
         <div>
-          <h3 class="footer-col-title" data-i18n="footerQuickLinks">Quick Links</h3>
+          <h3 class="footer-col-title">Quick Links</h3>
           <ul class="footer-links">
-            <li><a href="#home" data-i18n="navHome">Home</a></li>
-            <li><a href="#practice-heading" data-i18n="practiceEyebrow">Practice Areas</a></li>
-            <li><a href="#team" data-i18n="teamEyebrow">Our Attorneys</a></li>
-            <li><a href="#locations" data-i18n="footerOffices">Offices</a></li>
-            <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
-            <li><a href="#contact-consultation" data-i18n="navContact">Contact</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#practice-heading">Practice Areas</a></li>
+            <li><a href="#team">Our Attorneys</a></li>
+            <li><a href="#locations">Offices</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact-consultation">Contact</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-col-title" data-i18n="practiceEyebrow">Practice Areas</h3>
+          <h3 class="footer-col-title">Practice Areas</h3>
           <ul class="footer-links">
-            <li><a href="#contact-consultation" data-i18n="pa1Title">Immigration</a></li>
-            <li><a href="#contact-consultation" data-i18n="pa2Title">Estate &amp; Probate</a></li>
-            <li><a href="#contact-consultation" data-i18n="pa3Title">Real Estate</a></li>
-            <li><a href="#contact-consultation" data-i18n="pa4Title">Business Law</a></li>
-            <li><a href="#contact-consultation" data-i18n="pa5Title">Personal Injury</a></li>
+            <li><a href="#contact-consultation">Immigration</a></li>
+            <li><a href="#contact-consultation">Estate &amp; Probate</a></li>
+            <li><a href="#contact-consultation">Real Estate</a></li>
+            <li><a href="#contact-consultation">Business Law</a></li>
+            <li><a href="#contact-consultation">Personal Injury</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-col-title" data-i18n="navContact">Contact</h3>
+          <h3 class="footer-col-title">Contact</h3>
           <div class="footer-contact-list">
             <div class="footer-contact-item">
-              <span data-i18n="footerHq">Headquarters</span>
+              <span>Headquarters</span>
               <a href="https://maps.google.com/?q=Dallas,TX" target="_blank" rel="noopener">12801 N Central Expy, Suite 1100, Dallas, TX</a>
             </div>
             <div class="footer-contact-item">
-              <span data-i18n="lblPhone">Phone</span>
+              <span>Phone</span>
               <a href="tel:+14695550142">(469) 555-0142</a>
             </div>
             <div class="footer-contact-item">
-              <span data-i18n="qcEmail">Email</span>
+              <span>Email</span>
               <a href="mailto:info@example.com">info@example.com</a>
             </div>
           </div>
@@ -2911,22 +2839,22 @@
 
       <div class="footer-bottom">
         <div class="footer-bottom-row">
-          <span data-i18n="copyright">© 2026 Law Office. All Rights Reserved.</span>
+          <span>© 2026 Law Office. All Rights Reserved.</span>
           <div class="footer-legal-links">
-            <button type="button" class="footer-legal-btn" data-open-legal="privacy" data-i18n="privacy">Privacy Policy</button>
-            <button type="button" class="footer-legal-btn" data-open-legal="terms" data-i18n="terms">Terms of Use</button>
-            <a href="#faq" data-i18n="disclaimer">Disclaimer</a>
+            <button type="button" class="footer-legal-btn" data-open-legal="privacy">Privacy Policy</button>
+            <button type="button" class="footer-legal-btn" data-open-legal="terms">Terms of Use</button>
+            <a href="#faq">Disclaimer</a>
             <a href="#home" class="footer-top-btn" aria-label="Back to top">↑</a>
           </div>
         </div>
-        <p class="footer-disclaimer" data-i18n="footerDisclaimer">
+        <p class="footer-disclaimer">
           Attorney Advertising. Information on this website is provided for general informational purposes only and does not constitute legal advice or establish an attorney-client relationship.
         </p>
       </div>
     </div>
   </footer>
 
-  <!-- نافذة منبثقة (Modal) للخصوصية وشروط الاستخدام -->
+  <!-- Legal Modal -->
   <div class="legal-modal-backdrop" id="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
     <div class="legal-modal">
       <div class="legal-modal-header">
@@ -2938,264 +2866,44 @@
   </div>
 
   <script>
-    const translations = {
-      ar: {
-        langToggle: "English",
-        brandName: "مكتب المحاماة",
-        navHome: "الرئيسية",
-        navServices: "الخدمات",
-        navTeam: "الفريق",
-        navLocations: "الفروع",
-        navFaq: "الأسئلة",
-        navContact: "تواصل معنا",
-        bookCta: "احجز استشارة",
-        practiceEyebrow: "مجالات الممارسة",
-        practiceHeadingBefore: "كيف يمكننا",
-        practiceHeadingAccent: "مساعدتك",
-        practiceHint: "مرّر أو انقر للاستكشاف",
-        pa1Title: "الهجرة",
-        pa1Tag1: "الأسرة",
-        pa1Tag2: "الإقامة الدائمة",
-        pa1Tag3: "الجنسية",
-        pa2Title: "التركات والوصايا",
-        pa2Tag1: "الوصايا",
-        pa2Tag2: "الصناديق",
-        pa2Tag3: "حصر التركة",
-        pa3Title: "العقارات",
-        pa3Tag1: "الشراء",
-        pa3Tag2: "البيع",
-        pa3Tag3: "النزاعات",
-        pa4Title: "قانون الشركات",
-        pa4Tag1: "التأسيس",
-        pa4Tag2: "العقود",
-        pa4Tag3: "النزاعات",
-        pa5Title: "الإصابات الشخصية",
-        pa5Tag1: "حوادث السير",
-        pa5Tag2: "السقوط",
-        pa5Tag3: "الإصابات",
-        teamEyebrow: "محامونا",
-        teamHeadingBefore: "تعرّف على",
-        teamHeadingAccent: "الفريق",
-        t1Role: "المحامي الإداري",
-        t2Role: "شريك أول",
-        t3Role: "محامية أولى",
-        t4Role: "مستشار تجاري",
-        locEyebrow: "المواقع",
-        locHeadingBefore: "مكاتبنا",
-        locHeadingAccent: "وفروعنا",
-        locMainBadge: "المقر الرئيسي",
-        locBranchBadge: "فرع",
-        locApptBadge: "بموعد مسبق",
-        cityDallas: "دالاس",
-        stateTX: "تكساس",
-        officeDallas: "مكتب دالاس",
-        cityLA: "لوس أنجلوس",
-        stateCA: "كاليفورنيا",
-        officeLA: "مكتب لوس أنجلوس",
-        cityNY: "نيويورك",
-        stateNY: "نيويورك",
-        officeNY: "مكتب نيويورك",
-        cityCHI: "شيكاغو",
-        stateIL: "إلينوي",
-        officeCHI: "مكتب شيكاغو",
-        cityMIA: "ميامي",
-        stateFL: "فلوريدا",
-        officeMIA: "مكتب ميامي",
-        tapDetails: "انقر للتفاصيل",
-        lblAddress: "العنوان",
-        lblPhone: "الهاتف",
-        lblHours: "ساعات العمل",
-        byAppt: "بموعد مسبق فقط",
-        directions: "الاتجاهات ←",
-        tapFlipBack: "انقر للعودة ↺",
-        faqEyebrow: "الأسئلة الشائعة",
-        faqHeadingBefore: "أسئلة",
-        faqHeadingAccent: "متكررة",
-        faqQ1: "كيف يمكنني حجز موعد استشارة؟",
-        faqA1: "استخدم زر حجز الاستشارة أعلى الصفحة أو تواصل مباشرة مع أقرب فرع في قسم المكاتب لتحديد الوقت المناسب.",
-        faqQ2: "هل الاستشارة الأولية مجانية؟",
-        faqA2: "تختلف شروط الاستشارة حسب مجال القضية وتعقيدها، وسيوضح فريقنا بوضوح أثناء الحجز ما إذا كانت مجانية أو برسوم ثابتة.",
-        faqQ3: "ما المستندات التي يجب إحضارها للاجتماع الأول؟",
-        faqA3: "يرجى إحضار هوية سارية وأي عقود أو إشعارات أو مراسلات رسمية متعلقة بالقضية ليتمكن المحامي من تقييمها بدقة.",
-        faqQ4: "هل يمكن متابعة القضايا عن بُعد أو عبر عدة فروع؟",
-        faqA4: "نعم، بالإضافة إلى المواعيد الحضورية نوفر جلسات مرئية وهاتفية آمنة للمتابعة عن بُعد.",
-        faqQ5: "كيف يتم تحديد الأتعاب القانونية؟",
-        faqA5: "تُحدد الأتعاب إما برسوم ثابتة أو بالساعة أو بنسبة حسب نوع القضية، وتُذكر جميع الشروط كتابيًا قبل البدء.",
-        faqDisclaimer: "معلومات عامة فقط ولا تُعد استشارة قانونية أو تأسيسًا لعلاقة محامٍ وموكل.",
-        contactEyebrow: "تواصل",
-        contactHeadingBefore: "لنتحدث",
-        contactHeadingAccent: "الآن",
-        contactSub: "سرية تامة وبدون التزام.<br />نرد عادةً خلال يوم عمل واحد.",
-        qcCall: "اتصل بنا",
-        qcWhatsApp: "واتساب",
-        qcWhatsAppSub: "مراسلة فورية",
-        qcSms: "رسالة نصية",
-        qcSmsSub: "أرسل رسالة سريعة",
-        qcEmail: "البريد الإلكتروني",
-        qcLinkedIn: "لينكدإن",
-        qcLinkedInSub: "صفحة المكتب",
-        qcDir: "الاتجاهات",
-        qcDirSub: "فتح في الخرائط",
-        lblFullName: "الاسم الكامل *",
-        lblEmail: "البريد الإلكتروني *",
-        lblPhoneForm: "رقم الهاتف *",
-        lblPracticeArea: "مجال التخصص *",
-        optSelectArea: "اختر مجال التخصص...",
-        optOther: "مسألة قانونية أخرى",
-        addCaseDetails: "إضافة تفاصيل القضية (اختياري)",
-        lblCityState: "المدينة والولاية",
-        lblDate: "تاريخ الحادث",
-        lblContactMethod: "طريقة التواصل المفضلة",
-        optAny: "أي وسيلة",
-        optPhone: "اتصال هاتفي",
-        lblBestTime: "أفضل وقت للتواصل",
-        optAnyTime: "أي وقت",
-        optMorning: "صباحًا (8 ص – 12 م)",
-        optAfternoon: "ظهرًا (12 م – 5 م)",
-        optEvening: "مساءً (بعد 5 م)",
-        lblCaseRef: "رقم ملف أو مرجع سابق",
-        lblDesc: "وصف مختصر",
-        consentTerms: "أفهم أن هذا لا يُنشئ علاقة محامٍ وموكل وأوافق على شروط الخصوصية. *",
-        submitBtn: "طلب استشارة ←",
-        submitNote: "سرية 100% — لا تتم مشاركة بياناتك مطلقًا.",
-        footerEyebrow: "استشارة قانونية مباشرة",
-        footerTitle: "هل تحتاج إلى وضوح في خطوتك القانونية القادمة؟",
-        footerCall: "اتصل (469) 555-0142",
-        footerDesc: "تمثيل قانوني حاسم وسري للأفراد والعائلات والشركات عبر مكاتبنا الإقليمية.",
-        footerQuickLinks: "روابط سريعة",
-        footerOffices: "الفروع",
-        footerHq: "المقر الرئيسي",
-        copyright: "© 2026 مكتب المحاماة. جميع الحقوق محفوظة.",
-        privacy: "سياسة الخصوصية",
-        terms: "شروط الاستخدام",
-        disclaimer: "إخلاء المسؤولية",
-        footerDisclaimer: "إعلان محاماة. المعلومات الواردة في هذا الموقع لأغراض عامة فقط ولا تُعد استشارة قانونية."
-      }
-    };
-
     const legalDocs = {
-      en: {
-        privacy: {
-          title: "Privacy Policy",
-          note: "Draft template for client review: the purchasing law firm should verify final wording with counsel to match its jurisdiction and intake tools.",
-          sections: [
-            {
-              heading: "Information We Collect",
-              text: "When you submit a consultation request, we collect the contact details and case summary you provide (such as your name, email address, phone number, practice area, and optional details)."
-            },
-            {
-              heading: "How Information Is Used",
-              text: "Submitted details are used solely to review potential representation, schedule consultations, and respond to inquiries. Form submissions may be routed through a configured form processor (such as Formspree) to the firm's inbox."
-            },
-            {
-              heading: "Confidentiality & Security",
-              text: "Submitting an online form does not by itself create an attorney-client relationship. Please avoid sending highly sensitive or privileged records before conflict checks are completed."
-            }
-          ]
-        },
-        terms: {
-          title: "Terms of Use",
-          note: "Draft template for client review: update licensing, governing state/country, and arbitration/venue disclosures prior to launch.",
-          sections: [
-            {
-              heading: "No Legal Advice",
-              text: "Content on this website is provided for general informational purposes only and does not constitute legal advice or establish an attorney-client relationship."
-            },
-            {
-              heading: "Permitted Use",
-              text: "You agree not to misuse the site, submit automated spam, or attempt to disrupt service availability. Hidden anti-spam controls may filter automated submissions."
-            },
-            {
-              heading: "Third-Party Links",
-              text: "External links (such as maps, phone, messaging, or social profiles) are provided for convenience; the firm is not responsible for third-party practices."
-            }
-          ]
-        }
+      privacy: {
+        title: "Privacy Policy",
+        note: "Draft template for client review: the purchasing law firm should verify final wording with counsel to match its jurisdiction and intake tools.",
+        sections: [
+          {
+            heading: "Information We Collect",
+            text: "When you submit a consultation request, we collect the contact details and case summary you provide (such as your name, email address, phone number, practice area, and optional details)."
+          },
+          {
+            heading: "How Information Is Used",
+            text: "Submitted details are used solely to review potential representation, schedule consultations, and respond to inquiries. Form submissions may be routed through a configured form processor (such as Formspree) to the firm's inbox."
+          },
+          {
+            heading: "Confidentiality & Security",
+            text: "Submitting an online form does not by itself create an attorney-client relationship. Please avoid sending highly sensitive or privileged records before conflict checks are completed."
+          }
+        ]
       },
-      ar: {
-        privacy: {
-          title: "سياسة الخصوصية",
-          note: "مسودة مبدئية للمراجعة: يُنصح بأن يعتمد مكتب المحاماة النص النهائي مع مستشاره القانوني ليتوافق مع الولاية/البلد ونظام استقبال الطلبات.",
-          sections: [
-            {
-              heading: "البيانات التي نجمعها",
-              text: "عند إرسال طلب استشارة، نجمع البيانات التي تدخلها بنفسك مثل الاسم، البريد الإلكتروني، رقم الهاتف، مجال التخصص، وأي تفاصيل اختيارية."
-            },
-            {
-              heading: "كيفية استخدام البيانات",
-              text: "تُستخدم البيانات لتقييم إمكانية التمثيل القانوني، وتنسيق المواعيد، والرد على الاستفسارات. قد تُمرَّر الطلبات عبر خدمة نماذج مضبوطة (مثل Formspree) إلى بريد المكتب."
-            },
-            {
-              heading: "الحدود والسرية",
-              text: "إرسال نموذج إلكتروني لا يُنشئ تلقائيًا علاقة محامٍ وموكل. يُفضّل عدم إرسال مستندات شديدة الحساسية قبل إجراء فحص تعارض المصالح."
-            }
-          ]
-        },
-        terms: {
-          title: "شروط الاستخدام",
-          note: "مسودة مبدئية للمراجعة: يجب تحديث بيانات الترخيص والاختصاص القضائي وأي شروط إضافية قبل النشر الرسمي.",
-          sections: [
-            {
-              heading: "ليست استشارة قانونية",
-              text: "المعلومات المعروضة في هذا الموقع لأغراض عامة فقط ولا تُعد استشارة قانونية أو تأسيسًا لعلاقة محامٍ وموكل."
-            },
-            {
-              heading: "الاستخدام المقبول",
-              text: "يلتزم المستخدم بعدم إساءة استخدام الموقع أو إرسال رسائل آلية مزعجة، وقد يتم حجب الإرسالات الآلية عبر أدوات الحماية."
-            },
-            {
-              heading: "روابط الطرف الثالث",
-              text: "تُوفَّر الروابط الخارجية (مثل الخرائط أو الاتصال أو الشبكات الاجتماعية) للتسهيل فقط، ولا يتحمل المكتب مسؤولية سياسات تلك الجهات."
-            }
-          ]
-        }
+      terms: {
+        title: "Terms of Use",
+        note: "Draft template for client review: update licensing, governing state/country, and arbitration/venue disclosures prior to launch.",
+        sections: [
+          {
+            heading: "No Legal Advice",
+            text: "Content on this website is provided for general informational purposes only and does not constitute legal advice or establish an attorney-client relationship."
+          },
+          {
+            heading: "Permitted Use",
+            text: "You agree not to misuse the site, submit automated spam, or attempt to disrupt service availability. Hidden anti-spam controls may filter automated submissions."
+          },
+          {
+            heading: "Third-Party Links",
+            text: "External links (such as maps, phone, messaging, or social profiles) are provided for convenience; the firm is not responsible for third-party practices."
+          }
+        ]
       }
     };
-
-    const enDefaults = {};
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (!enDefaults[key]) enDefaults[key] = el.innerHTML;
-    });
-
-    const langBtn = document.getElementById("lang-toggle");
-    function applyLanguage(lang) {
-      const isAr = lang === "ar";
-      document.documentElement.lang = isAr ? "ar" : "en";
-      document.documentElement.dir = isAr ? "rtl" : "ltr";
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        el.innerHTML = isAr && translations.ar[key] ? translations.ar[key] : enDefaults[key];
-      });
-
-      if (langBtn) {
-        langBtn.textContent = isAr ? translations.ar.langToggle : "العربية";
-      }
-
-      const fullName = document.getElementById("full-name");
-      const desc = document.getElementById("case-description");
-      const caseRef = document.getElementById("case-ref");
-      if (fullName) fullName.placeholder = isAr ? "أحمد المنصور" : "John Miller";
-      if (caseRef) caseRef.placeholder = isAr ? "اختياري" : "Optional";
-      if (desc) {
-        desc.placeholder = isAr ? "صف قضيتك القانونية باختصار..." : "Briefly describe your legal matter...";
-      }
-
-      try { localStorage.setItem("site_lang", lang); } catch (_e) {}
-    }
-
-    if (langBtn) {
-      langBtn.addEventListener("click", () => {
-        const current = document.documentElement.lang === "ar" ? "ar" : "en";
-        applyLanguage(current === "ar" ? "en" : "ar");
-      });
-    }
-
-    try {
-      const savedLang = localStorage.getItem("site_lang");
-      if (savedLang === "ar") applyLanguage("ar");
-    } catch (_e) {}
 
     const bgVideo = document.getElementById("bg-video");
     if (bgVideo) {
@@ -3384,7 +3092,6 @@
         e.preventDefault();
 
         const submitBtn = consultForm.querySelector(".submit-btn");
-        const isAr = document.documentElement.lang === "ar";
 
         const code = (document.getElementById("country-code")?.value || "").trim();
         const phone = (document.getElementById("phone")?.value || "").trim();
@@ -3408,9 +3115,7 @@
             throw new Error("Formspree submission failed");
           }
 
-          formStatus.textContent = isAr
-            ? "شكرًا لك! تم إرسال طلب الاستشارة بنجاح وسيتواصل معك فريقنا خلال يوم عمل واحد."
-            : "Thank you! Your consultation request has been sent. Our team will contact you within one business day.";
+          formStatus.textContent = "Thank you! Your consultation request has been sent. Our team will contact you within one business day.";
           formStatus.classList.add("visible");
 
           consultForm.reset();
@@ -3419,9 +3124,7 @@
           if (extraToggle) extraToggle.setAttribute("aria-expanded", "false");
           formStatus.scrollIntoView({ behavior: "smooth", block: "nearest" });
         } catch (_err) {
-          formStatus.textContent = isAr
-            ? "تعذر إرسال الطلب حاليًا (تحقق من الاتصال بالإنترنت أو حاول مرة أخرى). لم يتم فقدان بياناتك."
-            : "Unable to send your request right now (check your connection or try again). Your entries were kept.";
+          formStatus.textContent = "Unable to send your request right now (check your connection or try again). Your entries were kept.";
           formStatus.classList.add("visible", "error");
           formStatus.scrollIntoView({ behavior: "smooth", block: "nearest" });
         } finally {
@@ -3430,7 +3133,6 @@
       });
     }
 
-    /* تحكم نافذة الخصوصية وشروط الاستخدام */
     const legalBackdrop = document.getElementById("legal-modal-backdrop");
     const legalTitle = document.getElementById("legal-modal-title");
     const legalBody = document.getElementById("legal-modal-body");
@@ -3438,8 +3140,7 @@
 
     function openLegalModal(docKey) {
       if (!legalBackdrop || !legalTitle || !legalBody) return;
-      const lang = document.documentElement.lang === "ar" ? "ar" : "en";
-      const doc = legalDocs[lang]?.[docKey] || legalDocs.en.privacy;
+      const doc = legalDocs[docKey] || legalDocs.privacy;
 
       legalTitle.textContent = doc.title;
       const sectionsHtml = doc.sections
@@ -3483,6 +3184,5 @@
     });
   </script>
 
-  
 </body>
 </html>
