@@ -17,6 +17,7 @@
       --space-sm: 1rem;
       --space-md: 1.5rem;
       --space-lg: 2.5rem;
+      --section-width: 92vw;
       --ref-width: 1366;
       --ui-scale: clamp(0.5, calc(100vw / (var(--ref-width) * 1px)), 3);
     }
@@ -52,12 +53,13 @@
       position: relative;
       background-color: #1c1a17;
       border-bottom: 1.5px solid var(--gold);
-      padding: 0.75rem 1rem;
+      padding: 0.75rem 0;
       z-index: 1000;
     }
 
     .nav-container {
-      max-width: 78rem;
+      width: var(--section-width);
+      max-width: none;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -172,7 +174,7 @@
 
     @media (max-width: 768px) {
       header {
-        padding: 12px 12px;
+        padding: 12px 0;
       }
 
       .brand-logo {
@@ -247,79 +249,39 @@
       }
     }
 
-    /* Hero video — full vertical fit + soft edge blending */
+    /* Hero video — 100% edge-to-edge width, 0 side gaps */
     .hero-bg {
       position: relative;
       width: 100%;
+      max-width: 100%;
       background-color: var(--bg-dark);
       overflow: hidden;
       z-index: 1;
       margin: 0;
       padding: 0;
       line-height: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .hero-bg video,
     .hero-bg img {
       width: 100%;
+      max-width: 100%;
       height: auto;
-      max-height: calc(100svh - 4.75rem);
-      aspect-ratio: 16 / 9;
-      object-fit: contain;
-      object-position: center center;
       display: block;
+      object-fit: cover;
+      object-position: center center;
       pointer-events: none;
-    }
-
-    @media (min-width: 769px) {
-      .hero-bg {
-        width: 100%;
-        margin: 0 auto;
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
-        background:
-          radial-gradient(ellipse at center, rgba(212, 175, 55, 0.08) 0%, var(--bg-dark) 72%);
-      }
-
-      .hero-bg::before,
-      .hero-bg::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: min(14vw, 13rem);
-        pointer-events: none;
-        z-index: 2;
-      }
-
-      .hero-bg::before {
-        left: 0;
-        background: linear-gradient(to right, var(--bg-dark) 0%, rgba(24, 23, 21, 0) 100%);
-      }
-
-      .hero-bg::after {
-        right: 0;
-        background: linear-gradient(to left, var(--bg-dark) 0%, rgba(24, 23, 21, 0) 100%);
-      }
-
-      .hero-bg video,
-      .hero-bg img {
-        width: auto;
-        max-width: 100%;
-        height: 100%;
-        max-height: calc(100svh - 4.75rem);
-      }
     }
 
     /* Practice Areas */
     .practice-section {
-      max-width: 78rem;
+      width: var(--section-width);
+      max-width: none;
       margin: var(--space-lg) auto var(--space-md);
-      padding: 0 1.5rem;
+      padding: 0;
     }
 
     .section-eyebrow {
@@ -551,7 +513,7 @@
     @media (max-width: 768px) {
       .practice-section {
         margin: var(--space-md) auto;
-        padding: 0 12px;
+        padding: 0;
       }
 
       .section-eyebrow {
@@ -655,9 +617,10 @@
 
     /* Team */
     .team-section {
-      max-width: 78rem;
+      width: var(--section-width);
+      max-width: none;
       margin: var(--space-lg) auto var(--space-md);
-      padding: 0 1.5rem;
+      padding: 0;
     }
 
     .team-section .section-heading {
@@ -777,7 +740,7 @@
     @media (max-width: 768px) {
       .team-section {
         margin: var(--space-md) auto;
-        padding: 0 12px;
+        padding: 0;
       }
 
       .team-section .section-heading {
@@ -814,9 +777,10 @@
 
     /* Locations */
     .locations-section {
-      max-width: 78rem;
+      width: var(--section-width);
+      max-width: none;
       margin: var(--space-lg) auto var(--space-md);
-      padding: 0 1.5rem;
+      padding: 0;
     }
 
     .locations-header {
@@ -1080,7 +1044,7 @@
     @media (max-width: 768px) {
       .locations-section {
         margin: var(--space-md) auto;
-        padding: 0 12px;
+        padding: 0;
       }
 
       .locations-header {
@@ -1113,9 +1077,10 @@
 
     /* FAQ */
     .faq-section {
-      max-width: 78rem;
+      width: var(--section-width);
+      max-width: none;
       margin: var(--space-lg) auto var(--space-md);
-      padding: 0 1.5rem;
+      padding: 0;
     }
 
     .faq-section .section-heading {
@@ -1209,7 +1174,7 @@
     @media (max-width: 768px) {
       .faq-section {
         margin: var(--space-md) auto;
-        padding: 0 12px;
+        padding: 0;
       }
 
       .faq-section .section-heading {
@@ -1235,9 +1200,10 @@
 
     /* Consultation Form */
     .consultation-section {
-      max-width: 78rem;
+      width: var(--section-width);
+      max-width: none;
       margin: var(--space-lg) auto var(--space-lg);
-      padding: 0 1.5rem;
+      padding: 0;
     }
 
     .consultation-header {
@@ -1681,7 +1647,7 @@
     @media (max-width: 768px) {
       .consultation-section {
         margin: var(--space-md) auto var(--space-lg);
-        padding: 0 12px;
+        padding: 0;
       }
 
       .consultation-header {
@@ -1777,12 +1743,13 @@
         radial-gradient(circle at top center, rgba(212, 175, 55, 0.12), transparent 55%),
         linear-gradient(180deg, #151412 0%, #0f0e0c 100%);
       border-top: 1.5px solid var(--gold);
-      padding: 3rem 1.5rem 1.75rem;
+      padding: 3rem 0 1.75rem;
       color: var(--text-muted);
     }
 
     .footer-inner {
-      max-width: 78rem;
+      width: var(--section-width);
+      max-width: none;
       margin: 0 auto;
     }
 
@@ -2114,7 +2081,7 @@
 
     @media (max-width: 768px) {
       .site-footer {
-        padding: 36px 14px 24px;
+        padding: 36px 0 24px;
       }
 
       .footer-cta-strip {
