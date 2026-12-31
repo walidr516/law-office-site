@@ -276,6 +276,34 @@
       pointer-events: none;
     }
 
+    /* Fixed mobile-only rule: edge-to-edge, flush with header, height driven by width */
+    @media (max-width: 768px) {
+      .hero-bg {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .hero-bg video,
+      .hero-bg img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        object-fit: cover;
+        object-position: center center;
+      }
+    }
+
     /* Desktop-only (> 768px) layout: keep portrait/tablet untouched, contain short/wide desktop viewports */
     @media (min-width: 769px) and (max-height: 820px) and (min-aspect-ratio: 16/10) {
       .hero-bg {
