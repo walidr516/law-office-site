@@ -249,7 +249,7 @@
       }
     }
 
-    /* Hero video — 100% edge-to-edge width, 0 side gaps */
+    /* Hero video — Mobile & Tablet unchanged; Desktop hybrid containment */
     .hero-bg {
       position: relative;
       width: 100%;
@@ -274,6 +274,25 @@
       object-fit: cover;
       object-position: center center;
       pointer-events: none;
+    }
+
+    /* Desktop-only (> 768px) layout: keep portrait/tablet untouched, contain short/wide desktop viewports */
+    @media (min-width: 769px) and (max-height: 820px) and (min-aspect-ratio: 16/10) {
+      .hero-bg {
+        height: min(88svh, calc(100svh - 4.5rem));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-bg video,
+      .hero-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center center;
+        background-color: var(--bg-dark);
+      }
     }
 
     /* Practice Areas */
@@ -2150,7 +2169,7 @@
   </header>
 
   <section class="hero-bg" id="hero-video-section">
-    <video id="bg-video" autoplay muted loop playsinline preload="metadata">
+    <video id="bg-video" autoplay muted loop playsinline preload="metadata" data-src-default="./hero_video_4s.mp4" data-src-wide="./hero_video_4s_21x9.mp4">
       <source src="./hero_video_4s.mp4" type="video/mp4" />
     </video>
   </section>
@@ -2873,10 +2892,38 @@
     };
 
     const bgVideo = document.getElementById("bg-video");
-    if (bgVideo) {
+    const syncHeroVideoSource = () => {
+      if (!bgVideo) return;
+
+      const defaultSrc = bgVideo.dataset.srcDefault || "./hero_video_4s.mp4";
+      const wideSrc = bgVideo.dataset.srcWide || "./hero_video_4s_21x9.mp4";
+
+      const isDesktop = window.innerWidth > 768;
+      const isShortWideDesktop =
+        isDesktop &&
+        window.innerHeight <= 820 &&
+        window.innerWidth / Math.max(window.innerHeight, 1) >= 1.6;
+
+      const targetSrc = isShortWideDesktop ? wideSrc : defaultSrc;
+      const sourceEl = bgVideo.querySelector("source");
+      const currentSrc = sourceEl ? sourceEl.getAttribute("src") : bgVideo.getAttribute("src");
+
+      if (currentSrc !== targetSrc) {
+        if (sourceEl) {
+          sourceEl.setAttribute("src", targetSrc);
+        } else {
+          bgVideo.setAttribute("src", targetSrc);
+        }
+        bgVideo.load();
+      }
+
       bgVideo.muted = true;
       bgVideo.play().catch(() => {});
-    }
+    };
+
+    syncHeroVideoSource();
+    window.addEventListener("resize", syncHeroVideoSource, { passive: true });
+    window.addEventListener("orientationchange", syncHeroVideoSource, { passive: true });
 
     const menuToggle = document.getElementById("menu-toggle");
     const navLinks = document.getElementById("nav-links");
