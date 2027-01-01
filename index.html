@@ -7,18 +7,26 @@
 
   <script>
     (function () {
+      var HEADER_HEIGHT = 70;
+
       function pickHeroVideoSrc() {
         var w = window.innerWidth || document.documentElement.clientWidth || 1366;
-        var h = Math.max(window.innerHeight || document.documentElement.clientHeight || 768, 1);
-        var ratio = w / h;
+        var h = window.innerHeight || document.documentElement.clientHeight || 768;
 
-        if (w <= 768 || ratio <= 1.5) {
+        if (w <= 768) {
           return "./hero_video_4s.mp4";
         }
-        if (ratio < 1.9) {
+
+        var usableH = Math.max(h - HEADER_HEIGHT, 1);
+        var ratio = w / usableH;
+
+        if (ratio <= 1.78) {
+          return "./hero_video_4s.mp4";
+        }
+        if (ratio <= 2.00) {
           return "./hero_video_4s_1920x960_full.mp4";
         }
-        if (ratio < 3.0) {
+        if (ratio <= 2.54) {
           return "./hero_video_4s_2560x1008.mp4";
         }
         return "./hero_video_4s_3840x1010.mp4";
