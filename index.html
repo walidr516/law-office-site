@@ -8,15 +8,40 @@
   <script>
     (function () {
       var HEADER_HEIGHT = 70;
+      var PHONE_MAX_SHORT_SIDE = 560;
 
-      function pickHeroVideoSrc() {
+      function isTouchDevice() {
+        var coarsePointer = false;
+        try {
+          coarsePointer = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+        } catch (_e) {
+          coarsePointer = false;
+        }
+        var touchPoints = navigator.maxTouchPoints || navigator.msMaxTouchPoints || 0;
+        var hasTouchEvent = ("ontouchstart" in window);
+        return coarsePointer || touchPoints > 0 || hasTouchEvent;
+      }
+
+      function isPhoneDevice() {
         var w = window.innerWidth || document.documentElement.clientWidth || 1366;
         var h = window.innerHeight || document.documentElement.clientHeight || 768;
+        var screenW = (window.screen && window.screen.width) ? window.screen.width : w;
+        var screenH = (window.screen && window.screen.height) ? window.screen.height : h;
+        var shortSide = Math.min(screenW, screenH, w, h);
 
-        if (w <= 768) {
+        if (isTouchDevice()) {
+          return shortSide <= PHONE_MAX_SHORT_SIDE;
+        }
+        return w <= 768;
+      }
+
+      function pickHeroVideoSrc() {
+        if (isPhoneDevice()) {
           return "./hero_video_4s.mp4";
         }
 
+        var w = window.innerWidth || document.documentElement.clientWidth || 1366;
+        var h = window.innerHeight || document.documentElement.clientHeight || 768;
         var usableH = Math.max(h - HEADER_HEIGHT, 1);
         var ratio = w / usableH;
 
@@ -33,6 +58,16 @@
       }
 
       window.__HERO_VIDEO_SRC__ = pickHeroVideoSrc();
+      window.__IS_MOUSE_DESKTOP__ = function () {
+        var w = window.innerWidth || document.documentElement.clientWidth || 0;
+        var finePointer = false;
+        try {
+          finePointer = !!(window.matchMedia && window.matchMedia("(pointer: fine)").matches);
+        } catch (_e) {
+          finePointer = true;
+        }
+        return w > 768 && finePointer && !isTouchDevice();
+      };
     })();
   </script>
 
@@ -99,7 +134,7 @@
       padding: 0;
     }
 
-    @media (min-width: 769px) {
+    @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
       body.window-locked {
         min-width: var(--locked-min-width, 1024px);
       }
@@ -2956,12 +2991,19 @@
       }
     };
 
-    /* Lock desktop width on initial load so resizing a window triggers horizontal scrolling instead of shrinking */
+    /* Lock desktop width on initial load ONLY for mouse/desktop devices (never tablets or phones) */
     (function () {
       var initialWidth = window.innerWidth || document.documentElement.clientWidth || 0;
-      if (initialWidth > 768) {
+      var isMouseDesktop = (typeof window.__IS_MOUSE_DESKTOP__ === "function")
+        ? window.__IS_MOUSE_DESKTOP__()
+        : (initialWidth > 768 && !(navigator.maxTouchPoints > 0));
+
+      if (isMouseDesktop) {
         document.body.style.setProperty("--locked-min-width", initialWidth + "px");
         document.body.classList.add("window-locked");
+      } else {
+        document.body.classList.remove("window-locked");
+        document.body.style.removeProperty("--locked-min-width");
       }
     })();
 
